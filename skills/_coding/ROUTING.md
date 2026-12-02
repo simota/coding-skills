@@ -22,7 +22,7 @@ is a reading of that file, not a second copy of it.
 | `coding-refactor` | Changing structure while behaviour stays identical | Yes |
 | `coding-test` | Test cases, coverage of behaviour, flaky repair, suite repair once the cause is known | Yes |
 | `coding-review` | Finding defects in a change before it lands | No |
-| `coding-ship` | Commit granularity, history shape, PR, changelog, release | History and release docs only |
+| `coding-ship` | Commit granularity, history shape, PR, changelog, release | History and release notes only |
 | `coding-toolbox` | The scripts a run wrote, kept in the host's `.agents/toolbox/` for the next agent to find, reuse and prune | Helper scripts only |
 | `coding-setup` | The host's ground for agents: its rules, feature map, verify script and gates, audited, laid and proved | Rules, scripts and CI only |
 | `coding-garden` | The tree's state before work starts, each finding routed to the skill that takes it | No |

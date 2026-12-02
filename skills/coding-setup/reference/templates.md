@@ -46,6 +46,26 @@ full=0 changed=() budget=${VERIFY_BUDGET:-<seconds a default run may take>}; [ "
   changed+=("$path")
 done < <({ git diff --name-only "${VERIFY_BASE:-$(git merge-base HEAD <default branch>)}" --; git ls-files --others --exclude-standard; } | sort -u)
 
+notes='\b(TODO|FIXME|XXX|HACK)\b'
+hedges='\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|temporary|temporarily|might|seems|etc\.)|たぶん|おそらく|とりあえず|一旦|暫定|後で|様子見|念のため|かも'
+comment='^[[:space:]]*(#|//|/\*|\*|--|<!--|;)|[[:space:]](#|//)[[:space:]]'
+pages='\.(md|mdx|rst|adoc)$'
+index='^((README|AGENTS|CLAUDE|REVIEW)\.md|docs/feature-map\.md|docs/plans/.*|\.github/.*|\.agents/.*|LICENSE.*)$'
+index+='|^(<other index pages of the host>)$'
+noise() {
+  local path lines hit=0
+  while IFS= read -r path; do echo "$path: a page outside the index"; hit=1; done \
+    < <(git ls-files | grep -E "$pages" | grep -Ev "$index")
+  while IFS= read -r path; do
+    [ -f "$path" ] && [ "$path" != scripts/verify.sh ] || continue
+    if [[ $path =~ $pages ]]; then lines=$(grep -In '' "$path"); else lines=$(grep -InE "$comment" "$path"); fi
+    lines=$(sed -E 's/`[^`]*`//g; s/"[^"]*"//g; s/「[^」]*」//g' <<<"$lines" | grep -iE "$notes|$hedges") &&
+      { sed "s|^|$path:|" <<<"$lines"; hit=1; }
+  done < <(if [ "$full" = 1 ]; then git ls-files; else printf '%s\n' "${changed[@]}"; fi)
+  return "$hit"
+}
+
+run noise   noise
 # run format  <format check>
 # run lint    <lint>
 # run types   <type check>
@@ -68,6 +88,7 @@ echo "$summary"
 ```
 
 Every check runs even after one fails, so all failures are repaired in one pass.
+`noise` fails on a page outside the index, and on a residual note or a hedge in a comment or a page the change touches (every file under `--full`); a quoted or backticked word is a mention.
 `related` is the host's related-tests command: `jest --findRelatedTests`, `pytest --testmon`, the feature map's narrowest one.
 The budget is reported, never failed: [suite-cost](suite-cost.md) says why, and what to cut.
 
@@ -88,6 +109,7 @@ The budget is reported, never failed: [suite-cost](suite-cost.md) says why, and 
 - No existing test is deleted or skipped without a person agreeing
 - A type error or lint warning is fixed, never silenced
 - No comment in code, except a cited outside constraint (ticket, spec, upstream issue), a directive a tool reads, a licence or provenance header, or a test's oracle identifier. No `TODO`, `FIXME` or `#TODO(agent):` note and no hedge ("probably", "for now", "fix later") in code or docs. What a comment would excuse is fixed in the code; what is unfinished is reported, not written down
+- The codebase is the only documentation. A page outside the code is an index (paths, symbols, commands); one that describes behaviour, a design, usage or a decision is deleted, and the why goes in the commit. A plan is deleted once built, and no changelog file is written. `./scripts/verify.sh` fails on a page outside the index and on a note or hedge
 - <the host's own conventions that a linter does not hold>
 
 ## Verification
@@ -119,8 +141,6 @@ code works.
 
 ```markdown
 # Feature map
-
-Where each feature lives. A path that no longer exists is a bug in this file.
 
 | Feature | Entry | Logic | Tests | Run only these |
 |---|---|---|---|---|

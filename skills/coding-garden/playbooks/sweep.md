@@ -26,6 +26,8 @@ what the host already has. Nothing here installs, edits or regenerates.
    are regenerated in a `cp -R` copy outside the checkout and diffed, on those
    paths only, against the committed ones; uncommitted edits, or a copy that
    cannot run the generator, leave it unchecked. Doc examples run where they can.
+   A page that says what the code says (behaviour, a design, usage, a decision, a
+   built plan, a changelog file) is one finding for `coding-refactor`, which deletes it.
    `REVIEW.md` is held against the tree ([checks](checks.md)): each line it
    needs changed is one finding for `coding-setup`, which rewrites it. No
    `REVIEW.md` is itself one finding for `coding-setup`

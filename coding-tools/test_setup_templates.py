@@ -93,6 +93,7 @@ class Proof(unittest.TestCase):
             .replace("<default branch>", "HEAD") \
             .replace("<shared code>", "shared/") \
             .replace("<seconds a default run may take>", "60") \
+            .replace("index+='|^(<other index pages of the host>)$'\n", "") \
             .replace("  : # run unit        <unit tests, each test's time written under .verify/>",
                      "  run unit grep -q ok product.txt") \
             .replace("  : # run integration <integration tests>",
@@ -189,12 +190,43 @@ class Proof(unittest.TestCase):
         self.assertIn("gone.txt widens the change", deleted.stdout)
         self.assertIn("== unit", deleted.stdout)
 
+    def test_noise_fails_on_a_note_a_hedge_or_a_page_outside_the_index(self) -> None:
+        self.script.chmod(0o755)
+        (self.repo / "AGENTS.md").write_text('No `TODO` note and no "probably" in code or docs.\n')
+        (self.repo / "app.py").write_text("x = 1\n")
+        self.commit_all()
+        green = self.verify("--full")
+        self.assertEqual(green.returncode, 0, green.stdout)
+        planted = {
+            "app.py": ("x = 1  # TODO: handle the retry case\n", "app.py:1:"),
+            "lib.js": ("// this probably works\nconst y = 2\n", "lib.js:1:"),
+            "AGENTS.md": ("Run the tests for now.\n", "AGENTS.md:1:"),
+            "docs/design.md": ("# Design\n", "docs/design.md: a page outside the index"),
+            "CHANGELOG.md": ("# 1.0\n", "CHANGELOG.md: a page outside the index"),
+        }
+        for name, (text, expected) in planted.items():
+            with self.subTest(name=name):
+                path = self.repo / name
+                path.parent.mkdir(exist_ok=True)
+                before = path.read_text() if path.exists() else None
+                path.write_text(text)
+                git(self.repo, "add", "-A")
+                red = self.verify()
+                self.assertIn("verify: FAILED: noise", red.stdout)
+                self.assertIn(expected, (self.repo / ".verify" / "noise.log").read_text())
+                if before is None:
+                    git(self.repo, "rm", "-qf", name)
+                else:
+                    path.write_text(before)
+                    git(self.repo, "add", "-A")
+        self.assertEqual(self.verify().returncode, 0)
+
     def test_each_check_run_has_its_time_written(self) -> None:
         self.script.chmod(0o755)
         self.verify("--full")
         timings = (self.repo / ".verify" / "timings").read_text()
         self.assertEqual([line.split("\t")[0] for line in timings.splitlines()],
-                         ["unit", "integration"])
+                         ["noise", "unit", "integration"])
 
     def test_a_default_run_over_its_budget_is_reported_and_not_failed(self) -> None:
         self.script.chmod(0o755)

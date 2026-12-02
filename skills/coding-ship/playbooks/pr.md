@@ -69,7 +69,10 @@ reads as complete, and the gap is discovered in production instead of in review.
 ## Release notes and changelogs
 
 Different reader, different rules. A user does not care that a function was
-extracted.
+extracted. The notes are published where the reader looks (the release page,
+the tag), drawn from the commits; no changelog file is written into the tree,
+because it says a second time what the history says. Release tooling that
+reads one generates it from the commits.
 
 - Group by what changed for the user: added, changed, fixed, removed
 - Write the effect, not the mechanism. "Exports no longer time out on
@@ -82,4 +85,4 @@ extracted.
 - Omit internal changes entirely unless they change behaviour, performance,
   or a security posture the reader can observe
 - Follow the repo's existing format exactly. Its parser or its release tooling
-  may depend on it
+  depends on it

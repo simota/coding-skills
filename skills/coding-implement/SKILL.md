@@ -102,7 +102,7 @@ adjacent work is defined in `registry/capabilities.yaml`.
   to say: a what becomes a name; a caution a type, a test, or a lint rule. Only a
   cited outside constraint or a directive a tool reads stays (`_coding/CONTRACT.md`)
 - Never: leave a page saying what the code now says (a plan step just built, a
-  README passage on this behaviour). Delete the copy; keep the pointer and the why
+  README passage on this behaviour). Delete the copy; the why goes in the commit
 
 ## Verify with
 
@@ -120,13 +120,12 @@ where nothing can be run, with the reason stated.
   an unverified change leaves
 - `status`: `DONE` (every criterion met, every file evidenced, zero
   `UNVERIFIED`, `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
-- Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`
-  and appears in the handoff's `open` (a `T0`: in its line), and only there:
-  no `TODO`, `FIXME`, `#TODO(agent):` or "later" note is written into code or a document
-- Never omit the sweep: no residual note and no hedge ("probably", "for now",
-  「暫定」, 「とりあえず」) in this run's diff, files written against files evidenced
-  (`swept, 0 notes; 7 changed / 7 evidenced`). While either fails the status
-  is not `DONE` (`_coding/CONTRACT.md`)
+- Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`, in the
+  handoff's `open` (a `T0`: in its line) only, never a `TODO` or `fix later` note in the tree.
+  What this run writes holds no page saying what the code says: a built plan, its sheet, a
+  restated behaviour is deleted, the why goes in the commit. Never omit the sweep: no note
+  or hedge ("probably", "for now", 「暫定」) in this run's diff, files written against files
+  evidenced (`swept, 0 notes; 7 changed / 7 evidenced`); else not `DONE` (`_coding/CONTRACT.md`)
 <!-- /deliver:report -->
 
 ## Done when
