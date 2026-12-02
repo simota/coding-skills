@@ -15,7 +15,7 @@ branches; it does not fix code to make a commit tidy.
 ## Before starting
 
 - **Confirm the work is actually done**, from the incoming handoff. With none,
-  scan the diff for markers and run the full suite: the required CI check, or
+  scan the diff for residual notes and hedges and run the full suite: the required CI check, or
   `verify.sh --full` where there is none. Tests green, sweep
   balanced, no `UNVERIFIED` residual. Shipping is not the place to discover an unrun file
 - **Read the repository's existing convention**: `git log --oneline -30`, the
@@ -95,9 +95,9 @@ passes (evidence: `executed`), and the diff was read hunk by hunk (evidence:
 
 - **`DONE` here**: history shaped, each commit green, description written,
   nothing pushed without permission
-- Any `#TODO(agent):` introduced by this change and not mentioned in the PR is a
-  residual that just went invisible. The sweep catches it and the PR body names it.
-  Ship adds no markers to the diff it ships: its residuals go in `open` and the PR
+- A `TODO`, `FIXME`, `#TODO(agent):` or hedge in the diff stops the ship: it goes
+  back to the skill that wrote it, and the residual it carried goes in `open`.
+  Ship writes no note into the diff it ships: its residuals go in `open` and the PR
 - **State what a reviewer needs to know that the diff does not show**: the
   migration ordering, the flag that must be set, the deploy that must go first
 <!-- deliver:report -->
@@ -109,12 +109,12 @@ passes (evidence: `executed`), and the diff was read hunk by hunk (evidence:
 - `status`: `DONE` (every criterion met, every file evidenced, zero
   `UNVERIFIED`, `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
 - Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`
-  and appears in the handoff's `open` (a `T0`: in its line); a run that may write
-  that file also leaves a `#TODO(agent):` marker carrying that class. The report
-  closes and is gone; the marker stays
-- Never omit the sweep: markers in this run's diff against `open`, files
-  written against files evidenced (`swept, 0 markers; 7 changed / 7 evidenced`).
-  While either pair disagrees the status is not `DONE` (`_coding/CONTRACT.md`)
+  and appears in the handoff's `open` (a `T0`: in its line), and only there:
+  no `TODO`, `FIXME`, `#TODO(agent):` or "later" note is written into code or a document
+- Never omit the sweep: no residual note and no hedge ("probably", "for now",
+  「暫定」, 「とりあえず」) in this run's diff, files written against files evidenced
+  (`swept, 0 notes; 7 changed / 7 evidenced`). While either fails the status
+  is not `DONE` (`_coding/CONTRACT.md`)
 <!-- /deliver:report -->
 
 ## Done when

@@ -1,34 +1,4 @@
 #!/usr/bin/env python3
-"""Run a checker on an engine that did not produce the work.
-
-`routes.yaml` defers every loop route's `checker` to run time, because all three
-CLIs read the same SKILL.md and any of them may be the one running. This resolves
-it: given the engine that is running, it picks one that is not.
-
-    make engines                     every declared engine answers, or says why
-    python3 coding-tools/engine.py --running claude --prompt-file p.txt --schema s.json
-
-**The running engine is stated, never sniffed.** codex launched from inside
-Claude Code inherits `CLAUDECODE` and `CLAUDE_CODE_*`, so a nested run reads as
-its parent and any env heuristic silently mis-identifies it — which would hand
-back a verdict from the very engine that was supposed to be excluded. `--running`
-is required, and absent it this stops.
-
-**A checker that did not run is not a checker that passed.** Every failure path
-here raises. Nothing returns a default verdict, nothing degrades to "assume
-fine": an engine missing from PATH, an engine that starts and produces no
-parseable object, a response that does not match the schema — each is an error
-with the engine's own words attached, because the alternative is a green run
-that verified nothing.
-
-Engine quirks, re-checked by `make engines` rather than dated:
-
-* `codex exec` rejects a schema without `additionalProperties: false`, at every
-  level. Schemas are normalised here so callers write ordinary JSON Schema.
-* `agy --print` returns an envelope; the validated object is `structured_output`.
-* `claude -p --json-schema` validates the object and returns it in the envelope's
-  `structured_output`; `result` carries the same object as a string.
-"""
 from __future__ import annotations
 
 import argparse
@@ -50,13 +20,11 @@ TIMEOUT = 600
 
 
 class EngineError(RuntimeError):
-    """The engine did not answer. Never a verdict."""
+    pass
 
 
 class Unchecked(EngineError):
-    """The schema asks for a check this runner cannot make. Unlike a mismatch,
-    it is never absorbed by `not`, `anyOf` or `oneOf`: a check that could not
-    run is not a check that failed, and treating it as one inverts the answer."""
+    pass
 
 
 def _types(schema: dict) -> list:
@@ -64,21 +32,12 @@ def _types(schema: dict) -> list:
     return t if isinstance(t, list) else [t]
 
 
-# Keywords whose values are schemas, by shape. Everything else is a literal —
-# a `const`, an `enum`, a `default` — and is copied, never rewritten.
 _SUBSCHEMA = {"items", "not", "additionalProperties", "if", "then", "else", "contains"}
 _SUBSCHEMA_LIST = {"anyOf", "oneOf", "allOf", "prefixItems"}
 _SUBSCHEMA_MAP = {"properties", "$defs", "definitions", "patternProperties"}
 
 
 def strict(schema):
-    """Every object closed, which is what codex requires and agy tolerates.
-
-    Recurses through the keywords that hold schemas and nothing else, so a
-    literal that happens to look like a schema is left as written. A map — an
-    object whose `additionalProperties` is a schema or `true` — cannot be closed
-    without changing what it accepts, so it stops rather than being narrowed.
-    """
     if not isinstance(schema, dict):
         return schema
     out = {}
@@ -94,8 +53,6 @@ def strict(schema):
     if "object" in _types(out):
         extra = schema.get("additionalProperties", False)
         if extra is not False:
-            # The schema's limit, not an engine's failure: codex may be any
-            # run's checker, so no engine is asked a schema it cannot take.
             raise Unchecked("an object open to further keys (additionalProperties "
                             f"{extra!r}) cannot be closed; codex rejects it open")
         out["additionalProperties"] = False
@@ -113,7 +70,6 @@ _JSON_TYPES = {"string": str, "boolean": bool, "object": dict, "array": list,
 
 
 def _same(a, b) -> bool:
-    """JSON equality: Python's `True == 1` would let a boolean pass for a number."""
     if isinstance(a, bool) or isinstance(b, bool):
         return type(a) is type(b) and a == b
     if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
@@ -133,13 +89,11 @@ def _finite_number(raw: str) -> float:
 def _integer(raw: str) -> int:
     try:
         return int(raw)
-    except ValueError:    # Python refuses to convert more than 4300 digits
+    except ValueError:
         raise EngineError(f"a {len(raw)}-digit integer is too long to read as an answer") from None
 
 
 def _loads(text: str):
-    """json.loads with the answer rules: finite numbers, readable integers, and
-    a nesting too deep to read reported as such rather than as a traceback."""
     try:
         return json.loads(text, parse_float=_finite_number, parse_constant=_finite_number,
                           parse_int=_integer)
@@ -148,8 +102,6 @@ def _loads(text: str):
 
 
 def _loads_lines(text: str):
-    """The value text opens with, by the answer rules, if it ends at the end of
-    a line; the lines after it are not read."""
     decoder = json.JSONDecoder(parse_float=_finite_number, parse_constant=_finite_number,
                                parse_int=_integer)
     try:
@@ -162,10 +114,6 @@ def _loads_lines(text: str):
 
 
 def _depths(lines: list[str]) -> list[int]:
-    """How many brackets are open where each line starts, outside strings. A
-    JSON string cannot cross a line, so a stray quote in a log misleads only
-    its own line; a stray bracket makes what follows it read as nested, which
-    refuses an answer rather than inventing one."""
     out, depth = [], 0
     for line in lines:
         out.append(depth)
@@ -185,9 +133,6 @@ def _depths(lines: list[str]) -> list[int]:
 
 
 def _one_document(text: str) -> bool:
-    """Whether text is exactly one JSON value, read leniently so that a value
-    the answer rules refuse (NaN, a huge integer) still counts as one. Nesting
-    too deep to read cannot be told apart, and is treated as one: refused."""
     lenient = json.JSONDecoder(parse_constant=float, parse_int=lambda _: 0)
     try:
         _, end = lenient.raw_decode(text)
@@ -199,7 +144,6 @@ def _one_document(text: str) -> bool:
 
 
 def _check_finite(obj) -> None:
-    """Non-JSON numbers are invalid even under an unconstrained subschema."""
     if isinstance(obj, float) and not math.isfinite(obj):
         raise EngineError(f"non-finite JSON number {obj!r} is not an answer")
     if isinstance(obj, dict):
@@ -211,12 +155,6 @@ def _check_finite(obj) -> None:
 
 
 def _check_schema(schema, where: str = "schema") -> None:
-    """Reject malformed or unsupported checks before any answer is evaluated.
-
-    A malformed subschema is not a failed match: absorbing it under `not` or
-    `anyOf` could approve an answer without applying the requested check. Walk
-    even inactive branches here, before starting a paid checker process.
-    """
     if isinstance(schema, bool):
         return
     if not isinstance(schema, dict):
@@ -257,19 +195,13 @@ def _check_schema(schema, where: str = "schema") -> None:
 
 
 def conforms(obj, schema: dict, where: str = "answer") -> None:
-    """Required keys and primitive types, checked here rather than trusted.
-
-    An engine's validation is the engine's claim, and the claim is what this
-    runner exists not to take on faith: `"refuted": "false"` is a string, and
-    read as truthy it reverses the verdict.
-    """
     _check_schema(schema)
     _check_finite(obj)
     _conforms(obj, schema, where)
 
 
 def _conforms(obj, schema, where: str) -> None:
-    if schema is True:                    # JSON Schema: `true` accepts anything
+    if schema is True:
         return
     if schema is False:
         raise EngineError(f"{where} is checked against a schema that accepts nothing")
@@ -307,7 +239,6 @@ def _conforms(obj, schema, where: str) -> None:
         ok = False
         for t in types:
             if t in ("number", "integer") and not isinstance(obj, bool):
-                # An int is checked as an int: float() of a 400-digit one overflows.
                 ok |= isinstance(obj, int) or (isinstance(obj, float) and (
                     t == "number" or obj.is_integer()))
             elif t in _JSON_TYPES:
@@ -319,7 +250,7 @@ def _conforms(obj, schema, where: str) -> None:
             if key not in obj:
                 raise EngineError(f"{where} has no {key!r}, which the schema requires")
         for key, sub in (schema.get("properties") or {}).items():
-            if key in obj and isinstance(sub, (dict, bool)):   # `false` is a schema too
+            if key in obj and isinstance(sub, (dict, bool)):
                 _conforms(obj[key], sub, f"{where}.{key}")
         extra = schema.get("additionalProperties", True)
         for key in set(obj) - set(schema.get("properties") or {}):
@@ -330,7 +261,6 @@ def _conforms(obj, schema, where: str) -> None:
 
 
 def run(engine: str, prompt: str, schema: dict) -> dict:
-    """Ask `engine` for one object matching `schema`. Raises rather than guessing."""
     try:
         _check_schema(schema)
         strict(schema)
@@ -393,32 +323,21 @@ def _ask(engine: str, prompt: str, schema: dict) -> dict:
 
 
 def _spawn(engine: str, argv: list[str]) -> subprocess.CompletedProcess:
-    """Every way the engine can fail to start or answer is an EngineError — a
-    caller asking several engines keeps the verdicts the others gave.
-
-    stdin is closed: `claude -p` appends what it reads there to the prompt, so a
-    hook's ref list or a CI pipe reached the engine as part of its question.
-
-    The engine runs in a session of its own, and a timeout kills all of it:
-    killing only the CLI left the tools and servers it started running on, an
-    agent still acting after its caller had given up on it."""
     try:
         proc = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, text=True, encoding="utf-8",
                                 errors="replace", start_new_session=True)
     except FileNotFoundError:
         raise EngineError(f"{engine} is not on PATH") from None
-    except (OSError, ValueError) as e:     # E2BIG, or a NUL in a prompt argument
+    except (OSError, ValueError) as e:
         raise EngineError(f"{engine} could not be started: {e}") from None
     try:
         stdout, stderr = proc.communicate(timeout=TIMEOUT)
-    except BaseException as e:             # a timeout, or the caller interrupted
+    except BaseException as e:
         try:
             os.killpg(proc.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-        # Wait for the process, not the pipes: anything that left the group
-        # and still holds them would make that wait endless.
         proc.wait()
         proc.stdout.close()
         proc.stderr.close()
@@ -432,7 +351,6 @@ def _spawn(engine: str, argv: list[str]) -> subprocess.CompletedProcess:
 
 
 def _as_argument(prompt: str) -> str:
-    """A prompt opening with `-` (YAML frontmatter, a rule) is read as an option."""
     return "\n" + prompt if prompt.startswith("-") else prompt
 
 
@@ -445,21 +363,12 @@ def _parse(engine: str, body: str) -> dict:
         pass
     except EngineError as e:
         refused = EngineError(f"{engine}: {e}")
-        # One whole document the rules refuse is refused: its inner lines are
-        # fragments of it, and `{"refuted": false}` nested inside an answer
-        # carrying NaN is not the answer. Only output with more than that
-        # document in it (a log, then the answer) is searched line by line.
         if _one_document(stripped):
             raise refused from None
     else:
         if isinstance(got, dict):
             return got
         raise EngineError(f"{engine} returned {type(got).__name__}, not an object")
-    # A log line after the answer is skipped, whatever it holds: `NaN` alone
-    # on a line is not the answer, and must not stop the search for it.
-    # The answer opens a line outside any bracket and may run over several:
-    # read one line at a time, a pretty-printed answer followed by a log, or
-    # cut off, gave up its `{"ok": true}` as the answer it was nested in.
     lines = stripped.split("\n")
     depth = _depths(lines)
     for i in reversed(range(len(lines))):
@@ -481,7 +390,6 @@ def _tail(r: subprocess.CompletedProcess) -> str:
 
 
 def other_than(running: str) -> str:
-    """An engine that is not the one running. Raises rather than falling back."""
     known = ENGINES.get("runs_on") or []
     if running not in known:
         raise EngineError(f"the running engine {running!r} is not one of {known}; "
@@ -497,7 +405,6 @@ SELFTEST = {"type": "object", "properties": {"ok": {"type": "boolean"}},
 
 
 def selftest() -> int:
-    """Ask each declared engine for one object. Reachability, not correctness."""
     bad = 0
     for engine in ENGINES.get("runs_on") or []:
         try:
@@ -510,8 +417,6 @@ def selftest() -> int:
     known = ENGINES.get("runs_on") or []
     print(f"engines reachable: {len(known) - bad}/{len(known)} of {known}   "
           f"any of them may be the one running")
-    # Unreachable is reported, never fatal: a machine without one of these still
-    # runs every other check, and a hook that fails on a missing CLI gets removed.
     return 0
 
 
@@ -526,16 +431,12 @@ def main() -> int:
     if a.selftest or not (a.engine or a.running or a.prompt_file or a.schema):
         return selftest()
     if not a.running:
-        # Naming the checker is not enough: without the running engine there is
-        # nothing to compare it with, and the maker could be marking its own work.
         print("need --running: the engine running this is stated, never guessed",
               file=sys.stderr)
         return 2
     if not (a.prompt_file and a.schema):
         print("need --prompt-file and --schema", file=sys.stderr)
         return 2
-    # Each input is read on its own, so the message names the one that failed:
-    # a parser's words say what is wrong, not in which file.
     try:
         prompt = pathlib.Path(a.prompt_file).read_text(encoding="utf-8")
     except (OSError, ValueError) as e:
@@ -547,14 +448,13 @@ def main() -> int:
         print(f"could not read the schema {a.schema}: {e}", file=sys.stderr)
         return 2
     try:
-        default_checker = other_than(a.running)  # validate even with an explicit checker
+        default_checker = other_than(a.running)
         engine = a.engine or default_checker
         if engine == a.running:
             raise EngineError(f"{engine} is the engine running this; "
                               "a verdict from it is not a check")
         got = run(engine, prompt, schema)
     except Unchecked as e:
-        # The caller's schema, not the engine: no engine was asked.
         print(f"schema: {e}", file=sys.stderr)
         return 2
     except EngineError as e:

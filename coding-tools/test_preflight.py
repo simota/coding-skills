@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""The preflight skill's worked example obeys the rules its playbooks state.
-
-`sheet.html` is read on every run as the form to follow, so a rank, a count or
-a claim that is wrong there is copied into every sheet written from it.
-"""
 from __future__ import annotations
 
 import pathlib
@@ -14,7 +9,7 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
-import refute                                       # noqa: E402
+import refute  # noqa: E402
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent / "skills" / "coding-plan-review"
 SHEET = (SKILL / "sheet.html").read_text(encoding="utf-8")
@@ -38,9 +33,6 @@ def views() -> dict[str, str]:
 
 class Sheet(unittest.TestCase):
     def test_a_rank_below_three_breaks_no_rule_and_a_rank_above_names_one(self):
-        """hunt.md: ranks 4-6 break no rule yet, and a Question takes the rank
-        of its bad answer. A card that names a rule and sits at rank 4 is a
-        blocking flaw filed where nothing stops the build."""
         for c in cards():
             with self.subTest(card=c["id"]):
                 self.assertEqual(bool(c["rules"]), c["rank"] <= 3,
@@ -86,17 +78,12 @@ class Sheet(unittest.TestCase):
                         else "gap" if flags or re.search(r'class="[^"]*\bq\b', body) else "")
                 chip = re.search(rf'<a(?: class="(\w+)")? href="#{v.lower()}">', SHEET)
                 self.assertEqual(chip.group(1) or "", want)
-                # The view says it of itself too: a reader scrolling past the
-                # index should not have to read under a drawing to learn its state.
                 head = re.search(rf'<section class="fig(?: s-(\w+))?" id="{v.lower()}">\s*<header>.*?'
                                  r'<span class="stt(?: (\w+))?">', SHEET, flags=re.S)
                 self.assertIsNotNone(head, f"{v} has no state on its header")
                 self.assertEqual((head.group(1) or "", head.group(2) or ""), (want, want))
 
     def test_a_question_about_a_rule_is_a_card_and_not_a_sentence(self):
-        """hunt.md: a Question takes the rank of its bad answer and blocks at
-        rank 1-3. One raised only in the words under a drawing stops nothing:
-        the plan could clear with the rule still breakable."""
         for v, body in views().items():
             for rule in re.findall(r"question for (R\d+)", body.split('class="under"')[-1]):
                 with self.subTest(view=v, rule=rule):
@@ -111,31 +98,23 @@ class Sheet(unittest.TestCase):
         self.assertEqual(int(said.group(1)), len(named))
 
     def test_a_thing_called_unread_has_no_reader_in_another_view(self):
-        """F8 removes the refund reasons because nothing reads them. A view that
-        fills a list from them is a reader, and the removal would break it."""
         unread = next(c for c in cards() if c["id"] == "f8")
         spec = views()["V15"]
         sources = [re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S)[2]
                    for row in re.findall(r"<tr><td>.*?</tr>", spec, flags=re.S)]
         self.assertFalse([s for s in sources if "refund reasons" in s.lower()],
                          "the screen spec reads what F8 says nothing reads")
-        # Dropping the table alone leaves the column that points at it.
         self.assertIn("column", unread["body"].split("Change</dt>")[1])
 
 
 class Seams(unittest.TestCase):
     def test_a_seam_whose_view_is_not_owed_is_not_a_finding(self):
-        """A job with states and no screen owes no screen view. The seam that
-        looks each state up on a screen would then report a flaw that is the
-        view's absence, which views.md allows."""
         seams = HUNT.split("## The seams")[1].split("\n## ")[0]
         self.assertIn("not owed", seams)
 
 
 class Lens(unittest.TestCase):
     def test_the_refuter_is_told_a_claim_may_be_about_a_plan(self):
-        """A preflight flaw cites a plan and code not yet built. A lens that
-        knows only code refutes it for citing a line that does not exist."""
         with mock.patch.object(refute.engine, "run", return_value={}) as run:
             refute.ask("codex", {"id": "F1", "claim": "two presses pay twice",
                                  "where": "docs/plans/order-refunds.md:14"})

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Regression checks for safe rendering and honest git figure results."""
 from __future__ import annotations
 
 import contextlib
@@ -13,8 +12,8 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
-import figures_check                               # noqa: E402
-import render                                      # noqa: E402
+import figures_check  # noqa: E402
+import render  # noqa: E402
 
 
 class SafeRender(unittest.TestCase):
@@ -84,8 +83,6 @@ class SafeRender(unittest.TestCase):
                 self.assertEqual(path.read_bytes(), contents)
 
     def test_a_failed_write_leaves_every_skill_as_it_was(self):
-        # Writing in place truncated each file as it went: under a file-size
-        # limit the first skill was rewritten and the last cut off mid-sentence.
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             first = self.skill(root, "coding-debug", self.SECTIONS)
@@ -158,7 +155,6 @@ class FigureFailures(unittest.TestCase):
                                 for f in failures), failures)
 
     def mutated(self, attribute: str, old: str, new: str, check, dirs: tuple[str, ...]) -> list[str]:
-        """The failures a check reports on a copy of its page with one edit."""
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             for name in dirs:
@@ -174,7 +170,6 @@ class FigureFailures(unittest.TestCase):
             return failures
 
     def test_a_false_scoping_listing_fails(self):
-        # The listing was never read: these edits, and deleting it, passed.
         dirs = ("scope", "empty")
         for old, new in (("$ git diff HEAD         -> f.txt s.txt ",
                           "$ git diff HEAD         -> f.txt s.txt u.txt"),
@@ -196,8 +191,6 @@ class FigureFailures(unittest.TestCase):
                      "branchd", "plain-pop", "discard")
 
     def test_a_recovery_outcome_stated_backwards_fails(self):
-        # Only the command names were checked: each of these edits states the
-        # opposite of what the check re-runs, and every one stayed green.
         for old, new in (
                 ("-> reflog still lists the commit; reset back restores it",
                  "-> the commit is gone for good; the reflog does not list it"),
@@ -208,8 +201,6 @@ class FigureFailures(unittest.TestCase):
                  "fatal: Not a valid object name      # unrecoverable"),
                 ("**left `untracked.txt` in place**", "**took `untracked.txt` with it**"),
                 ("leaves untracked files where they are", "deletes untracked files too"),
-                # Reading the page's own content back into the fixture made any
-                # printed line recover itself, and a qualifier kept a phrase present.
                 ("PRECIOUS-STAGED-WORK                 # recovered",
                  "(no output - the blob is gone)"),
                 ("dangling blob fd6d6213...", "dangling blob 0000000..."),

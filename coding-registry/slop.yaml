@@ -1,11 +1,3 @@
-# The classes of slop: code that reads as finished and is wrong at the level
-# of fact. This is the one definition. render.py writes the classes, numbered
-# in this order, between the `<!-- render:slop -->` markers of each page in
-# `into`, and `make drift` fails on a page that has moved away from it.
-# coding-implement reads this file itself, through its `registry/` link, before
-# it hands a diff off. `tools` names what can decide part of a class: setup gates
-# a class with one the host already has; a class with none stays a reading.
-
 into:
   - skills/coding-review/reference/machine-authored.md
 

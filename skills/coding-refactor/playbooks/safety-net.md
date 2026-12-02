@@ -16,10 +16,10 @@ These pin *actual* behaviour, whatever it is, not intended behaviour.
 
 If the function returns `"None"` as a string when given a null, the test
 asserts `"None"`. The goal is a tripwire that fires when
-your refactor changes anything, not a statement about what it should do. A
-`#TODO(agent): OUT-OF-SCOPE characterisation pins current behaviour, possibly
-wrong; confirm the intended behaviour` next to it, with the matching
-entry in `open`, tells the next reader what these are.
+your refactor changes anything, not a statement about what it should do. An
+`OUT-OF-SCOPE` entry in `open` (the characterisation pins current behaviour,
+whose intent is unconfirmed) tells the next reader what these are; the test
+file carries no note about it.
 
 ## When there is no seam
 

@@ -1,10 +1,4 @@
 #!/usr/bin/env python3
-"""The toolbox tool refuses what would mislead the next agent, and only that.
-
-The index is read in place of the tools, so each test here is a way a row could
-come to disagree with the file it describes, or a tool could be kept that only
-works where it was written.
-"""
 from __future__ import annotations
 
 import contextlib
@@ -16,7 +10,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
-import toolbox                                      # noqa: E402
+import toolbox  # noqa: E402
 
 HEADER = {
     "Purpose": "seed two tenants",

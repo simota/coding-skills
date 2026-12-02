@@ -1,9 +1,3 @@
-# Chains that recur, as control structure rather than prose.
-#
-# A chain of names expresses linear work only. Where a stage repeats until a
-# condition holds, the condition, the judge, and the hard stop are required —
-# without them "until it is good" has no stopping rule.
-
 bug-fix:
   pattern: linear
   when: "fix a bug and prepare commits or a PR"
@@ -54,18 +48,14 @@ review-to-zero:
   pattern: loop
   when: "land it with no outstanding findings"
   chain: [coding-review, coding-implement]
-  # Ranks are coding-review's severity ordering: 1 silent wrong results, 2 security
-  # and data loss, 3 crash on a reachable path, 4 wrong edge-case behaviour.
   oracle: "no unresolved finding of rank 1-4, and one full pass adds none"
-  checker: other-engine          # resolved at run time to one that is not running this
-  max_cycles: 4              # hand back rather than loop again
+  checker: other-engine
+  max_cycles: 4
 
 plan-to-zero:
   pattern: loop
   when: "prove a written plan before any of it is built"
   chain: [coding-plan-review, coding-plan]
-  # Ranks are coding-plan-review's hunt ordering: 1 a rule can be broken, 2 no way
-  # back, 3 a failure nobody owns. Ranks 4-6 are reported and the human decides.
   oracle: "no unresolved flaw of rank 1-3, and one full pass over every view and seam adds none"
-  checker: other-engine          # resolved at run time to one that is not running this
-  max_cycles: 3              # the same flaw back twice goes to the human
+  checker: other-engine
+  max_cycles: 3

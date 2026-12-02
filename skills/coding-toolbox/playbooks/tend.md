@@ -45,8 +45,8 @@ Rewriting a tool until it passes against a broken app deletes the evidence.
 
 5. Look for what is missing, only from evidence: a script in the recent
    history of the repo that was written twice, or an instruction in the host's
-   agent files that a tool would replace. A guess at what might be useful is not
-   a reason to add one
+   agent files that a tool would replace. A tool nothing in that evidence asks for
+   is not added
 6. Regenerate and check: `toolbox.py index`, then `toolbox.py check`
 7. Confirm the pointer: the host's agent instructions still tell a reader to
    open the index. Missing and not writable in this run: it goes in `open`

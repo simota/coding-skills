@@ -1,33 +1,4 @@
 #!/usr/bin/env python3
-"""Keep a project's shared toolbox honest: every tool says what it is for, and
-the index says exactly what the tools say.
-
-    python3 toolbox.py index [.agents/toolbox]
-    python3 toolbox.py check [.agents/toolbox]
-
-A toolbox is `<dir>/tools/`, one executable file per tool, and `<dir>/INDEX.md`.
-Each tool carries six header lines in a comment near its top:
-
-    # Purpose: seed a local database with two tenants
-    # Use when: a check needs data that crosses a tenant boundary
-    # Run: .agents/toolbox/tools/seed-tenants --db "$DATABASE_URL"
-    # Proves: prints `seeded 2 tenants` and exits 0
-    # Side effects: mutates — inserts rows into the database named by --db
-    # Verified: 2026-01-31 by running the Run line against an empty database
-
-**The index is generated, never written.** It is what an agent reads before
-writing a script of its own, so a row that disagrees with its tool sends the
-reader to the wrong one. `index` writes it from the headers and refuses while
-any header is incomplete; `check` fails when the file on disk differs.
-
-**`check` reads; it never runs a tool.** It can say a header is whole, a file
-is executable and nothing obviously pinned or secret is in it. Whether the tool
-still does what `Proves:` says is found by running it, which is the skill's
-work and not this file's. A clean check is not a working toolbox.
-
-Exit status: 0 nothing found, 1 at least one finding, 2 the invocation was
-refused.
-"""
 from __future__ import annotations
 
 import argparse
@@ -38,19 +9,17 @@ import sys
 
 FIELDS = ("Purpose", "Use when", "Run", "Proves", "Side effects", "Verified")
 EFFECTS = ("read-only", "scratch", "mutates")
-HEAD_LINES = 40          # a header further down than this is not at the top
-MAX_TOOLS = 20           # every agent that looks reads the whole index
+HEAD_LINES = 40
+MAX_TOOLS = 20
 DEFAULT_DIR = ".agents/toolbox"
 
 FIELD_RE = re.compile(rf"^\W*({'|'.join(FIELDS)}):\s*(.+?)\s*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\b")
 
-# What makes a tool work on one machine, in one session, for one person.
 PINNED = (
     (re.compile(r"(?<![\w.$}])/(?:Users|home)/[\w.-]+"), "an absolute home path"),
     (re.compile(r"\b[0-9a-f]{40}\b"), "a full commit hash"),
 )
-# High-precision shapes only. Finding none is not evidence there is none.
 SECRETS = (
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "a private key"),
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "an AWS access key id"),
@@ -92,7 +61,6 @@ def read(path: pathlib.Path) -> str | None:
 
 
 def header_findings(box: pathlib.Path) -> list[str]:
-    """What stops a tool from having an index row at all."""
     out = []
     for path in tool_files(box):
         name = f"tools/{path.name}"
@@ -155,7 +123,7 @@ def check(box: pathlib.Path, max_tools: int) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser = argparse.ArgumentParser(description="Keep a project's shared toolbox honest: every tool says what it is for, and the index says exactly what the tools say.")
     parser.add_argument("command", choices=("index", "check"))
     parser.add_argument("dir", nargs="?", default=DEFAULT_DIR)
     parser.add_argument("--max", type=int, default=MAX_TOOLS, dest="max_tools",

@@ -1,18 +1,4 @@
 #!/usr/bin/env python3
-"""Re-run the git behaviour the reference layer states, and compare.
-
-The reference pages claim things about git that are true of the git they were
-written against: that `-S` misses an equal-count edit, that three-dot diff means
-merge-base, that `restore .` leaves no trace and `git add` does. A `Verified:`
-date cannot notice when a new git changes one of those, and neither can a reader.
-
-    make figures
-
-Every check builds a throwaway repository, runs the command, and compares the
-result to what the page prints. Where the page prints an output, that output is
-parsed from the page rather than restated here, so editing the page to say
-something false fails too.
-"""
 from __future__ import annotations
 
 import os
@@ -24,8 +10,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-sys.dont_write_bytecode = True                     # no __pycache__ in the tools dir
-from fences import blocks as fenced_blocks         # noqa: E402
+sys.dont_write_bytecode = True
+from fences import blocks as fenced_blocks  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
@@ -36,18 +22,7 @@ SHIP = SKILLS / "coding-ship/SKILL.md"
 ORACLES = SKILLS / "coding-test/reference/oracles.md"
 failures: list[str] = []
 
-# The user's own git configuration is not part of the claim. A global hooks
-# path, a commit template or a signing requirement would change what these
-# commands do — or make a setup commit fail quietly — on one machine only.
-#
-# Every inherited GIT_* variable goes, not only the config ones. Run from a
-# pre-commit hook, git exports GIT_DIR and GIT_INDEX_FILE, and a throwaway
-# repository that inherits them is the real one: `reset --hard`, `branch -D`
-# and `gc --prune=now` below would run against the repository being committed.
 GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-# The global config is not the only per-user input: git also reads
-# $XDG_CONFIG_HOME/git/ignore and git/attributes by default, and either one can
-# hide an untracked file or turn a diff binary.
 GIT_ENV.update(XDG_CONFIG_HOME=os.devnull,
                GIT_CONFIG_COUNT="2",
                GIT_CONFIG_KEY_0="core.excludesFile", GIT_CONFIG_VALUE_0=os.devnull,
@@ -74,7 +49,6 @@ class Repo:
         return (r.stdout + r.stderr).strip()
 
     def must(self, *args: str) -> None:
-        """A setup step. If it fails, every comparison after it is against nothing."""
         r = subprocess.run(("git", *args), cwd=self.d, capture_output=True, text=True,
                            env=GIT_ENV)
         if r.returncode != 0:
@@ -90,7 +64,6 @@ class Repo:
 
 
 def page_text(page: pathlib.Path) -> str:
-    """A page that is gone or unreadable is a failure, not a traceback."""
     try:
         return page.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as e:
@@ -100,8 +73,6 @@ def page_text(page: pathlib.Path) -> str:
 
 
 def states(page: pathlib.Path, *commands: str) -> None:
-    """The page still says what the check re-runs. A check whose page has lost
-    the claim — or the page itself — is checking nothing, and says so."""
     text = page_text(page)
     for command in commands:
         if text and command not in text:
@@ -110,7 +81,6 @@ def states(page: pathlib.Path, *commands: str) -> None:
 
 
 def fenced(page: pathlib.Path, contains: str) -> list[str]:
-    """The lines of the first fenced block containing a marker string."""
     for b in fenced_blocks(page_text(page).splitlines()):
         if any(contains in l for l in b):
             return b
@@ -124,16 +94,6 @@ def subjects(out: str) -> list[str]:
 
 
 def printed_subjects(block: list[str], command: str) -> list[str]:
-    """The `<sha> <subject>` lines the page prints under one `$ git …` command.
-
-    The listing ends at the next prompt, and a trailing `# …` note is the page's
-    commentary, not output. Reading the whole block instead once took one
-    command's expectation from the other's listing, and passed by coincidence.
-
-    A line under the command that reads as neither is a claim the check would
-    not see — an eight-digit sha was skipped, and a commit added to the
-    listing passed — so it fails rather than being dropped.
-    """
     out, inside = [], False
     for line in block:
         if line.startswith("$ "):
@@ -151,8 +111,6 @@ def printed_subjects(block: list[str], command: str) -> list[str]:
 
 
 def check_pickaxe(tmp: pathlib.Path) -> int:
-    """history.md: -S counts occurrences, -G matches lines, so an equal-count
-    edit is invisible to -S."""
     r = Repo(tmp / "pickaxe")
     r.write("f.txt", "a=1\nb=2\n"); r.commit("c1")
     r.write("f.txt", "a=1\nb=3\n"); r.commit("c2")
@@ -162,9 +120,6 @@ def check_pickaxe(tmp: pathlib.Path) -> int:
     want_g = printed_subjects(fenced(HISTORY, "-Gb"), "log --oneline -Gb")
     n = 0
     if not want_s:
-        # The listing is what the comparison is against. Skipping when it stops
-        # parsing means an edit to the printed output drops the check and the
-        # green line just counts one behaviour fewer.
         fail(HISTORY, "the `-Sb` block no longer prints a `<sha> <subject>` listing "
                       "to compare against — the checker has stopped checking anything")
     else:
@@ -187,8 +142,6 @@ def check_pickaxe(tmp: pathlib.Path) -> int:
 
 
 def stat_counts(text: str) -> tuple[int, int, int | None] | None:
-    """(insertions, deletions, files) from a `--stat` summary, or None if it
-    prints none. `files` is None where the summary leaves the count out."""
     ins = re.search(r"(\d+) insertions?\(\+\)", text)
     dels = re.search(r"(\d+) deletions?\(-\)", text)
     files = re.search(r"(\d+) files? changed", text)
@@ -199,13 +152,10 @@ def stat_counts(text: str) -> tuple[int, int, int | None] | None:
 
 
 def same_stat(got: tuple | None, want: tuple) -> bool:
-    """A count the page prints is compared; one it leaves out is not."""
     return got is not None and got[:2] == want[:2] and want[2] in (None, got[2])
 
 
 def check_dots(tmp: pathlib.Path) -> int:
-    """history.md and diff-scoping.md: two-dot diff compares tips, three-dot
-    compares merge-base to the branch."""
     r = Repo(tmp / "dots")
     r.write("f.txt", "a=1\nb=2\n"); r.commit("c1")
     r.write("f.txt", "a=1\nb=3\nb=4\n"); r.commit("c3")
@@ -217,9 +167,6 @@ def check_dots(tmp: pathlib.Path) -> int:
     two = r.git("diff", "--stat", f"{base}..feat")
     three = r.git("diff", "--stat", f"{base}...feat")
     n = 0
-    # Both pages print the figures: history.md on the line after the command,
-    # diff-scoping.md after an arrow on the same line. Either way the counts are
-    # read off the page, so editing either page to a wrong figure fails.
     for page in (HISTORY, SCOPING):
         for marker, out, label in (("diff --stat main..feat", two, "two-dot"),
                                    ("diff --stat main...feat", three, "three-dot")):
@@ -251,15 +198,11 @@ def check_dots(tmp: pathlib.Path) -> int:
 
 
 def check_scoping(tmp: pathlib.Path) -> int:
-    """diff-scoping.md: git diff / --staged / HEAD each show a different subset,
-    and none of them shows an untracked file."""
     r = Repo(tmp / "scope")
     r.write("f.txt", "base\n"); r.commit("c1")
     r.write("f.txt", "base\nwork-tree-edit\n")
     r.write("s.txt", "staged\n"); r.must("add", "s.txt")
     r.write("u.txt", "never-added\n")
-    # The page's listing is the expectation: `$ git <cmd> -> <files>`, then the
-    # porcelain lines under `$ git status --porcelain`, each before any `#`.
     want: dict[str, list[str]] = {}
     porcelain_want: list[str] = []
     inside = False
@@ -284,12 +227,11 @@ def check_scoping(tmp: pathlib.Path) -> int:
             fail(SCOPING, f"`{cmd}` showed {got}, the page says {want[cmd]}")
         if "u.txt" in got:
             fail(SCOPING, f"`{cmd}` showed the untracked file; the page says no diff shows it")
-    # Not r.git: stripping the output would drop the leading space of ` M`.
     porcelain = subprocess.run(("git", "status", "--porcelain"), cwd=r.d, capture_output=True,
                                text=True, env=GIT_ENV).stdout.splitlines()
     if sorted(porcelain) != sorted(porcelain_want):
         fail(SCOPING, f"`status --porcelain` printed {porcelain}, the page says {porcelain_want}")
-    n += 2                               # no diff shows u.txt; porcelain does
+    n += 2
     empty = Repo(tmp / "empty")
     empty.write("a.txt", "x\n")
     if "fatal" not in empty.git("rev-parse", "HEAD").lower():
@@ -303,7 +245,6 @@ def check_scoping(tmp: pathlib.Path) -> int:
     return n
 
 
-# What recovery.md states for the behaviours check_recovery re-runs, read whole.
 RECOVERY_ROWS = {
     "reset --hard HEAD~1": "reflog still lists the commit; reset back restores it",
     "edit f.txt; restore .": "content gone; neither the reflog nor `fsck --lost-found` holds it",
@@ -319,17 +260,12 @@ STAGED = "PRECIOUS-STAGED-WORK"
 
 
 def check_recovery(tmp: pathlib.Path) -> int:
-    """recovery.md: committed work is recoverable, uncommitted work is not, and
-    `git add` alone puts content where fsck can still reach it."""
     states(RECOVERY, "reset --hard", "restore .", "fsck --lost-found", "stash -u",
            "checkout -f", "gc --prune=now", "branch -D",
            "a plain `pop` brings staged edits to tracked files back unstaged",
            "switch --discard-changes <branch>",
            "an untracked file in the way still stops the switch")
     states(SHIP, "a plain `pop` drops the staging of tracked edits")
-    # The outcomes the checks below re-run, as the page states them. A command
-    # name alone stayed when its outcome was edited to the opposite, and a
-    # phrase alone when a qualifier was wrapped round it: each is read whole.
     rows = {}
     for line in fenced(RECOVERY, "reset --hard HEAD~1     ->"):
         if "->" in line:
@@ -372,9 +308,6 @@ def check_recovery(tmp: pathlib.Path) -> int:
     if not found:
         fail(RECOVERY, "a staged blob was not reachable via fsck; "
                        "the page's cheapest-insurance claim rests on it")
-    # The transcript is the expectation, compared with the run rather than fed
-    # to it: fsck prints that blob's sha, cat-file is asked for that sha, and
-    # prints back exactly what the fixture staged.
     printed = {}
     block = fenced(RECOVERY, "$ git fsck --lost-found")
     for prompt, line in zip(block, block[1:]):
@@ -444,8 +377,6 @@ def check_recovery(tmp: pathlib.Path) -> int:
     r8 = Repo(tmp / "branchd")
     r8.write("f.txt", "v1\n"); r8.commit("c1")
     r8.must("branch", "doomed")
-    # Asked of git, not of `.git/logs/`: under the reftable format that path
-    # never exists, and the check could not fail.
     r8.must("reflog", "exists", "refs/heads/doomed")
     r8.git("branch", "-D", "doomed")
     gone = subprocess.run(("git", "reflog", "exists", "refs/heads/doomed"), cwd=r8.d,
@@ -485,9 +416,6 @@ def check_recovery(tmp: pathlib.Path) -> int:
 
 
 def check_stash_fix(tmp: pathlib.Path) -> int:
-    """oracles.md: `stash push -u -- <fix paths>` removes a fix that includes a
-    new file, leaves the test alone, and `pop --index` restores the working tree and
-    index; without `-u` the new file is refused."""
     states(ORACLES, "git stash push -u --", "git stash pop --index")
     n = 0
     for staged in (False, True):
@@ -514,8 +442,6 @@ def check_stash_fix(tmp: pathlib.Path) -> int:
             fail(ORACLES, "`stash pop --index` did not restore the whole fix and its staging state")
         n += 2
 
-    # Path-limited push leaves other staged edits in place, but its saved index
-    # still contains them. Applying that index a second time can conflict.
     r = Repo(tmp / "stash-test-staged")
     r.write("fix.txt", "bug\n"); r.write("test.txt", "t0\n"); r.commit("c1")
     r.write("fix.txt", "fixed\n"); r.write("test.txt", "NEW-TEST\n")
@@ -532,8 +458,6 @@ def check_stash_fix(tmp: pathlib.Path) -> int:
 
 
 def check_revert(tmp: pathlib.Path) -> int:
-    """oracles.md: `revert --no-commit` then `--abort` restores the fix, keeps an
-    unstaged test edit, and discards a staged one."""
     states(ORACLES, "git revert --no-commit", "git revert --abort")
     n = 0
     for staged in (False, True):
@@ -556,8 +480,6 @@ def check_revert(tmp: pathlib.Path) -> int:
                           f"it {'discards' if staged else 'keeps'} it")
         n += 1
 
-    # A fix committed with its test: the revert takes the test as well, and
-    # `checkout HEAD -- <test paths>` puts it back without blocking the abort.
     states(ORACLES, "git checkout HEAD -- <test paths>")
     r = Repo(tmp / "revert-with-test")
     r.write("fix.txt", "bug\n"); r.commit("c1")

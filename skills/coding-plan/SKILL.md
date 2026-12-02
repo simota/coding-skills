@@ -106,8 +106,9 @@ claim about existing behaviour is anchored to `file:line` (evidence:
 - **The plan names its own falsification.** "This is wrong if X" is what makes
   a plan checkable rather than persuasive
 - **The plan is scaffolding and says so**: each step names what is deleted from
-  it once built. What outlives the build is the decision and its reason, never
-  the shape, because the code is the only copy of that (`_coding/CONTRACT.md`)
+  it once built, and the file is deleted when the last step lands. The decision
+  and its reason move into the commit that builds it; the shape is the code's,
+  because the codebase is the only documentation (`_coding/CONTRACT.md`)
 <!-- deliver:report -->
 - Grade every claim: `executed` (it was run) supports completion;
   `inspected` (read back) only where nothing could be run and the entry says
@@ -117,12 +118,12 @@ claim about existing behaviour is anchored to `file:line` (evidence:
 - `status`: `DONE` (every criterion met, every file evidenced, zero
   `UNVERIFIED`, `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
 - Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`
-  and appears in the handoff's `open` (a `T0`: in its line); a run that may write
-  that file also leaves a `#TODO(agent):` marker carrying that class. The report
-  closes and is gone; the marker stays
-- Never omit the sweep: markers in this run's diff against `open`, files
-  written against files evidenced (`swept, 0 markers; 7 changed / 7 evidenced`).
-  While either pair disagrees the status is not `DONE` (`_coding/CONTRACT.md`)
+  and appears in the handoff's `open` (a `T0`: in its line), and only there:
+  no `TODO`, `FIXME`, `#TODO(agent):` or "later" note is written into code or a document
+- Never omit the sweep: no residual note and no hedge ("probably", "for now",
+  「暫定」, 「とりあえず」) in this run's diff, files written against files evidenced
+  (`swept, 0 notes; 7 changed / 7 evidenced`). While either fails the status
+  is not `DONE` (`_coding/CONTRACT.md`)
 <!-- /deliver:report -->
 
 ## Done when

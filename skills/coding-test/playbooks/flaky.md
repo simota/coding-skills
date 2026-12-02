@@ -54,8 +54,8 @@ test" destroys it.
 2. Fix by class, not by file. Silencing failures one at a time hides the pattern
 3. For each failure, establish whether the code or the test is wrong. The test
    was written by someone who believed something, so find out what before overruling them
-4. Anything genuinely unfixable now is quarantined with a `#TODO(agent):
-   UNVERIFIED` marker naming what is no longer covered, and it counts as
+4. Anything unfixable in this run is quarantined, with an `UNVERIFIED` entry in
+   `open` naming what is no longer covered, and it counts as
    `PARTIAL`. A skipped test is not a passing test
 
 ## Before calling a flake fixed

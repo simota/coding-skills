@@ -3,7 +3,7 @@
 
 Purpose: Getting the complete change set before judging it, and the commands that silently return a subset.
 
-Read when: starting any review, or when a review found nothing and that seems surprising.
+Read when: starting any review, or when a review of a change that touched code found nothing.
 
 Source: git — the commands below are re-run against the git actually installed, so there is no version to pin.
 

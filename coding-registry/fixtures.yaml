@@ -1,12 +1,3 @@
-# A record of misroutes.
-#
-# This does not reproduce how a model chooses. It is a proxy for finding
-# missing and duplicated signals, and "fixtures pass" does not mean "nothing
-# will be misrouted".
-#
-# When a misroute happens in real use, append the request here. This grows as a
-# record of accidents, not as a designed artifact.
-
 - ask: "where does the retry logic live"
   expect: coding-explore
 - ask: "what would this change break, blast radius please"
@@ -40,7 +31,6 @@
 - ask: "the pull request is too big, what merge order do you suggest"
   expect: coding-ship
 
-# Added after simulating selection over ordinary requests; each misrouted before.
 - ask: "TypeError in checkout.ts:42 when the cart is empty, fix the error"
   expect: coding-debug
 - ask: "add --verbose and --quiet options to the CLI"
@@ -68,7 +58,6 @@
 - ask: "write the PR description"
   expect: coding-ship
 
-# Added with coding-plan-review: a plan that exists is attacked, not re-planned.
 - ask: "visualise the implementation plan and find every design flaw before we build"
   expect: coding-plan-review
 - ask: "preflight this: draw the data flow and the failure paths"
@@ -76,7 +65,6 @@
 - ask: "draw a diagram of the written plan and try to break it"
   expect: coding-plan-review
 
-# Added with coding-toolbox: a script worth keeping is kept, not rewritten.
 - ask: "keep this throwaway script so the next agent can reuse it"
   expect: coding-toolbox
 - ask: "is there already a helper script for seeding the local database"
@@ -84,7 +72,6 @@
 - ask: "half the toolbox no longer runs, prune the stale tools"
   expect: coding-toolbox
 
-# Added with coding-setup: the ground is laid before the first task, not during it.
 - ask: "make this repo agent-ready before we let agents open pull requests"
   expect: coding-setup
 - ask: "write an AGENTS.md and a feature map for this project"
@@ -96,12 +83,10 @@
 - ask: "turn on required checks for the default branch"
   expect: coding-setup
 
-# Added with coding-garden: the tree is read before work goes on top of it.
 - ask: "run a garden pass before work starts on the billing module"
   expect: coding-garden
 - ask: "check tree health: any doc drift, or silent checks that pass on anything"
   expect: coding-garden
-# Ordinary asks that carry a word near garden's, and are not garden's.
 - ask: "add a health check endpoint to the API"
   expect: coding-implement
 - ask: "add a garden planner screen"

@@ -95,8 +95,7 @@ Every finding is checked against the source before it is reported (evidence:
 was actually run (evidence: `executed`).
 
 - This skill holds no `Edit`/`Write`: every residual goes in the handoff's `open`
-  with its own class, the `file:line` a marker belongs at, and `written: false`,
-  never as a write. A problem outside this change is `OUT-OF-SCOPE`
+  with its own class and the `file:line` it concerns, never as a write. A problem outside this change is `OUT-OF-SCOPE`
 - A finding that survives no check is `asserted`: it goes in only as a `Question`
   with the input that worries you, or is dropped ([severity](playbooks/severity.md))
 - **`DONE` here**: every pass ran over the whole diff. Stopped early under
@@ -112,12 +111,12 @@ was actually run (evidence: `executed`).
 - `status`: `DONE` (every criterion met, every file evidenced, zero
   `UNVERIFIED`, `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
 - Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`
-  and appears in the handoff's `open` (a `T0`: in its line); a run that may write
-  that file also leaves a `#TODO(agent):` marker carrying that class. The report
-  closes and is gone; the marker stays
-- Never omit the sweep: markers in this run's diff against `open`, files
-  written against files evidenced (`swept, 0 markers; 7 changed / 7 evidenced`).
-  While either pair disagrees the status is not `DONE` (`_coding/CONTRACT.md`)
+  and appears in the handoff's `open` (a `T0`: in its line), and only there:
+  no `TODO`, `FIXME`, `#TODO(agent):` or "later" note is written into code or a document
+- Never omit the sweep: no residual note and no hedge ("probably", "for now",
+  「暫定」, 「とりあえず」) in this run's diff, files written against files evidenced
+  (`swept, 0 notes; 7 changed / 7 evidenced`). While either fails the status
+  is not `DONE` (`_coding/CONTRACT.md`)
 <!-- /deliver:report -->
 
 ## Done when

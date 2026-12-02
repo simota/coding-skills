@@ -87,7 +87,7 @@ The budget is reported, never failed: [suite-cost](suite-cost.md) says why, and 
 - New behaviour comes with a test for it
 - No existing test is deleted or skipped without a person agreeing
 - A type error or lint warning is fixed, never silenced
-- No comment in code, except a cited outside constraint (ticket, spec, upstream issue), a directive a tool reads, a `#TODO(agent):` marker, a licence or provenance header, or a test's oracle identifier. What a comment would excuse is fixed in the code
+- No comment in code, except a cited outside constraint (ticket, spec, upstream issue), a directive a tool reads, a licence or provenance header, or a test's oracle identifier. No `TODO`, `FIXME` or `#TODO(agent):` note and no hedge ("probably", "for now", "fix later") in code or docs. What a comment would excuse is fixed in the code; what is unfinished is reported, not written down
 - <the host's own conventions that a linter does not hold>
 
 ## Verification

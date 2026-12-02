@@ -28,8 +28,8 @@ done: "<what this stage achieved, 1-3 lines>"
 evidence:
   "<path>": { level: executed, how: "<the specific command and what it showed>" }
 open:
-  - { what: "...", class: OUT-OF-SCOPE, marker: "<path>:<line>", written: true }
-swept: "2 markers / 2 in open; 7 changed / 7 evidenced"
+  - { what: "...", class: OUT-OF-SCOPE, at: "<path>:<line>" }
+swept: "0 notes; 7 changed / 7 evidenced"
 next: "<the skill that should receive this, or none>"
 ```
 
@@ -43,10 +43,8 @@ next: "<the skill that should receive this, or none>"
   `UNVERIFIED` stop the chain and go back to the human; `DEFERRED` and
   `OUT-OF-SCOPE` travel as record, so the receiver learns what was already
   decided against rather than rediscovering it
-- `written` says whether the `#TODO(agent):` marker is in the tree yet.
-  A run that may not write that file sets it `false` and names where the marker
-  belongs; the first receiver that may write a marker there places it and flips the flag
-  (`_coding/CONTRACT.md` § Residuals)
+- `at` names the `file:line` the residual concerns. `open` is its only copy:
+  nothing about it is written into the tree (`_coding/CONTRACT.md` § Residuals)
 - Review findings travel in `done`, each with rank and certainty; `open` is for residuals
 - Pass the change in state, not the working log. Reasoning does not travel
 
@@ -56,12 +54,10 @@ next: "<the skill that should receive this, or none>"
    not one, and a subset is a brief that lost a constraint in transit
 2. Does `open` hold a `BLOCKED` or `UNVERIFIED`? Hand back to the human
 3. Does every key of `evidence` exist on disk, and is every level above `asserted`?
-4. Do `swept` and `evidence` agree, and does every marker counted appear in
-   `open`? A coverage claim that does not add up is no coverage
-5. Is any `open` entry `written: false`? If your run may write a marker there
-   (`_coding/CONTRACT.md` § Residuals), placing it is part of your run
-6. Is any `inspected` level missing its reason? That is `asserted` renamed
-7. Does the work about to start fall under the brief's `excludes`?
+4. Does `swept` count zero notes, and do its files agree with `evidence`? A
+   coverage claim that does not add up is no coverage
+5. Is any `inspected` level missing its reason? That is `asserted` renamed
+6. Does the work about to start fall under the brief's `excludes`?
 
 ## Send-backs
 

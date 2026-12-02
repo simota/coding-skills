@@ -1,4 +1,3 @@
-"""pins.py fails on every way an interpreter can differ from the pins."""
 from __future__ import annotations
 
 import sys
@@ -9,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
-import pins                                        # noqa: E402
+import pins  # noqa: E402
 
 
 def installed(versions: dict[str, str]):
@@ -47,8 +46,6 @@ class Pins(unittest.TestCase):
             self.assertEqual(pins.mismatches(pins.requirements(path), installed({"a": "1.0"})), [])
 
     def test_every_line_of_the_repository_file_is_read_as_a_pin(self):
-        # Against an interpreter with nothing installed, a line read as a pin is
-        # reported missing; a line the parser refuses would be reported refused.
         found = pins.mismatches(pins.requirements(), installed({}))
         self.assertTrue(found)
         for line in found:

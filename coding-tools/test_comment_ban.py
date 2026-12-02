@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""The comment ban, held to what it promises to keep.
-
-Each case here came from a review finding that was reproduced before it was
-fixed: a ban that deletes what the contract keeps, and a gate that fails on it.
-"""
 from __future__ import annotations
 
+import ast
+import io
 import re
 import subprocess
 import sys
 import tempfile
+import tokenize
 import unittest
 from pathlib import Path
 
@@ -34,7 +32,6 @@ def bullet(page: str, opening: str) -> str:
 KEPT = {
     "a cited outside constraint": r"outside\s+constraint",
     "a directive a tool reads": r"directive\s+a\s+tool\s+reads",
-    "a #TODO(agent): marker": r"`#TODO\(agent\):`\s+marker",
     "a licence or provenance header": r"licence\s+or\s+provenance\s+header",
     "a test's oracle identifier": r"oracle\s+identifier",
 }
@@ -85,15 +82,21 @@ class KeptKinds(unittest.TestCase):
         self.assert_names_every_kept_kind(line_starting(templates, "- No comment in code"), "templates.md")
         self.assert_names_every_kept_kind(HOST_RULE, "lay.md")
 
+    def test_no_rule_keeps_a_residual_note(self):
+        templates = read("coding-setup", "reference", "templates.md")
+        never_trimmed = re.search(r"Never trimmed:.*?\.", read("_coding", "CONTRACT.md"), re.S).group(0)
+        for where, text in (("CONTRACT.md", never_trimmed), ("lay.md", HOST_RULE),
+                            ("templates.md", line_starting(templates, "- No comment in code"))):
+            with self.subTest(where=where):
+                self.assertNotRegex(text, r"`#TODO\(agent\):`\s+marker")
+
 
 class Gate(unittest.TestCase):
     def test_gate_passes_what_the_rule_keeps(self):
-        for sample in ("marker.py", "kept.py"):
-            with self.subTest(sample=sample):
-                self.assertEqual(gate_exit(sample), 0)
+        self.assertEqual(gate_exit("kept.py"), 0)
 
     def test_gate_fails_on_a_planted_excuse(self):
-        for sample in ("commented_out.py", "fixme.py", "hack.py", "bare_todo.py"):
+        for sample in ("commented_out.py", "fixme.py", "hack.py", "bare_todo.py", "marker.py"):
             with self.subTest(sample=sample):
                 self.assertNotEqual(gate_exit(sample), 0)
 
@@ -104,6 +107,79 @@ class Gate(unittest.TestCase):
     def test_gate_red_on_the_untouched_tree_is_not_wired(self):
         self.assertRegex(HOST_GATE, r"[Rr]ed on the untouched tree, they are not wired")
         self.assertIn("`coding-refactor`", HOST_GATE)
+
+
+sys.path.insert(0, str(ROOT / "coding-tools"))
+from fences import live_text  # noqa: E402
+
+TOOLS = ROOT / "coding-tools"
+CONFIG = [ROOT / "Makefile", TOOLS / "githooks" / "pre-commit", TOOLS / "ruff.toml",
+          TOOLS / "requirements.txt", *sorted((ROOT / "coding-registry").glob("*.yaml")),
+          *sorted((ROOT / ".github" / "workflows").glob("*.yml"))]
+HEDGE = re.compile(r"(?i)\b(probably|maybe|perhaps|hopefully|should work|for now|just in case|"
+                   r"might|seems?|etc)\b|たぶん|おそらく|とりあえず|一旦|暫定|様子見|念のため")
+QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」')
+
+
+def python_comments(source: str) -> list[int]:
+    return [tok.start[0] for tok in tokenize.generate_tokens(io.StringIO(source).readline)
+            if tok.type == tokenize.COMMENT
+            and not (tok.start[0] == 1 and tok.string.startswith("#!"))
+            and not re.fullmatch(r"#\s*noqa(:\s*[A-Z]+\d+(\s*,\s*[A-Z]+\d+)*)?", tok.string)]
+
+
+def docstrings(source: str) -> list[int]:
+    return [node.body[0].lineno for node in ast.walk(ast.parse(source))
+            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+            and node.body and isinstance(node.body[0], ast.Expr)
+            and isinstance(node.body[0].value, ast.Constant) and isinstance(node.body[0].value.value, str)]
+
+
+def config_comments(source: str) -> list[int]:
+    found = []
+    for number, line in enumerate(source.splitlines(), 1):
+        if number == 1 and line.startswith("#!"):
+            continue
+        bare = QUOTED.sub("", re.sub(r"'[^']*'", "", line))
+        if bare.lstrip().startswith("#") or re.search(r"\s#(\s|$)", bare):
+            found.append(number)
+    return found
+
+
+def hedges(markdown: str) -> list[int]:
+    return [line + 1 for line, text in sorted(live_text(markdown).items())
+            if HEDGE.search(QUOTED.sub("", text))]
+
+
+class OwnTree(unittest.TestCase):
+    def test_the_checks_fire_on_a_planted_sample(self):
+        self.assertEqual(python_comments("x = 1  # why\n"), [1])
+        self.assertEqual(python_comments("#!/usr/bin/env python3\nimport os  # noqa: F401\n"), [])
+        self.assertEqual(docstrings('def f():\n    """Explain."""\n    return 1\n'), [2])
+        self.assertEqual(config_comments("a: 1  # why\n# note\nb: '#x'\n"), [1, 2])
+        self.assertEqual(hedges("This probably works.\nNo \"probably\" here.\n`maybe`\n暫定対応\n"), [1, 4])
+
+    def test_the_tools_carry_no_comment_and_no_docstring(self):
+        for path in sorted(TOOLS.glob("*.py")):
+            source = path.read_text(encoding="utf-8")
+            with self.subTest(path=path.name):
+                self.assertEqual(python_comments(source), [])
+                self.assertEqual(docstrings(source), [])
+
+    def test_the_config_carries_no_comment(self):
+        for path in CONFIG:
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertEqual(config_comments(path.read_text(encoding="utf-8")), [])
+
+    def test_the_pages_carry_no_hedge(self):
+        pages = [ROOT / "README.md", *sorted(SKILLS.rglob("*.md")),
+                 *sorted((ROOT / "coding-registry" / "delivered").glob("*.md"))]
+        for path in pages:
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                self.assertEqual(hedges(path.read_text(encoding="utf-8")), [])
+
+    def test_no_document_restates_the_code(self):
+        self.assertFalse((ROOT / "docs").exists())
 
 
 if __name__ == "__main__":

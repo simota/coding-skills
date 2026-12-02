@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Static checks over the coding-* skill set.
-
-Every threshold and every piece of vocabulary comes from coding-registry/harness.yaml.
-Nothing is hard-coded here: a number written twice is a number that drifts.
-
-A rule earns its place only if CI can decide it. Anything needing judgement
-belongs in a review, not in this file.
-"""
 from __future__ import annotations
 
 import os.path
@@ -19,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.dont_write_bytecode = True                     # no __pycache__ in the tools dir
+sys.dont_write_bytecode = True
 from fences import code_spans, h2_lines, leading_code, links, live_text, marker_lines  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,16 +22,13 @@ def fail(rule: str, msg: str) -> None:
     FAILURES.append(f"{rule}: {msg}")
 
 
-# --- corpus ------------------------------------------------------------------
-
 class UniqueKeyLoader(yaml.SafeLoader):
-    """A repeated key must not silently replace an earlier permission or limit."""
 
     def construct_mapping(self, node, deep=False):
         seen = set()
         for key_node, _ in node.value:
             if key_node.tag == "tag:yaml.org,2002:merge":
-                continue  # An explicit key may override a YAML merge.
+                continue
             key = self.construct_object(key_node, deep=deep)
             try:
                 if key in seen:
@@ -55,7 +44,7 @@ class UniqueKeyLoader(yaml.SafeLoader):
 
 
 class RegistryLoadError(ValueError):
-    """A registry input could not be read or parsed; the corpus cannot run."""
+    pass
 
 
 def load(name: str):
@@ -75,22 +64,10 @@ def load(name: str):
         raise RegistryLoadError(f"{label}: cannot read registry: {error.strerror or error}") from error
 
 
-# The shape the rules read. Valid YAML of another shape crashed a rule with a
-# traceback, or passed it silently: a scalar where a list belongs is iterated
-# letter by letter. The gate judges only that, and what no rule judges (a
-# positive limit, a non-empty chain); whether a list may be empty or a key
-# absent is the rule's to say, in its own words, so lists here may be empty
-# and only keys read unconditionally are required.
-# `[x]` is a list of x; `{"*": x}` a mapping whose every value is x, and whose
-# other named keys are also required; a tuple is any one of its shapes; a plain
-# string other than TEXT/COUNT is that literal; a key ending in `?` may be
-# absent. Keys not named here are not read.
 COUNT = "a positive integer"
 TEXT = "a non-empty string"
 NONEMPTY = "non-empty"
 STRINGS = [str]
-# Read by a rule by name, on every run: absent, the rule crashed instead of the
-# gate naming the key, and an absent class `tools` read as "grants no Bash".
 LIMITS = ("skill_md_lines", "description_chars", "playbook_lines", "playbooks_per_skill",
           "shared_file_lines", "shared_lines_total", "skills_max", "routes_max",
           "route_stages_max", "repo_md_lines_total")
@@ -108,24 +85,19 @@ SHAPES = {
                        "residual_classes": STRINGS},
         "document_labels": STRINGS,
         "label_by_path": {"*": str}, "reference_headers": STRINGS,
-        # A version is text: YAML reads `2.40` as the number 2.4.
         "source_authorities?": {"*": (str, None)}, "source_none_marker?": str,
         "verified_markers?": STRINGS, "external_paths?": STRINGS, "rot_patterns": STRINGS,
-        # V35 reads every key. An empty own_word is in every body, so the rule
-        # could not fail; an empty contract names the shared directory itself.
         "signature": {"name": TEXT, "contract": TEXT, "vocabulary": TEXT,
                       "required_of": STRINGS, "own_word": TEXT},
         "delivered": {"*": {"section": str, "only?": str}},
     },
     "capabilities.yaml": {"*": {"class?": str, "does?": STRINGS, "signals?": STRINGS,
                                 "not?": [{"what?": str, "go?": str}]}},
-    # Nothing else judges an empty chain: V7 and V13 would iterate nothing.
     "routes.yaml": {"*": {"pattern?": str, "chain": (NONEMPTY, STRINGS)}},
 }
 
 
 def misshapen(value, shape, where: str) -> list[str]:
-    """Every place `value` departs from `shape`, by its path in the file."""
     at = where or "the file"
     if shape is TEXT:
         return [] if isinstance(value, str) and value.strip() else [f"{at} must be {TEXT}"]
@@ -175,9 +147,6 @@ def misshapen(value, shape, where: str) -> list[str]:
     return problems
 
 
-# V0 is the input gate. Keep valid imports available to the other tools, but
-# stop before deriving any corpus state from a registry that did not load, or
-# that loaded in a shape the rules do not read.
 try:
     H = load("harness.yaml")
     CAP = load("capabilities.yaml")
@@ -211,25 +180,17 @@ PLATFORM_DIRS = set(H["platform_dirs"])
 SKILLS_ROOT = ROOT / H["skills_dir"] if H.get("skills_dir") else ROOT
 SKILL_DIRS = sorted(p for p in SKILLS_ROOT.glob(f"{PREFIX}*") if (p / "SKILL.md").exists())
 SKILLS = [p.name for p in SKILL_DIRS]
-# A backticked token is a path if it contains a slash or names a file. Matching
-# only on the slash misses the bare sibling reference (`SIZING.md`), which is
-# the form that breaks: it resolves against the skill directory, not against
-# the directory the file writing it lives in.
 PATH_TOKEN_RE = re.compile(r"[^\s]*(?:/[^\s]*|\.(?:md|yaml|py))")
-# A marker in code (`#TODO(agent):`) is a mention of the convention, not a
-# marker; V22 reads only what renders outside code (`fences.live_text`).
 MARKER_RE = re.compile(r"#" + r"TODO\(agent\):")
 
 
 def read(p: Path) -> str:
-    """A page that cannot be read — a looping or dangling link — is a failure
-    to report, not a traceback that hides every other rule's result."""
     try:
         target = p.resolve(strict=True)
         if not target.is_relative_to(ROOT.resolve()):
             fail("V27", f"{p.relative_to(ROOT)} points outside the repo ({target})")
             return ""
-        return target.read_text(encoding="utf-8").removeprefix("\ufeff")   # a BOM is not content
+        return target.read_text(encoding="utf-8").removeprefix("\ufeff")
     except (OSError, RuntimeError, UnicodeDecodeError) as e:
         fail("V27", f"{p.relative_to(ROOT)} cannot be read: {getattr(e, 'strerror', None) or e}")
         return ""
@@ -239,16 +200,9 @@ _FRONTMATTER: dict[str, dict] = {}
 
 
 def frontmatter(text: str, label: str) -> dict:
-    """Parsed as YAML, which is how a CLI reads it. A line-by-line reading saw
-    only the first line of a continued description, so length and wording rules
-    checked a fragment of what the listing actually carries.
-
-    Parsed once per page, so a broken header is reported once and by name
-    rather than by every rule that reads it."""
     if label in _FRONTMATTER:
         return _FRONTMATTER[label]
     out: dict = {}
-    # Only unindented `---` lines delimit it; one inside a block scalar does not.
     m = re.match(r"---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", text, re.S)
     if m:
         try:
@@ -271,8 +225,6 @@ def frontmatter(text: str, label: str) -> dict:
 
 
 def walk(d: Path):
-    """Every entry under d, not descending through a link — `_coding` and
-    `registry` are judged as links, not re-walked as directories."""
     try:
         if not d.resolve(strict=True).is_relative_to(ROOT.resolve()):
             fail("V27", f"{d.relative_to(ROOT)} points outside the repo")
@@ -288,13 +240,10 @@ def walk(d: Path):
 
 
 def _commonmark_lines(text: str) -> list[str]:
-    """Lines as CommonMark counts them: split at \\n, \\r\\n and a bare \\r, but
-    not at \\f, \\x85 or \\u2028, where splitlines() also splits."""
     return re.sub(r"\r\n?", "\n", text).removesuffix("\n").split("\n")
 
 
 def sections(text: str) -> dict[str, str]:
-    """Level-2 headings as rendered — one inside code is text, not a section."""
     out, cur, buf = {}, None, []
     lines = _commonmark_lines(text)
     heads = h2_lines(lines)
@@ -312,8 +261,7 @@ def sections(text: str) -> dict[str, str]:
 
 
 def section_links(text: str, title: str) -> list[str]:
-    """Parse the whole page so a link may use a definition in another section."""
-    lines = _commonmark_lines(text)   # numbered as links() numbers them
+    lines = _commonmark_lines(text)
     heads = list(h2_lines(lines).items())
     targets = []
     for index, (start, name) in enumerate(heads):
@@ -338,15 +286,13 @@ def link_paths(base: Path, targets: list[str]) -> set[Path]:
         try:
             path = local_link_path(href)
         except ValueError:
-            continue  # V8 reports malformed URLs.
+            continue
         if path:
             found.add(Path(os.path.normpath(base / path)))
     return found
 
 
 def inline_paths(text: str) -> list[str]:
-    """Backticked paths, each without an `#anchor` or a `:line` after it: those
-    point into the file, and the file is what has to resolve."""
     found = []
     for value in code_spans(text):
         path = re.sub(r":\d+(?::\d+)?$", "", value.split("#", 1)[0])
@@ -358,8 +304,6 @@ def inline_paths(text: str) -> list[str]:
 FIXED_SECTIONS = ["Owns", "Before starting", "Decide first",
                   "Always / Never", "Verify with", "Done when"]
 
-
-# --- rules -------------------------------------------------------------------
 
 def v1_sizes():
     for d in SKILL_DIRS:
@@ -393,7 +337,6 @@ def v2_description_terms():
 
 
 def v3_roster():
-    # Every key, prefixed or not: a misspelt one is still read by V9 and V10.
     declared = set(CAP)
     if declared != set(SKILLS):
         fail("V3", f"capabilities.yaml vs disk: only in yaml={sorted(declared - set(SKILLS))} "
@@ -413,9 +356,6 @@ def v4_playbook_orphans():
 
 
 def _flat(rule: str, kind: str) -> None:
-    """Pages of a kind sit directly in its directory. The budget, label, link
-    and orphan rules read one level, so a page one directory down was checked
-    by none of them."""
     for d in SKILL_DIRS:
         for sub in sorted(p for p in (d / kind).glob("*") if p.is_dir()):
             fail(rule, f"{d.name}/{kind}/{sub.name}/ is a directory; {kind} pages sit directly "
@@ -434,7 +374,6 @@ def v5_playbook_budget():
 
 
 def _shared_pages() -> list[tuple[int, str]]:
-    """(lines, name) of each shared page: one definition for the budget and the usage line."""
     return [(len(read(f).splitlines()), f.name)
             for f in sorted((SKILLS_ROOT / SHARED).glob("*.md"))]
 
@@ -444,8 +383,6 @@ def _repo_markdown_lines() -> int:
 
 
 def v6_budgets():
-    # The budgets, labels and path rules read the shared directory one level
-    # down, as _flat says of playbooks/; a page in a subdirectory escaped them all.
     for sub in sorted(p for p in (SKILLS_ROOT / SHARED).glob("*") if p.is_dir()):
         fail("V6", f"{SHARED}/{sub.name}/ is a directory; shared pages sit directly "
                    f"in {SHARED}/, where the rules read them")
@@ -472,7 +409,6 @@ def v8_links():
     for f in ROOT.rglob("*.md"):
         if ".git" in f.parts:
             continue
-        # A link shown in code is an example, not a link.
         for target in links(read(f)):
             try:
                 local = local_link_path(target)
@@ -505,9 +441,6 @@ def v9_signals():
 
 
 def _says(text: str, phrase: str) -> bool:
-    """A signal is matched as words, a plural included. As a substring, `diff`
-    matched "different" and `where` matched "somewhere", and the fixtures
-    passed on noise; as an exact word, `regression test` missed "tests"."""
     return re.search(rf"(?<!\w){re.escape(phrase)}s?(?!\w)", text) is not None
 
 
@@ -548,7 +481,6 @@ def v12_prefix():
 def v13_route_budget():
     if len(ROUTES) > LIM["routes_max"]:
         fail("V13", f"{len(ROUTES)} routes (max {LIM['routes_max']})")
-    # A budget declared and never read is a number that only looks enforced.
     for name, r in ROUTES.items():
         n = len(r.get("chain", []))
         if n > LIM["route_stages_max"]:
@@ -615,8 +547,6 @@ def v17_delivery():
             if got != want:
                 fail("V17", f"{d.name}/SKILL.md {key} block differs from "
                             f"coding-registry/delivered/{key}.md (run: make render)")
-            # Placement is where the marker line sits, not whether the section
-            # quotes the marker: a sentence naming it there is not the block.
             heads = sorted(h2_lines(lines).items())
             starts = [i for i, title in heads if title == spec["section"]]
             if not any(start < span[0] < min((i for i, _ in heads if i > start),
@@ -629,38 +559,25 @@ def v18_signals_in_description():
     for d in SKILL_DIRS:
         desc = _norm(frontmatter(read(d / "SKILL.md"), d.name).get("description", ""))
         for s in CAP.get(d.name, {}).get("signals", []):
-            # Whole words, as V10 routes: `refactor` inside "Refactoring" is
-            # not the word a request carries.
             if not _says(desc, _norm(s)):
                 fail("V18", f"{d.name} signal {s!r} is not literal in its description; "
                             "the listing carries nothing else")
 
 
 def v19_paths_resolve():
-    """Every path a skill can be told to read must resolve from its own directory.
-
-    A skill is handed its own directory as the base, and paths are normalised
-    lexically, so `..` never travels back through the install symlink. That
-    applies to the shared contracts too — they are read *by* a skill, so a
-    sibling-relative path in them points at nothing once installed.
-    """
     if not SKILL_DIRS:
-        return  # V3 reports the missing roster.
+        return
     probe = SKILL_DIRS[0]
     shared = sorted((SKILLS_ROOT / SHARED).glob("*.md"))
     for d in SKILL_DIRS:
-        # reference/ is read by the skill exactly as a playbook is, only later.
         readable = [d / "SKILL.md"] + sorted(d.glob("playbooks/*.md")) \
             + sorted(d.glob("reference/*.md"))
         for f in readable:
             _check_paths(f, d, f"{d.name}/{f.relative_to(d)}", f.relative_to(d).parent)
-    for f in shared:                      # checked once, against one skill dir
+    for f in shared:
         _check_paths(f, probe, f"{SHARED}/{f.name}", Path(SHARED))
 
 
-# A backticked path is a reference to this set only if it names a file or sits
-# under one of the set's own roots. `node_modules/` in a search playbook is an
-# example of the reader's project, not a pointer into this repo.
 def _is_own_reference(p: str) -> bool:
     if any(p == x or (x.endswith("/") and p.startswith(x))
            for x in H.get("external_paths", [])):
@@ -671,15 +588,11 @@ def _is_own_reference(p: str) -> bool:
 
 
 def _check_paths(f: Path, base: Path, label: str, where: Path) -> None:
-    """Backticked paths are read from the skill directory; markdown links from
-    the file that holds them (`where`, relative to the skill directory). Either
-    way the path is normalised lexically, so a link whose `..` climbs out of
-    the skill directory points at nothing once installed."""
     for href in links(read(f)):
         try:
             target = local_link_path(href)
         except ValueError:
-            continue  # V8 reports malformed URLs.
+            continue
         if not target or Path(target).is_absolute():
             continue
         norm = os.path.normpath(str(where / target))
@@ -700,23 +613,11 @@ def _check_paths(f: Path, base: Path, label: str, where: Path) -> None:
                         "skill directory")
 
 
-# A definition, as against a mention: a table row or a heading that opens with
-# the word. `patterns` and `checkers` are route vocabulary and live in
-# routes.yaml, so no page is asked to define them.
 DEFINITION_FORMS = (("row", "{w}"), ("row", "[{w}]"), ("heading", "{w}"))
 ROUTE_VOCAB = {"patterns", "checkers"}
 
 
 def v20_contract_vocabulary():
-    """Every declared word is defined on a shared page, not merely named there.
-
-    The earlier form asked whether the word appeared anywhere in CONTRACT.md,
-    and a word used in a sentence passed as defined — so a definition that was
-    replaced by a mere mention did not trip it. A definition is a row or a
-    heading, and every vocabulary key is held to it, not three. Both are read
-    as rendered: the same characters inside a sentence, a later cell, a code
-    block or a comment are a mention of the form, not the form.
-    """
     defined = set()
     for p in (SKILLS_ROOT / SHARED).glob("*.md"):
         defined |= leading_code(read(p))
@@ -731,8 +632,6 @@ def v20_contract_vocabulary():
 
 
 def delivered_block(text: str, key: str) -> tuple[int, int] | None:
-    """Line indices of a delivered block's two markers — whole lines outside any
-    fence, exactly one of each, in order — or None."""
     lines = text.splitlines()
     opens = marker_lines(lines, f"<!-- deliver:{key} -->")
     closes = marker_lines(lines, f"<!-- /deliver:{key} -->")
@@ -751,9 +650,6 @@ def strip_delivered(text: str) -> str:
 
 
 def shows(text: str, word: str, *, whole_word: bool = False) -> bool:
-    """Whether a reader sees `word` — in rendered prose or in code — rather than
-    only in a comment, an attribute or a script. With `whole_word`, `executed`
-    is not found inside `unexecuted`."""
     pattern = (rf"(?<![\w-]){re.escape(word)}(?![\w-])" if whole_word
                else re.escape(word))
     return any(re.search(pattern, fragment)
@@ -769,29 +665,17 @@ def v21_verify_names_a_grade():
                         "the delivered block does not count")
 
 
-def v22_markers_classified():
+def v22_no_markers():
     for f in ROOT.rglob("*.md"):
         if ".git" in f.parts or f.parts[-2:-1] == ("delivered",):
             continue
-        for i in unclassified_markers(read(f)):
-            fail("V22", f"{f.relative_to(ROOT)}:{i + 1} marker carries no residual class")
+        for i in live_markers(read(f)):
+            fail("V22", f"{f.relative_to(ROOT)}:{i + 1} a residual note is written into the tree; "
+                        "the residual belongs in the handoff's `open`")
 
 
-def unclassified_markers(text: str) -> list[int]:
-    """Lines whose rendered marker has no residual class. The class may sit in
-    code on the line (`UNVERIFIED`) or be spelled with references in HTML, so
-    rendered prose and code are checked separately. Hidden comments and
-    attributes cannot supply a class that no reader sees."""
-    classes = [re.compile(rf"(?<![\w-]){re.escape(word)}(?![\w-])")
-               for word in VOCAB["residual_classes"]]
-    missing = []
-    for line, rendered in sorted(live_text(text).items()):
-        if not MARKER_RE.search(rendered):
-            continue
-        visible = [rendered, *code_spans(text, line_range=(line, line + 1), include_html=True)]
-        if not any(pattern.search(fragment) for pattern in classes for fragment in visible):
-            missing.append(line)
-    return missing
+def live_markers(text: str) -> list[int]:
+    return [line for line, rendered in sorted(live_text(text).items()) if MARKER_RE.search(rendered)]
 
 
 def v23_labels():
@@ -812,7 +696,7 @@ def v23_labels():
         if want is None:
             continue
         lines = read(f).splitlines()
-        if lines and lines[0].rstrip() == "---":         # skip frontmatter
+        if lines and lines[0].rstrip() == "---":
             end = next((i for i, l in enumerate(lines[1:], 1) if l.rstrip() == "---"), 0)
             lines = lines[end + 1:]
         first = next((l for l in lines if l.strip()), "")
@@ -826,8 +710,6 @@ OWN_DIRS = {Path(__file__).resolve().parent.name, "coding-registry"}
 def v24_rendered_tables():
     routing = read(SKILLS_ROOT / ROUTING_FILE)
     readme = read(ROOT / "README.md")
-    # Listed is a row whose first cell is the name: a skill dropped from the
-    # table and still mentioned in prose is not listed. README links its rows.
     routing_rows = leading_code(routing)
     readme_rows = leading_code(readme, linked=True)
     for name in SKILLS:
@@ -837,9 +719,6 @@ def v24_rendered_tables():
             fail("V24", f"README.md does not list {name}")
     for doc, text in ((SKILLS_ROOT / ROUTING_FILE, routing), (ROOT / "README.md", readme)):
         for found in set(re.findall(rf"`({PREFIX}[a-z][a-z-]*)`", text)):
-            # The set's own tools and registry carry the prefix as V28 requires
-            # and are no skill. Only they: a retired skill's directory left on
-            # disk is still a name that does not exist.
             if found not in SKILLS and found not in OWN_DIRS:
                 fail("V24", f"{doc.relative_to(ROOT)} names {found}, which does not exist")
 
@@ -864,8 +743,6 @@ def v26_boundaries_real():
 
 
 def v27_symlinks_stay_inside():
-    """What a skill reaches must live in this repo, and must actually be there."""
-    # Every link at any depth, in each skill and in the shared directory.
     for d in SKILL_DIRS + [SKILLS_ROOT / SHARED]:
         for entry in walk(d):
             if not entry.is_symlink():
@@ -883,22 +760,12 @@ def v27_symlinks_stay_inside():
 
 
 def v28_namespace_agrees():
-    """One declaration, and every namespaced name derived from it.
-
-    A skills directory is flat and shared with every other set on the machine,
-    so the names that travel there carry the set and the names that do not
-    travel stay inside a skill directory.
-    """
     if PREFIX != f"{SET}-":
         fail("V28", f"prefix is {PREFIX!r}; set {SET!r} requires {SET + '-'!r}")
     if SHARED != f"_{SET}":
         fail("V28", f"shared_dir is {SHARED!r}; set {SET!r} requires {'_' + SET!r}")
     if not (SKILLS_ROOT / SHARED).is_dir():
         fail("V28", f"{SHARED}/ does not exist")
-    # Every directory this set owns carries the set name. The alternative rule —
-    # "prefix only what gets installed" — needs a judgement about what travels,
-    # and a sibling set's install line (`cp -R coding-* _common <skills dir>`)
-    # is what that judgement looks like when it is wrong.
     for d in sorted(list(ROOT.iterdir()) + list(SKILLS_ROOT.iterdir() if SKILLS_ROOT != ROOT else [])):
         if not d.is_dir() or d.name in PLATFORM_DIRS:
             continue
@@ -909,33 +776,19 @@ def v28_namespace_agrees():
 
 
 def stated_lines(text: str) -> list[str]:
-    """The page's lines as written, with each one a reader does not see — inside
-    an HTML comment or a code block — left blank. A header is read where it
-    opens its line, so the positions are kept; one only a comment holds is
-    missing, as one never written is."""
     live = live_text(text)
     return [line if i in live or code_spans(text, line_range=(i, i + 1), include_html=True)
             else "" for i, line in enumerate(source_lines(text))]
 
 
 def source_lines(text: str) -> list[str]:
-    """Lines as CommonMark numbers them, which is how `live_text` keys them:
-    `splitlines` also breaks at a form feed or U+2028, and every line after one
-    would be judged by its neighbour's visibility."""
     return re.split(r"\r\n?|\n", text.removesuffix("\n"))
 
 
 def v29_reference_headers():
-    """reference/ carries no line budget, so it carries headers instead.
-
-    A file with no stated purpose and no date of last check is indistinguishable
-    from one that is still true, which is how a deferred layer rots quietly.
-    """
     want = H["reference_headers"]
     for d in SKILL_DIRS:
         for f in sorted((d / "reference").glob("*.md")) if (d / "reference").exists() else []:
-            # A header opens its line: V31 and V37 read it there and leave a
-            # missing one to this rule, so `**Verified:**` is missing to all three.
             head = stated_lines(read(f))[:12]
             for header in want:
                 if not any(l.startswith(header) for l in head):
@@ -945,7 +798,6 @@ def v29_reference_headers():
 
 
 def v30_reference_orphans():
-    """A reference nothing points at is never read and never noticed as stale."""
     _flat("V30", "reference")
     for d in SKILL_DIRS:
         ref_dir = d / "reference"
@@ -963,12 +815,6 @@ def v30_reference_orphans():
 
 
 def v31_verified_names_a_check():
-    """A `Verified:` date cannot fail, so the line has to say what can.
-
-    Either it names what re-checks the page, or it says that nothing does. Both
-    are acceptable; what is not is a bare date, which reads exactly like a
-    checked page and is indistinguishable from one that has rotted.
-    """
     markers = H.get("verified_markers")
     if not markers:
         fail("V31", "harness.yaml declares no verified_markers; this rule is checking nothing")
@@ -978,9 +824,7 @@ def v31_verified_names_a_check():
             lines = stated_lines(read(f))
             start = next((i for i, l in enumerate(lines) if l.startswith("Verified:")), None)
             if start is None:
-                continue                      # V29 already reports the missing header
-            # To the next header, as V37 reads `Source:`: a `Source:` line that
-            # follows directly is not what re-checks this page's date.
+                continue
             block = [lines[start]]
             for l in lines[start + 1:]:
                 if not l.strip() or any(l.startswith(h) for h in H["reference_headers"]):
@@ -992,14 +836,6 @@ def v31_verified_names_a_check():
                             "else; name what re-checks it, or say `no automated check`")
 
 def v32_checker_engine():
-    """A loop route's checker is resolved against the engine that is running.
-
-    `checker: external` checked nothing. Naming an engine instead was no better:
-    all three CLIs read this SKILL.md, so a checker pinned to `codex` is the
-    maker marking its own work on any run that is codex. What can be checked
-    here is that the set names more than one engine — otherwise no run has an
-    independent one to reach for — and that the route defers the choice.
-    """
     eng = H.get("engines") or {}
     runs_on = eng.get("runs_on") if isinstance(eng, dict) else None
     if not isinstance(runs_on, list) or any(not isinstance(name, str) or not name.strip() for name in runs_on):
@@ -1027,13 +863,6 @@ def v32_checker_engine():
 
 
 def v33_refutation_lens():
-    """The set says what a refuting engine should attack, and what breaks a claim.
-
-    `refute.py` is identical in every set; the lens is what makes it adversarial
-    rather than a second opinion, and it is the one part that cannot be shared.
-    A set holding the tool and no framing would ask two engines to review — which
-    is the thing an adversarial pass exists to not be.
-    """
     r = H.get("refutation") or {}
     for key in ("lens", "refuted_when"):
         if not isinstance(r.get(key), str) or not r[key].strip():
@@ -1042,19 +871,6 @@ def v33_refutation_lens():
 
 
 def v34_tools_reachable():
-    """Every declared tool is reachable from a skill exactly where it is runnable.
-
-    Linked into a skill whose class withholds `Bash`, a tool is decoration that
-    reads like a capability. Missing from one that holds `Bash`, the skill has to
-    shell out to a path outside its own directory, which does not resolve. Tying
-    the link to the grant makes the absence checked rather than accidental — a set
-    where no skill can run one says so out loud.
-
-    The list is `linked_tools` in harness.yaml, so adding a tool costs one line
-    and is checked the same way as the ones already there. The tools directory is
-    never linked whole: a skill holding `Bash` and all of it could edit the
-    harness it is part of, `render.py` included.
-    """
     declared_tools = H.get("linked_tools") or {}
     if not declared_tools:
         fail("V34", "harness.yaml declares no linked_tools; this rule is "
@@ -1088,18 +904,15 @@ def v34_tools_reachable():
                     if target != source.resolve():
                         fail("V34", f"{d.name}/{tool} points at {target}, not the set's own")
                 except (OSError, RuntimeError):
-                    continue  # V27 reports a broken or looping link.
+                    continue
     tools_dir = (ROOT / f"{SET}-tools").resolve()
     for d in SKILL_DIRS:
         for entry in walk(d):
             label = entry.relative_to(SKILLS_ROOT)
-            # Judged by where it points, not by its name, and at any depth:
-            # `tools -> coding-tools`, `render -> render.py`, or a link to the
-            # repo root reaches the harness as surely as a `.py` does.
             try:
                 target = entry.resolve(strict=True) if entry.is_symlink() else None
             except (OSError, RuntimeError):
-                continue                      # V27 reports a broken or looping link
+                continue
             if target is not None and (target == tools_dir or target in tools_dir.parents):
                 fail("V34", f"{label} reaches the whole {SET}-tools/; "
                             "tools are linked one by one")
@@ -1114,24 +927,11 @@ def v34_tools_reachable():
 
 
 def v35_signature():
-    """The mechanism this set has and its siblings do not, checked the same way.
-
-    Each set declares one signature mechanism in `signature:` — the contract
-    that carries it, the vocabulary it introduces, and the skills that owe it.
-    The rule is identical in every set; only the declaration differs, which is
-    what keeps six copies of this file from becoming six dialects.
-
-    The delivered block states the rule inside every skill. A skill that owes
-    the mechanism also names its own half of it, because a rule stated
-    everywhere and owned nowhere is a ritual.
-    """
     contract = f"{SHARED}/{SIGNATURE['contract']}"
     path = SKILLS_ROOT / contract
     if not path.exists():
         fail("V35", f"signature names {contract}, which does not exist")
         return
-    # A definition is a row or a heading, as V20 reads one: a sentence that
-    # mentions the word, or a comment holding a row, defines nothing.
     defined = leading_code(read(path))
     for word in VOCAB[SIGNATURE["vocabulary"]]:
         if not {("row", word), ("heading", word)} & defined:
@@ -1149,18 +949,6 @@ def v35_signature():
 
 
 def v36_finding_visuals():
-    """A finding a reader has to reassemble gets a picture, and the picture is
-    held to the same standard as the words.
-
-    `finding_visuals` in harness.yaml names the triggers, the forms and the
-    floor; this checks the review skill actually defines each of them, and that
-    its `Decide first` table reaches the playbook — a rule stated in a file
-    nothing links to is read on no launches at all.
-
-    A set with no review skill declares `required_of: []` and says why. The
-    absence is then a decision on the record rather than something a later
-    reader has to notice.
-    """
     fv = H.get("finding_visuals")
     if not fv:
         fail("V36", "harness.yaml declares no finding_visuals; this rule is "
@@ -1197,8 +985,6 @@ def v36_finding_visuals():
                             "which does not exist")
         if not (pb.exists() and ref.exists()):
             continue
-        # What a reader sees, page by page: a word or a form held only by a
-        # comment, or by a code block's example, is not stated.
         pages = (read(pb), read(ref))
         spans = {span for page in pages for span in code_spans(page, include_html=True)}
         prose = [_norm(fragment) for page in pages
@@ -1218,35 +1004,10 @@ def v36_finding_visuals():
 
 
 def v37_source_pins_the_rot():
-    """`Verified:` is when someone looked. `Source:` is what they looked at.
-
-    V31 makes the line name what re-checks it, and across the family 94 of 114
-    reference pages answer `no automated check`. That one admission covers two
-    populations: pages bound to something outside themselves, and the templates
-    and catalogues that depend on nothing and cannot go stale. Only the first
-    can rot, and nothing in the header said which page was which.
-
-    So the header names it and the check is an equality — every authority the
-    registry declares and the body leans on is named in `Source:`, and nothing
-    is named there the body does not use. Where the registry pins a version,
-    that version has to appear in the page too: a page edited to a newer one
-    then fails instead of quietly disagreeing with its own header.
-
-    Nothing here reads a date or leaves the machine. Freshness is time- and
-    environment-dependent and does not belong in CI; agreement between a header
-    and its own body is neither.
-
-    Matching is on word boundaries, not substrings. Plain `in` reported that a
-    page on test oracles depended on git, having found it inside "legitimate".
-    """
     def names(text: str, name: str) -> bool:
         return re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text) is not None
 
     def pinned(text: str, pin: str) -> bool:
-        """A version ends where no digit, letter or `.<more>` continues it:
-        `git 2.4` is none of `git 2.45`, `git 2.4.1`, `git 2.4.*` or
-        `git 2.4+local`, and ends a sentence. A bare `2.4+` names the pin as a
-        floor, and is the pin."""
         return re.search(rf"(?<![\w-]){re.escape(pin)}(?![\w-]|\.[\w*]|\+\w)", text) is not None
 
     declared = H.get("source_authorities")
@@ -1263,19 +1024,12 @@ def v37_source_pins_the_rot():
             lines = stated_lines(read(f))
             start = next((i for i, l in enumerate(lines) if l.startswith("Source:")), None)
             if start is None:
-                continue                      # V29 already reports the missing header
-            # The block ends at the next header, not at the next blank line.
-            # `Source:` and `Verified:` sit on adjacent lines, and a run-to-blank
-            # reading swallowed the evidence line into the header — where it named
-            # the very tool the mutation had just removed, and the rule stayed
-            # quiet about a page that no longer declared what it runs on.
+                continue
             end = start
             while (end + 1 < len(lines) and lines[end + 1].strip()
                    and not any(lines[end + 1].startswith(h) for h in H["reference_headers"])):
                 end += 1
             head = " ".join(lines[start:end + 1])
-            # The body is everything else as written: a command in a code
-            # block is the page leaning on its tool.
             body = "\n".join(raw[:start] + raw[end + 1:])
             named = [a for a in declared if names(head, a)]
             if not named and not names(head, none_marker):
@@ -1300,39 +1054,21 @@ def v37_source_pins_the_rot():
                                     f"{pin}; one of the two moved without the other")
 
 
-# `KEY: A | B | C` in a schema, or a bare `A | B | C` on a line of its own —
-# upper-case words joined by pipes. Underscored and parenthesised forms are not
-# matched, so this is a floor.
-# A value may follow a colon or a `#` (a schema comment), or open a line (after
-# indentation, a quote or a list bullet); it may end the line or be followed by
-# punctuation, but not by another word. One opened by a backtick is not read:
-# in code, `ENV | sort` is a pipe. A value may carry digits (`T0`). Lower-case
-# values are matched too, then reported as undeclared: one lower-case value used
-# to hide the whole line from the rule.
 _ENUM_T = r"[A-Za-z][A-Za-z0-9-]*(?: [A-Za-z][A-Za-z0-9-]*)*"
 ENUM_RE = re.compile(rf"(?:^[\s>*+-]*|[:#]\s*)({_ENUM_T}(?:\s*\|\s*{_ENUM_T})+)"
                      r"(?=\s*(?:[^\w\s|]|$))")
 
 
 def _is_enumeration(words: list[str]) -> bool:
-    """At least one all-caps value; otherwise `a | b` in prose would count."""
     return any(re.fullmatch(r"[A-Z][A-Z0-9-]*(?: [A-Z][A-Z0-9-]*)*", w) for w in words)
 
 
 def v38_enumerations_declared():
-    """A value set a page switches on is declared vocabulary, or nothing checks it.
-
-    `SEVERITY: CRITICAL | HIGH | MEDIUM | LOW | NIT` in a handoff schema is a
-    vocabulary — the receiver branches on it — and a set that writes it only
-    on the page has no rule reaching it, so `low` in a playbook fails nowhere.
-    Declared words are what V20 and V22 reach; the rest is what drifts.
-    """
     declared = {w for words in VOCAB.values() for w in words}
     for f in sorted(SKILLS_ROOT.rglob("*.md")):
         if ".git" in f.parts:
             continue
         for i, line in enumerate(read(f).splitlines(), 1):
-            # Every set on the line: a second one after the first is read too.
             for m in ENUM_RE.finditer(line):
                 words = [w.strip() for w in m.group(1).split("|")]
                 if not _is_enumeration(words):
@@ -1343,20 +1079,10 @@ def v38_enumerations_declared():
                                 "which harness.yaml vocabulary does not declare")
 
 
-# A number that starts a word: `116.`, `2x`, `120行`. A digit inside an ASCII
-# word (a rule id such as V11, a target such as py311 or py3.11) or after `#`
-# or `§` (an issue, a section) names something; it does not measure it. ASCII,
-# because Python's \w is Unicode and would hide a figure written after CJK text.
 FIGURE = re.compile(r"(?<![A-Za-z0-9_#§])(?<!\d\.)\d+")
 
 
 def v39_budget_comments_carry_no_figure():
-    """A figure in a budget comment is a measurement, and a written measurement
-    drifts: these comments were corrected by hand twice and drifted a third
-    time. The use is printed beside each limit on a green run instead (`usage`).
-    Every comment in the block is read, at any indent. A comment at column zero
-    belongs to what follows it: above `limits:` or a limit it is read, above
-    another key it introduces that key and is not."""
     def check(i: int, line: str) -> None:
         if FIGURE.search(line.split("#", 1)[1]):
             fail("V39", f"coding-registry/harness.yaml:{i} writes a figure into a budget "
@@ -1375,15 +1101,12 @@ def v39_budget_comments_carry_no_figure():
             pending = []
         if inside and "#" in line:
             check(i, line)
-    if inside:                    # the block ran to the end of the file
+    if inside:
         for held in pending:
             check(*held)
 
 
 def v40_slop_classes():
-    """coding-implement runs each class's **Check:** before a handoff, and
-    coding-setup gates a class through its `tools`. A class without the one, or
-    whose `tools` is not a list of names, reads as a check and runs as nothing."""
     path = "coding-registry/slop.yaml"
     classes = yaml.safe_load(read(ROOT / path)).get("classes") or []
     if not classes:
@@ -1403,8 +1126,6 @@ def v40_slop_classes():
 
 
 def usage() -> str:
-    """Each limit beside what uses most of it, measured now: the figures the
-    budget comments used to carry, and let drift."""
     def lines(p: Path) -> int:
         return len(read(p).splitlines())
     shared = _shared_pages()
@@ -1431,7 +1152,7 @@ RULES = [v1_sizes, v2_description_terms, v3_roster, v4_playbook_orphans,
          v10_fixtures, v11_count, v12_prefix, v13_route_budget, v14_patterns,
          v15_permission_class, v16_sections, v17_delivery,
          v18_signals_in_description, v19_paths_resolve, v20_contract_vocabulary,
-         v21_verify_names_a_grade, v22_markers_classified, v23_labels,
+         v21_verify_names_a_grade, v22_no_markers, v23_labels,
          v24_rendered_tables, v25_playbook_rot, v26_boundaries_real,
          v27_symlinks_stay_inside, v28_namespace_agrees,
          v29_reference_headers, v30_reference_orphans, v31_verified_names_a_check,
@@ -1447,8 +1168,6 @@ RULES = [v1_sizes, v2_description_terms, v3_roster, v4_playbook_orphans,
 
 
 def _earlier_hook(installed: Path) -> bool:
-    """A copy of a version of this repo's hook that history has since changed —
-    on any branch: one installed from a newer branch is still this repo's."""
     import subprocess
     if installed.is_symlink() or not installed.is_file():
         return False
@@ -1464,19 +1183,19 @@ def _earlier_hook(installed: Path) -> bool:
                                    if len(line.split()) > 3}
 
 
-CRASHED = "the rule could not run"   # test_validate.py: a crash is not a rule firing
+CRASHED = "the rule could not run"
 
 
 def main() -> int:
     for rule in RULES:
         try:
             rule()
-        except Exception as e:   # one rule's crash must not hide the others' findings
+        except Exception as e:
             import traceback
             frames = traceback.extract_tb(e.__traceback__)
             here = Path(__file__).resolve()
             frame = next((f for f in reversed(frames) if Path(f.filename).resolve() == here),
-                         frames[-1])   # the rule's own line, not the library it called
+                         frames[-1])
             fail(rule.__name__.split("_")[0].upper(),
                  f"{CRASHED}: {type(e).__name__}: {e} "
                  f"({Path(frame.filename).name}:{frame.lineno})")
@@ -1484,10 +1203,10 @@ def main() -> int:
     try:
         got = subprocess.run(["git", "rev-parse", "--git-path", "hooks/pre-commit"],
                              cwd=ROOT, capture_output=True, text=True)
-    except OSError:                       # no git: the rules need none
+    except OSError:
         got = None
     if got is None or got.returncode != 0:
-        hooks = ""                        # not a repository: the hook's own checkout
+        hooks = ""
     else:
         installed = ROOT / got.stdout.strip()
         ours = (ROOT / "coding-tools" / "githooks" / "pre-commit").read_bytes()

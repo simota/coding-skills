@@ -40,46 +40,39 @@ document exists to prevent. Falling short is reported as falling short.
 
 Anything left behind is classified, and every residual is recorded in the
 handoff's `open` list (a `T0`, with no handoff, names it in its one line) with
-its class and the `file:line` a marker belongs at, one per residual, not per file.
+its class and the `file:line` it concerns, one per residual, not per file.
 
-Who writes the marker depends on what the run may write. A run that may
-edit the file in question places the `#TODO(agent): <CLASS> <action>` marker
-itself, where a reader would next look, and names it in `open`. A run that may
-not (`coding-explore`, `coding-review` and `coding-garden` anywhere, `coding-plan` in a file it
-did not create, `coding-ship` in the diff it ships) records the entry in `open`
-alone and leaves the writing to whoever receives the handoff. **A report-only
-skill never edits the tree to satisfy this rule**: doing so would break the
-guarantee that makes its output trustworthy.
+**The tree carries no note about a residual**: no `TODO`, `FIXME`, `XXX`, `HACK`,
+`#TODO(agent):` or "fix later", in code or a document. A note in the tree is
+copied by the next agent, outlives its reason, and reads as a decision nobody
+made. The residual lives in `open` and the report only.
 
 | Class | Means |
 |---|---|
 | `BLOCKED` | Wanted, attempted, prevented |
-| `OUT-OF-SCOPE` | Found during the work, outside what was agreed. Marked, not fixed |
+| `OUT-OF-SCOPE` | Found during the work, outside what was agreed. Recorded, not fixed |
 | `DEFERRED` | In scope, deliberately postponed, with the condition to resume named |
 | `UNVERIFIED` | Changed but never run |
 
-The report closes and is gone. The marker stays. A problem found outside the
-scope is marked, not fixed: absorbing it is how a two-file change becomes a
-twenty-file one nobody agreed to.
+Absorbing an `OUT-OF-SCOPE` problem is how a two-file change becomes a twenty-file one.
 
 ## The completion sweep — never omitted
 
 Before reporting, run both halves and state both results:
 
-1. Markers introduced by this run. Scan what changed since it began:
+1. Noise introduced by this run. Scan what changed since it began:
    `git diff <the commit it started on>` (across a rebase or merge onto a moved base: up to the move, then from the commit the move made, plus what resolving its conflicts wrote) and the untracked files, less what was
-   dirty at the start. Never the whole tree: what the base brought is not this run's. Every marker there must be in `open`, class matching
+   dirty at the start. Never the whole tree: what the base brought is not this run's. Every
+   residual note (§ Residuals) and every hedge (§ Comments and documents) there is removed
+   before the report; its content, if it was a residual, goes in `open`
 2. Coverage: diff the files actually written against the files carrying
    evidence
 
-Report it in one line: `swept, 2 markers / 2 in open; 7 changed / 7 evidenced`.
-**While either pair fails to match, the status is not `DONE`.** A marker in
-the diff with no `open` entry is a residual that just went invisible, and a
-file written with no evidence is an unverified change leaving.
+Report it in one line: `swept, 0 notes; 7 changed / 7 evidenced`. **While the diff
+holds a note or a hedge, or the two file sets differ, the status is not `DONE`**:
+a file written with no evidence is an unverified change leaving.
 
-A run that left no residual reports `swept, 0 markers; 7 changed / 7 evidenced`.
-
-## Comments and documents — the code is the only copy
+## Comments and documents — the codebase is the only documentation
 
 An agent copies what sits around the file it opened, and believes a page about
 the code before the code. One workaround left as a comment spreads; one page
@@ -87,16 +80,26 @@ restating behaviour is still read after the code moved. So prose about code is
 deleted by default, and what it carried moves into structure: a what into a
 name; a caution (must be sorted, never null) into a type that cannot hold the
 bad value, a test that fails when it is ignored, or a lint rule. A workaround is
-fixed or becomes a residual with its `#TODO(agent):` marker.
+fixed, or it is a residual in `open` and the tree says nothing about it.
 
-**A document is an index, never a second copy.** It points (path, symbol,
-command) and holds only what no structure can: the outside constraint, cited by
-its identifier (ticket, spec, upstream issue), and the why that would be
-re-derived wrongly without it. Deleting those costs more, because a `why` in one
-head is unrecoverable. A plan is scaffolding: what the code now says leaves it.
-Never trimmed: a cited outside constraint, a `#TODO(agent):` marker, a directive a tool
-reads, a licence or provenance header, a test's oracle identifier. Nothing checks this: a reading
-pass over the files this run wrote, before the sweep, binding those alone; a nearby workaround is not copied.
+**What stays is stated, never hedged**: no "probably", "maybe", "should work",
+"for now", "fix later", "temporary", "just in case", "might", "seems", "etc.", 「たぶん」,
+「おそらく」, 「とりあえず」, 「一旦」, 「暫定」, 「後で」, 「様子見」, 「念のため」, 「〜かも」, 「など」. A sentence that needs
+one is a claim nobody checked: check it and state the result, or delete it and
+record it in `open` as `UNVERIFIED`.
+
+**The codebase is the only documentation.** Names, types, tests, the commands
+that run them and the commit history say what the system does and why; no page
+says it a second time. A document that describes behaviour, a design, a usage
+example or a decision is deleted, and what it carried moves into the code: a
+behaviour into a test named for it, a decision into the commit that made it, an
+outside constraint into a comment citing its identifier (ticket, spec, upstream
+issue) at the line it binds. What remains outside the code is an index and
+nothing else: a path, a symbol or a command to run, with no sentence a reader
+could act on without opening the code it points to. A plan is deleted once the
+code says what it said. Never trimmed: a cited outside constraint, a directive a tool
+reads, a licence or provenance header, a test's oracle identifier. A reading
+pass over the files this run wrote binds those alone; a nearby workaround is not copied.
 
 ## Boundary cases
 

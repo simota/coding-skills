@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""Write the delivered blocks back into every SKILL.md, and the slop classes
-into every page that carries them.
-
-A contract kept only in the shared directory is not read on most launches, so the operative
-part is carried verbatim in each skill. That only stays true if changing one
-line does not cost eight hand edits — this is that cost, paid once.
-
-Idempotent: run it, commit the diff.
-"""
 from __future__ import annotations
 
 import argparse
@@ -19,8 +10,8 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.dont_write_bytecode = True                     # no __pycache__ in the tools dir
-from fences import h2_lines, marker_lines          # noqa: E402
+sys.dont_write_bytecode = True
+from fences import h2_lines, marker_lines  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 H = yaml.safe_load((ROOT / "coding-registry" / "harness.yaml").read_text(encoding="utf-8"))
@@ -31,18 +22,16 @@ SKILLS_ROOT = ROOT / H["skills_dir"] if H.get("skills_dir") else ROOT
 
 
 def delivered_to(spec: dict, skill: str) -> bool:
-    """A block with `only: signature` goes to the skills that owe the mechanism."""
     if spec.get("only") == "signature":
         return skill in H["signature"]["required_of"]
     return True
 
 
 class Malformed(ValueError):
-    """A page that cannot be rewritten without guessing what to replace."""
+    pass
 
 
 def heading_line(lines: list[str], section: str) -> int | None:
-    """The index of `## <section>` as a whole line outside any fence."""
     return next((i for i, title in sorted(h2_lines(lines).items()) if title == section),
                 None)
 
@@ -58,7 +47,6 @@ def read_text(path: Path) -> str:
 
 
 def check_structure(path: Path, text: str) -> None:
-    """Reject ambiguous ranges before a replacement can swallow hand-written text."""
     lines = text.split("\n")
     headings = h2_lines(lines)
     spans = []
@@ -108,7 +96,6 @@ def prepared(path: Path) -> tuple[str, bool]:
                     i -= 1
                     del lines[i]
                 if 0 < i < len(lines) and lines[i].strip():
-                    # Text written after the block stays its own paragraph.
                     lines.insert(i, "")
                 text = "\n".join(lines)
             continue
@@ -122,7 +109,6 @@ def prepared(path: Path) -> tuple[str, bool]:
             if start is None:
                 raise Malformed(f"{path.parent.name}/{path.name}: no section "
                                 f"{spec['section']!r}; fix by hand")
-            # append at the end of that section, before the next heading
             end = next((i for i in sorted(h2_lines(lines)) if i > start), len(lines))
             while end > start + 1 and not lines[end - 1].strip():
                 end -= 1
@@ -133,7 +119,6 @@ def prepared(path: Path) -> tuple[str, bool]:
 
 
 def slop_block() -> str:
-    """The classes as a page reads them: numbered, each under its own heading."""
     return "\n\n".join(f"## {n}. {c['title']}\n\n{c['body'].rstrip()}"
                        for n, c in enumerate(SLOP["classes"], 1))
 
@@ -151,7 +136,6 @@ def prepared_slop(path: Path) -> tuple[str, bool]:
 
 
 def staged(path: Path, text: str) -> Path:
-    """The new text, complete on disk beside `path` and not yet in its place."""
     fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
@@ -166,11 +150,6 @@ def staged(path: Path, text: str) -> Path:
 
 
 def write_all(updates: list[tuple[Path, str]]) -> None:
-    """Every file or none, as far as a filesystem allows. Writing in place
-    truncates as it goes: a full disk left earlier skills rewritten, one cut off
-    mid-sentence, and the rest stale. Each new text is written in full first;
-    only then does a rename, which replaces a file whole, put each in place."""
-    # A link is written through, as writing in place did, not replaced by a file.
     updates = [(path.resolve(), text) for path, text in updates]
     done: list[Path] = []
     try:
@@ -196,12 +175,11 @@ def render(path: Path) -> bool:
 
 
 def label(path: Path) -> str:
-    """A skill by its name, any other page by its path."""
     return path.parent.name if path.name == "SKILL.md" else str(path.relative_to(ROOT))
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(description="Write the delivered blocks back into every SKILL.md, and the slop classes into every page that carries them.")
     ap.add_argument("--check", action="store_true", help="fail on stale blocks without writing")
     args = ap.parse_args(argv)
     try:
@@ -224,8 +202,6 @@ def main(argv: list[str] | None = None) -> int:
                 return 1
             print("delivered blocks current")
             return 0
-        # A malformed later skill, or a write that fails, must not leave
-        # earlier skills half-rendered.
         write_all(updates)
     except (Malformed, OSError) as e:
         print(f"  {e}", file=sys.stderr)

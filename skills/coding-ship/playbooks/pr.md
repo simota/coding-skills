@@ -51,7 +51,7 @@ one: it teaches the reader the headings are decorative.
 - `pytest tests/billing` — 214 passed, includes 3 new cases for the proration boundary
 - Ran the migration against a copy of staging: 1.2M rows, 40s, with a 2s lock timeout.
   Contention under live traffic not tested (the copy was idle)
-- Not covered: the legacy import path (no fixtures exist) — #TODO(agent): DEFERRED resume when legacy fixtures exist
+- Not covered: the legacy import path (no fixtures exist); `DEFERRED` in `open`, resumes when legacy fixtures exist
 ```
 
 **The uncovered line is the important one.** A PR that lists only successes
@@ -62,7 +62,7 @@ reads as complete, and the gap is discovered in production instead of in review.
 - The body says something the diff does not
 - The risk and rollback are stated, especially for anything touching data
 - Verification names commands and results, including what was not covered
-- Every `#TODO(agent):` this change introduced is mentioned
+- The diff holds no `TODO`, `FIXME` or `#TODO(agent):` note; every residual in `open` is named
 - No session URLs, agent metadata, or tool attribution anywhere in it
 - Permission to open it was given. A PR is a publish
 

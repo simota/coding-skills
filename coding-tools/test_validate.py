@@ -1,12 +1,4 @@
 #!/usr/bin/env python3
-"""Prove each rule in validate.py fires.
-
-A check only ever seen passing may be checking nothing. Every rule below gets a
-deliberate violation injected into a throwaway copy of the repo, and the test
-fails if the validator stays quiet.
-
-Run: make test
-"""
 from __future__ import annotations
 
 import re
@@ -18,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.dont_write_bytecode = True                     # no __pycache__ in the tools dir
-import validate                                    # noqa: E402  — for RULES only
+sys.dont_write_bytecode = True
+import validate  # noqa: E402
 
 
 def run(root: Path) -> subprocess.CompletedProcess[str]:
@@ -28,7 +20,6 @@ def run(root: Path) -> subprocess.CompletedProcess[str]:
 
 
 def copy_repository(root: Path, destination: Path) -> None:
-    """TMPDIR may live in the repo; never copy the directory holding this copy."""
     temporary = destination.parent.resolve()
     usual = shutil.ignore_patterns(".git", "__pycache__")
 
@@ -41,7 +32,7 @@ def copy_repository(root: Path, destination: Path) -> None:
     shutil.copytree(root, destination, symlinks=True, ignore=ignore)
 
 
-S = "skills/"          # everything the CLI reads lives here
+S = "skills/"
 
 
 def sub(path: Path, old: str, new: str) -> None:
@@ -50,7 +41,6 @@ def sub(path: Path, old: str, new: str) -> None:
     path.write_text(t.replace(old, new, 1), encoding="utf-8")
 
 
-# Each case mutates a copy, then expects that rule id in the output.
 CASES: dict[str, callable] = {}
 
 
@@ -108,7 +98,6 @@ def _(r): sub(r / "coding-registry/fixtures.yaml",
 
 @case("V10-substring")
 def _(r):
-    """`where` inside "somewhere" is not the word where."""
     t = (r / "coding-registry/fixtures.yaml").read_text(encoding="utf-8")
     t += '- ask: "somewhere"\n  expect: coding-explore\n'
     (r / "coding-registry/fixtures.yaml").write_text(t, encoding="utf-8")
@@ -167,7 +156,6 @@ def _(r): sub(r / f"{S}coding-test/SKILL.md", "`_coding/SIZING.md`", "`../_codin
 
 @case("V20")
 def _(r):
-    """The definition row becomes a mention; the word is still on the page."""
     sub(r / f"{S}_coding/CONTRACT.md", "| `asserted` |", "| asserted |")
 
 
@@ -232,7 +220,7 @@ def _(r): sub(r / "coding-registry/capabilities.yaml", "      go: coding-debug",
 @case("V29")
 def _(r):
     d = r / f"{S}coding-test/reference"
-    d.mkdir(exist_ok=True)   # the set now ships a reference layer
+    d.mkdir(exist_ok=True)
     (d / "headerless.md").write_text("<!-- coding:deferred -->\n# No headers\n")
     sub(r / f"{S}coding-test/SKILL.md", "| A test passes sometimes |",
         "| Something deferred | [headerless](reference/headerless.md) |\n| A test passes sometimes |")
@@ -241,7 +229,7 @@ def _(r):
 @case("V30")
 def _(r):
     d = r / f"{S}coding-test/reference"
-    d.mkdir(exist_ok=True)   # the set now ships a reference layer
+    d.mkdir(exist_ok=True)
     (d / "orphan.md").write_text(
         "<!-- coding:deferred -->\n# Orphan\n\nPurpose: x\nRead when: y\nVerified: 2026-08-21\n")
 
@@ -279,22 +267,17 @@ def _(r):
 
 @case("V34")
 def _(r):
-    """Reachable and runnable must move together, whichever way they are split."""
     for d in sorted((r / "skills").glob("coding-*")):
         link = d / "refute.py"
         if link.is_symlink():
-            link.unlink()                      # runnable, and now out of reach
+            link.unlink()
             return
-    # No set-wide link to remove: make a skill runnable instead, and leave it
-    # unreachable. Widening a class trips V15 too, which the harness allows —
-    # it only asks that V34 appear.
     sub(r / "coding-registry/harness.yaml",
         "tools: \"Read, Grep, Glob, Write", "tools: \"Read, Grep, Glob, Bash, Write")
 
 
 @case("V34-decoration")
 def _(r):
-    """A link where the class grants no shell reads like a capability and is not one."""
     import yaml as _y
     caps = _y.safe_load((r / "coding-registry/capabilities.yaml").read_text())
     cls = _y.safe_load((r / "coding-registry/harness.yaml").read_text())["permission_classes"]
@@ -306,13 +289,12 @@ def _(r):
         link = d / "refute.py"
         if link.is_symlink():
             link.unlink()
-            link.symlink_to("../../coding-tools/render.py")   # the set's own, but the wrong tool
+            link.symlink_to("../../coding-tools/render.py")
             return
 
 
 @case("V34-undeclared")
 def _(r):
-    """A tool link nothing declares is a capability nobody decided to grant."""
     (r / "skills/coding-test/render.py").symlink_to("../../coding-tools/render.py")
 
 
@@ -336,7 +318,6 @@ def _(r): (r / f"{S}coding-review/playbooks/visualise.md").unlink()
 
 @case("V36-undefined")
 def _(r):
-    """A trigger the registry declares and the pages never define."""
     for g in (r / f"{S}coding-review/playbooks/visualise.md",
               r / f"{S}coding-review/reference/diagram-forms.md"):
         g.write_text(g.read_text(encoding="utf-8").replace("`ordering`", "sequencing"),
@@ -402,7 +383,6 @@ def _(r): sub(r / f"{S}coding-test/playbooks/cases.md", "## ", "verdict: KEEP | 
 
 @case("V37")
 def _(r):
-    """A page that leans on git and does not say so."""
     sub(r / f"{S}coding-ship/reference/recovery.md",
         "Source: git — every row was produced against the git actually installed, "
         "so there is no version to pin.",
@@ -411,13 +391,11 @@ def _(r):
 
 @case("V37-unused")
 def _(r):
-    """A source named in the header that the page never uses."""
     sub(r / f"{S}coding-review/reference/diagram-forms.md", "Source: none —", "Source: git —")
 
 
 @case("V37-silent")
 def _(r):
-    """Neither a source nor the admission that there is none."""
     sub(r / f"{S}coding-review/reference/diagram-forms.md",
         "Source: none — the shapes are this set's own; nothing outside the page can move them.",
         "Source:")
@@ -429,7 +407,6 @@ def _(r): sub(r / "coding-registry/harness.yaml", "source_authorities:", "unused
 
 @case("V1-multiline")
 def _(r):
-    """A quoted description continued onto a second line is one long value."""
     sub(r / f"{S}coding-test/SKILL.md", "Use for standalone tests or an unreliable suite.\"",
         "Use for standalone tests or an unreliable suite.\n  " + "y" * 250 + "\"")
 
@@ -485,7 +462,6 @@ def _(r): sub(r / f"{S}coding-test/playbooks/cases.md", "## ", "severity: CRITIC
 
 @case("V1-scalar")
 def _(r):
-    """Frontmatter that parses to a scalar is reported, not a traceback."""
     p = r / f"{S}coding-test/SKILL.md"
     t = p.read_text(encoding="utf-8")
     head, body = t.split("---\n", 2)[1:]
@@ -541,9 +517,9 @@ def _(r):
     link.symlink_to("refute.py")
 
 
-@case("V22-hidden-class")
+@case("V22-classified")
 def _(r): sub(r / f"{S}coding-test/SKILL.md", "## Done when",
-              "## Done when\n\n#TODO(agent): fix <!-- UNVERIFIED -->\n")
+              "## Done when\n\n#TODO(agent): UNVERIFIED fix\n")
 
 
 @case("V4-nested")
@@ -562,7 +538,6 @@ def _(r):
 
 @case("V24-prose-only")
 def _(r):
-    """Dropped from the table, still named in prose further down."""
     p = r / "README.md"
     lines = p.read_text(encoding="utf-8").split("\n")
     rows = [l for l in lines if l.startswith("| [`coding-ship`]")]
@@ -584,7 +559,6 @@ def _(r): sub(r / f"{S}coding-review/reference/machine-authored.md", "Verified:"
 
 @case("V35-mention")
 def _(r):
-    """The definition row becomes a sentence; another page's heading keeps V20 quiet."""
     sub(r / f"{S}_coding/PREDICTION.md", "| `void` |", "| void |")
     sub(r / f"{S}_coding/SIZING.md", "\n\n## ", "\n### `void`\n## ")
 
@@ -612,8 +586,6 @@ def _(r): sub(r / f"{S}coding-test/playbooks/cases.md", "## ",
 
 
 def main() -> int:
-    # The exit code, not the word "green": a failing tree once printed both, and
-    # every case then "fired" on a failure that was already there.
     first = run(ROOT)
     baseline = first.stdout + first.stderr
     if first.returncode != 0:
@@ -629,8 +601,6 @@ def main() -> int:
             result = run(copy)
             out = result.stdout + result.stderr
             expect = rule.split("-")[0]
-            # A rule that crashed is reported as failing, but it did not fire:
-            # its check never ran.
             if result.returncode != 1 or "Traceback (most recent call last):" in out \
                     or validate.CRASHED in out \
                     or not re.search(rf"^\s*{expect}: ", out, re.M):
@@ -642,8 +612,6 @@ def main() -> int:
         print("silent: " + ", ".join(bad))
         return 1
 
-    # Counting the cases that exist says nothing about the rules that do. A rule
-    # added without a case left this printing "every rule fires" about it.
     covered = {c.split("-")[0] for c in CASES}
     declared = {fn.__name__.split("_")[0].upper() for fn in validate.RULES}
     untested = sorted(declared - covered, key=lambda r: int(r[1:]))

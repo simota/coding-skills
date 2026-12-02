@@ -1,6 +1,3 @@
-# The rules these tools already keep, so a departure is a finding rather than
-# the style: pyflakes (unused and undefined names), imports after the
-# sys.path insert marked as such, and no suppression left suppressing nothing.
 target-version = "py311"
 
 [lint]

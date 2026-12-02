@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Exercise valid Markdown and invalid inputs at the validator's boundaries."""
 from __future__ import annotations
 
 import copy
@@ -61,8 +60,6 @@ class RegistryLoading(unittest.TestCase):
                 path.write_bytes(original)
 
     def test_valid_yaml_of_the_wrong_shape_stops_at_the_gate(self):
-        # Each crashed a rule with a traceback, or let it pass on a value it
-        # read letter by letter or not at all.
         mutations = {
             "capabilities.yaml": [("coding-explore:\n", "coding-explore: null\nunused:\n"),
                                   ("class: read-only", "class: [read-only]"),
@@ -75,7 +72,6 @@ class RegistryLoading(unittest.TestCase):
                              ("skills_dir: skills", "skills_dir: 3"),
                              ("refute.py: all", "refute.py: coding-review"),
                              ("  vocabulary: prediction_outcomes", "  vocabulary: nosuch"),
-                             # YAML reads 2.40 as 2.4: a pin is text or nothing.
                              ("  git: null", "  git: 2.40")],
         }
         for name, edits in mutations.items():
@@ -98,9 +94,6 @@ class RegistryLoading(unittest.TestCase):
                 path.write_bytes(original)
 
     def test_a_key_a_rule_reads_by_name_is_required_at_the_gate(self):
-        # Each crashed its rule rather than naming the key; the class without
-        # `tools` also made V34 report a grant of no Bash. An empty own_word let
-        # V35 pass every skill.
         harness = self.registry("harness.yaml")
         original = harness.read_text(encoding="utf-8")
         edits = [("  skill_md_lines: 156\n", "", "limits.skill_md_lines is missing"),
@@ -119,20 +112,18 @@ class RegistryLoading(unittest.TestCase):
                 harness.write_text(original, encoding="utf-8")
 
     def test_a_name_carrying_a_digit_in_a_budget_comment_is_not_a_figure(self):
-        # V39 forbids measurements, not names: a rule id or a target names a thing.
         harness = self.registry("harness.yaml")
         original = harness.read_text(encoding="utf-8")
-        old = "# the next addition retires one"
-        self.assertIn(old, original)
-        harness.write_text(original.replace(old, "# V11 counts them for py311 and py3.11 as max_147, see §3, §3.2 and #23; " + old[2:], 1),
+        key = "  skills_max: 12\n"
+        self.assertIn(key, original)
+        harness.write_text(original.replace(key, key.rstrip("\n") + "  # V11 counts them for py311 and py3.11 as "
+                                            "max_147, see §3, §3.2 and #23; the next addition retires one\n", 1),
                            encoding="utf-8")
         result = self.run_validator()
         self.assertNotIn("V39", result.stdout)
         self.assertEqual(result.returncode, 0, result.stdout)
 
     def test_a_comment_introducing_another_key_is_not_a_budget_comment(self):
-        # Above a key after `limits:`, and above one before it: neither comment
-        # is the block's, and neither may be carried into it.
         harness = self.registry("harness.yaml")
         original = harness.read_text(encoding="utf-8")
         for key in ("\npermission_classes:", "\nskills_dir:"):
@@ -148,7 +139,6 @@ class RegistryLoading(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stdout)
 
     def test_the_gate_leaves_presence_and_emptiness_to_the_rules(self):
-        # Forms the rules document as valid, or judge in their own words.
         harness = self.registry("harness.yaml")
         original = harness.read_text(encoding="utf-8")
         edits = [("checkers: [other-engine]", "checkers: []", "V32"),
@@ -442,23 +432,14 @@ class ValidatorBoundaries(unittest.TestCase):
                 self.harness["engines"]["runs_on"] = engines
                 self.assert_fails(validate.v32_checker_engine, "V32")
 
-    def test_residual_classes_must_be_visible_whole_words_on_the_marker_line(self):
+    def test_a_marker_fails_whatever_class_it_carries(self):
         for text in ("#TODO(agent): fix <!-- UNVERIFIED -->",
-                     "#TODO(agent): UNVERIFIEDNESS fix",
-                     "#TODO(agent): fix `start\nUNVERIFIED`",
-                     "#TODO(agent): fix <script>`UNVERIFIED`</script>",
-                     "#TODO(agent): fix <style>`UNVERIFIED`</style>",
-                     '#TODO(agent): fix <span title="UNVERIFIED">later</span>'):
-            with self.subTest(text=text):
-                self.assertEqual(validate.unclassified_markers(text), [0])
-
-    def test_visible_residual_classes_can_be_plain_or_code(self):
-        for text in ("#TODO(agent): UNVERIFIED fix", "#TODO(agent): fix ``UNVERIFIED``",
+                     "#TODO(agent): UNVERIFIED fix", "#TODO(agent): fix ``UNVERIFIED``",
                      "#TODO(agent): fix <code>UNVERIFIED</code>",
-                     "<pre>#TODO(agent): fix UNVERIFIED</pre>",
                      "<div>#TODO(agent): UNVER&#73;FIED fix</div>"):
             with self.subTest(text=text):
-                self.assertEqual(validate.unclassified_markers(text), [])
+                self.assertEqual(validate.live_markers(text), [0])
+        self.assertEqual(validate.live_markers("<pre>#TODO(agent): fix UNVERIFIED</pre>"), [])
 
     def test_a_definition_is_a_row_or_heading_that_opens_with_the_word(self):
         self.harness["vocabulary"].clear()
@@ -472,7 +453,6 @@ class ValidatorBoundaries(unittest.TestCase):
                 validate.FAILURES.clear()
                 (self.shared / "CONTRACT.md").write_text(text, encoding="utf-8")
                 self.assert_fails(validate.v20_contract_vocabulary, "V20")
-        # Read as rendered: indentation, a quote or a list does not unmake one.
         for text in ("| `DONE` | all met |\n|---|---|\n", "## `DONE`\n\nAll met.\n",
                      "### `DONE`\n\nAll met.\n", "  | `DONE` | all met |\n|---|---|\n",
                      "> | `[DONE]` | all met |\n> |---|---|\n", "- ## `DONE`\n",
@@ -575,16 +555,12 @@ class ValidatorBoundaries(unittest.TestCase):
             with self.subTest(rule=rule.__name__):
                 validate.FAILURES.clear()
                 self.assert_passes(rule)
-        # A line separator that CommonMark does not break at must not shift
-        # which line is judged visible.
         self.write("reference/r.md", f"# R\u2028still the title\n\n{headers}")
         validate.FAILURES.clear()
         self.assert_passes(validate.v29_reference_headers)
         self.write("reference/r.md", f"# R\n\n<!--\n{headers}-->\n")
         validate.FAILURES.clear()
         self.assert_fails(validate.v29_reference_headers, "V29")
-        # V31 and V37 leave a missing header to V29, as they always have:
-        # a header read inside a comment is missing, not malformed.
         for name in ("Verified", "Source"):
             with self.subTest(header=name):
                 self.write("reference/r.md", "# R\n\n" + headers.replace(
@@ -686,8 +662,6 @@ class ValidatorBoundaries(unittest.TestCase):
 
 
     def test_a_reference_header_opens_its_line_as_the_rules_reading_it_require(self):
-        # V31 and V37 read the line that opens with the header and leave a
-        # missing one to V29, so V29 has to find the header the same way.
         headers = {"Purpose:": "why", "Read when:": "always", "Source: ": "none",
                    "Verified:": "no automated check"}
         for header in headers:
@@ -728,7 +702,6 @@ class ValidatorBoundaries(unittest.TestCase):
                       f"| [`{name}`](x) | tests |\n|---|---|\n\n`coding-tools` holds the checks.\n")
         self.assert_passes(validate.v24_rendered_tables)
         validate.FAILURES.clear()
-        # A retired skill whose directory is still on disk is no more listed.
         (self.root / "coding-old/playbooks").mkdir(parents=True)
         (self.root / "skills/coding-old/playbooks").mkdir(parents=True)
         for gone in ("coding-ghost", "coding-old"):

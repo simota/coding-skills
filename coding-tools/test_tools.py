@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""Prove the tools around the validator fail where they say they fail.
-
-`test_validate.py` covers the rules. This covers the code that has no rule over
-it: the engine runner, the refuter's verdicts, the renderer's markers and the
-figures checker's parsing. Nothing here launches an engine or leaves the
-machine — what is tested is every path that must stop rather than guess.
-
-Run: make test
-"""
 from __future__ import annotations
 
 import contextlib
@@ -24,11 +15,11 @@ from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
-import engine                                       # noqa: E402
-import fences                                       # noqa: E402
-import figures_check                                # noqa: E402
-import refute                                       # noqa: E402
-import render                                       # noqa: E402
+import engine  # noqa: E402
+import fences  # noqa: E402
+import figures_check  # noqa: E402
+import refute  # noqa: E402
+import render  # noqa: E402
 
 
 class Engine(unittest.TestCase):
@@ -72,21 +63,21 @@ class Engine(unittest.TestCase):
                         refute.SCHEMA)
 
     def test_conforms_checks_enum_const_and_alternatives(self):
-        engine.conforms(10 ** 400, {"type": "integer"})          # no OverflowError
+        engine.conforms(10 ** 400, {"type": "integer"})
         with self.assertRaises(engine.EngineError):
             engine.conforms("maybe", {"type": "string", "enum": ["yes", "no"]})
         with self.assertRaises(engine.EngineError):
             engine.conforms({"a": {}}, {"anyOf": [
                 {"type": "object", "required": ["b"]}, {"type": "null"}]})
         engine.conforms(None, {"anyOf": [{"type": "object"}, {"type": "null"}]})
-        engine.conforms(None, {"anyOf": [False, {"type": "null"}]})   # boolean subschemas
+        engine.conforms(None, {"anyOf": [False, {"type": "null"}]})
         with self.assertRaises(engine.EngineError):
             engine.conforms(1, {"anyOf": [False]})
         for value, schema in (({"x": 1}, {"type": "object", "properties": {"x": False}}),
                               ([1], {"type": "array", "items": False})):
             with self.assertRaises(engine.EngineError, msg=schema):
                 engine.conforms(value, schema)
-        engine.conforms([], {"type": "array", "items": False})      # nothing to reject
+        engine.conforms([], {"type": "array", "items": False})
 
     def test_a_boolean_is_not_a_number_in_const_or_enum(self):
         for value, schema in ((True, {"const": 1}), (True, {"enum": [1]}),
@@ -127,8 +118,6 @@ class Engine(unittest.TestCase):
                          {"ok": False, "checks": [{"ok": True}]})
         self.assertEqual(engine._parse("x", 'log [1/3] {done} "a [quote\n' + answer),
                          {"ok": False, "checks": [{"ok": True}]})
-        # Cut off, or broken after the nested value: no answer, not that value.
-        # A log line leaving a bracket open is refused the same way.
         for body in (answer.rsplit("\n", 2)[0],
                      '{"ok": false, "checks": [\n{"ok": true}\n',
                      '{"ok": false, "checks": [\n{"ok": true}\n]} trailing junk\n',
@@ -162,8 +151,6 @@ class Engine(unittest.TestCase):
     def test_a_schema_the_runner_cannot_check_is_the_callers_input(self):
         unsupported = json.dumps({"type": "object", "minProperties": 1})
         too_deep_to_load = '{"not": ' * 100000 + "{}" + "}" * 100000
-        # An open map cannot be closed for codex: the schema's limit, whichever
-        # engine was named, and found before any of them is asked.
         open_map = json.dumps({"type": "object", "properties": {
             "m": {"type": "object", "additionalProperties": {"type": "integer"}}}})
         for text in (unsupported, too_deep_to_load, open_map):
@@ -306,8 +293,6 @@ class Refute(unittest.TestCase):
         self.assertEqual(result["independent_readings"], 0)
 
     def test_unreadable_claims_are_refused_naming_the_file(self):
-        # Too deep, malformed, or not UTF-8: each is the input's fault, and
-        # stderr has to say which input, not only what the parser tripped on.
         bodies = {"deep": ("[" * 100000 + "]" * 100000).encode(),
                   "comma": b'[{"claim": "x",}]', "bytes": b"\xff"}
         with tempfile.TemporaryDirectory() as tmp:
@@ -354,7 +339,7 @@ class Refute(unittest.TestCase):
 
 class Render(unittest.TestCase):
     def skill(self, tmp: str, body: str) -> pathlib.Path:
-        d = pathlib.Path(tmp) / "coding-test"         # owes every delivered block
+        d = pathlib.Path(tmp) / "coding-test"
         d.mkdir()
         p = d / "SKILL.md"
         p.write_text(body, encoding="utf-8")
@@ -444,10 +429,6 @@ class Render(unittest.TestCase):
                     render.prepared_slop(p)
 
 class Markdown(unittest.TestCase):
-    """Every construct a review found misread, now read by the parser.
-
-    A marker is `#TODO(agent):`; "live" means it renders outside code, which is
-    what V22 checks. A link is live the same way, for V8 and V19."""
 
     M = "#TODO(agent): fix"
 
@@ -522,7 +503,8 @@ class Markdown(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn(self.M, fences.live_text(source).get(1, ""))
                 import validate
-                self.assertEqual(validate.unclassified_markers(source), [1])
+                expected = [0, 1] if name == "repeated source text" else [1]
+                self.assertEqual(validate.live_markers(source), expected)
 
     def test_links_can_be_scoped_without_losing_reference_definitions(self):
         text = ("[outside](outside.md)\n\n## Verify with\n"
@@ -543,13 +525,13 @@ class Markdown(unittest.TestCase):
         self.assertEqual(fences.code_spans(text, line_range=(1, 2)), ["UNVERIFIED", "next"])
         self.assertEqual(fences.code_spans(text, line_range=(2, 3)), [])
 
-    def test_hidden_html_cannot_supply_a_code_class(self):
+    def test_hidden_html_holds_no_code_span(self):
         import validate
         for tag in ("script", "style"):
             source = f"#TODO(agent): fix <{tag}>`UNVERIFIED`</{tag}>"
             with self.subTest(tag=tag):
                 self.assertEqual(fences.code_spans(source), [])
-                self.assertEqual(validate.unclassified_markers(source), [0])
+                self.assertEqual(validate.live_markers(source), [0])
                 self.assertEqual(fences.code_spans(source + " `visible`"), ["visible"])
 
     def test_html_code_classes_keep_their_visibility_and_source_line(self):
@@ -557,7 +539,7 @@ class Markdown(unittest.TestCase):
         for tag in ("code", "pre"):
             source = f"#TODO(agent): fix <{tag}>UNVERIFIED</{tag}>"
             with self.subTest(tag=tag):
-                self.assertEqual(validate.unclassified_markers(source), [])
+                self.assertEqual(validate.live_markers(source), [0])
                 self.assertEqual(fences.code_spans(source), [])
                 self.assertTrue(any("UNVERIFIED" in text for text in
                                     fences.code_spans(source, line_range=(0, 1), include_html=True)))
@@ -586,8 +568,6 @@ class Markdown(unittest.TestCase):
         self.assertEqual(fences.links(text, line_range=(3, 4)), ["d.png", "e.md"])
 
     def test_a_link_inside_html_code_is_still_a_link(self):
-        # A browser makes both an `<a>` you can click: an unclosed `<code>`
-        # carried on over every later link, and those went unchecked.
         self.assertEqual(fences.links("Wrap it in a <code> element.\n\nSee [g](m.md).\n"), ["m.md"])
         self.assertEqual(fences.links("Use <code>[g](m2.md)</code> or "
                                       "<pre><a href='m3.md'>m</a></pre>.\n"), ["m2.md", "m3.md"])
@@ -664,7 +644,6 @@ class Markdown(unittest.TestCase):
 
 
 class Validator(unittest.TestCase):
-    """False positives: content these rules must leave alone."""
 
     def test_a_pipe_in_a_shell_example_is_not_an_enumeration(self):
         import validate
@@ -691,7 +670,7 @@ class Validator(unittest.TestCase):
             git("add", "."); git("commit", "-qm", "v1")
             hook.write_text("#!/bin/sh\necho v2\n", encoding="utf-8")
             git("add", "."); git("commit", "-qm", "v2")
-            git("config", "log.showRoot", "false")   # the root commit still counts
+            git("config", "log.showRoot", "false")
             installed = pathlib.Path(tmp) / "installed"
             with mock.patch.object(validate, "ROOT", repo), mock.patch.dict(os.environ, env, clear=True):
                 for content, earlier in (("#!/bin/sh\necho v1\n", True),
@@ -704,16 +683,15 @@ class Validator(unittest.TestCase):
                 installed.symlink_to(hook)
                 self.assertFalse(validate._earlier_hook(installed))
 
-    def test_a_class_spelled_with_references_classifies_its_marker(self):
+    def test_a_marker_spelled_with_references_is_still_a_marker(self):
         import validate
-        self.assertEqual(validate.unclassified_markers(
-            "<div>#TODO&#40;agent): fix UNVER&#73;FIED</div>\n"), [])
-        self.assertEqual(validate.unclassified_markers(
-            "#" + "TODO(agent): fix `UNVERIFIED`\n\n#" + "TODO(agent): fix\n"), [2])
+        self.assertEqual(validate.live_markers(
+            "<div>#TODO&#40;agent): fix UNVER&#73;FIED</div>\n"), [0])
+        self.assertEqual(validate.live_markers(
+            "#" + "TODO(agent): fix `UNVERIFIED`\n\n#" + "TODO(agent): fix\n"), [0, 2])
 
 
 class Round4(unittest.TestCase):
-    """Each of these passed silently, or crashed, before the fix it names."""
 
     def test_frontmatter_ignores_an_indented_rule_and_a_bom(self):
         import validate
@@ -821,8 +799,6 @@ class Round4(unittest.TestCase):
         self.assertEqual(engine._as_argument("--- task"), "\n--- task")
 
     def test_an_engine_does_not_read_the_callers_stdin(self):
-        # `claude -p` appends what it reads on stdin to the prompt, so a git
-        # hook's ref list or a CI pipe reached the refuter as instructions.
         script = ("import sys, engine; r = engine._spawn('x', [sys.executable, '-c', "
                   "'import sys; print(repr(sys.stdin.read()))']); print(r.stdout)")
         r = subprocess.run([sys.executable, "-c", script], input="INJECTED", text=True,
@@ -840,14 +816,13 @@ class Round4(unittest.TestCase):
             with mock.patch.object(engine, "TIMEOUT", 2), \
                     self.assertRaisesRegex(engine.EngineError, "did not answer"):
                 engine._spawn("x", [sys.executable, "-c", child])
-            try:   # gone, or a zombie nobody has reaped yet
+            try:
                 state = pathlib.Path(f"/proc/{pidfile.read_text()}/stat").read_text().split()[2]
-            except (FileNotFoundError, ProcessLookupError):   # reaped before or while reading
+            except (FileNotFoundError, ProcessLookupError):
                 state = "gone"
             self.assertIn(state, ("gone", "Z"), "the engine's own child outlived the timeout")
 
     def test_a_timeout_returns_when_something_outside_the_group_holds_the_pipe(self):
-        # Waiting for the pipes to close, as communicate() does, never returned.
         child = ("import os, time\n"
                  "if os.fork() == 0:\n    os.setsid(); time.sleep(8); os._exit(0)\n"
                  "time.sleep(60)")
@@ -901,7 +876,6 @@ class Figures(unittest.TestCase):
                          ["c3", "c2", "c1"])
 
     def test_an_inherited_git_dir_is_never_touched(self):
-        """Run from a hook, git exports GIT_DIR; the fixtures must not use it."""
         with tempfile.TemporaryDirectory() as tmp:
             env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
             env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
@@ -927,7 +901,7 @@ class Figures(unittest.TestCase):
         self.assertEqual(sc(" 3 files changed, 1 deletion(-)"), (0, 1, 3))
         self.assertIsNone(sc("nothing here"))
         same = figures_check.same_stat
-        self.assertTrue(same((2, 3, 1), (2, 3, None)))      # the page left the count out
+        self.assertTrue(same((2, 3, 1), (2, 3, None)))
         self.assertFalse(same((2, 3, 1), (2, 3, 9)))
         self.assertFalse(same(None, (2, 3, None)))
 

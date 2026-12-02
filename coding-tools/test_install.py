@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Exercise installation and staged-tree checks in disposable repositories.
-
-All host paths, hooks, Git configuration and temporary snapshots belong to the
-fixture. These checks must never install a skill in the developer's home.
-"""
 from __future__ import annotations
 
 import os
@@ -191,7 +186,7 @@ class InstallCommands(Fixture):
 
     def test_hooks_upgrade_an_earlier_copy_but_not_a_foreign_hook(self):
         source = self.repo / "coding-tools/githooks/pre-commit"
-        self.git("config", "log.showRoot", "false")   # the root commit's version still counts
+        self.git("config", "log.showRoot", "false")
         self.git("add", ".")
         self.commit()
         result = self.make("hooks")
@@ -211,8 +206,6 @@ class InstallCommands(Fixture):
         self.assertIn("someone else's", installed.read_text(encoding="utf-8"))
 
     def test_hooks_installed_from_a_newer_branch_are_this_repos_on_an_older_one(self):
-        # HEAD's history alone does not hold the newer version, so checking out
-        # an older branch refused the hook as someone else's.
         source = self.repo / "coding-tools/githooks/pre-commit"
         self.git("add", ".")
         self.commit()
@@ -382,7 +375,6 @@ assert result.returncode != 0, "the snapshot discovered the original repository"
         result = self.run_hook({**self.env, "TMPDIR": str(scratch)})
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(list(scratch.iterdir()), [])
-        # A ':' splits the ceiling list, so the hook refuses rather than run unfenced.
         colon = self.repo / "scratch:with-colon"
         colon.mkdir()
         result = self.run_hook({**self.env, "TMPDIR": str(colon)})

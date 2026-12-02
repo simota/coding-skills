@@ -1,35 +1,4 @@
 #!/usr/bin/env python3
-"""Put a claim to the engines that did not make it, and ask them to break it.
-
-    python3 coding-tools/refute.py --running claude claims.json
-
-`claims.json` is a list of objects with `id`, `claim`, and optionally `evidence`
-and `where`. Every engine in `engines.runs_on` except the one running gets each
-claim and is asked to refute it. The verdicts come back structured.
-
-**Refuting is not reviewing.** Asked whether a claim is right, a model agrees;
-asked to find what is wrong with it, it looks. The prompt below says so, and says
-to default to refuted when uncertain — a claim that cannot survive a hostile
-reading is exactly what this exists to catch, and the cost of a false refutation
-is one argument while the cost of a false pass is a shipped defect.
-
-**Independence is counted by source, not by voice.** Two
-verdicts from one engine are one verdict. The pool is therefore `runs_on` minus
-whichever engine is running, and the count is printed with every result: with
-three engines declared, a claim gets at most **two** independent readings.
-
-**`STANDS` is not proof.** It means n engines looked and found nothing, which is
-a floor on scrutiny and never a ceiling on correctness. A split is reported as
-`CONTESTED` and never resolved by picking a side — with two refuters there is no
-majority to appeal to, and inventing one would turn a disagreement into a verdict.
-
-What counts as a refutation in this domain is `refutation` in harness.yaml, not
-here: the tool is the same in every set, and the lens is not.
-
-Exit status is 0 only when every claim got at least one reading. A claim no
-engine could answer is `UNCHECKED`, and a run that checked nothing must not read
-as a run that passed. `REFUTED` and `CONTESTED` are results, not errors.
-"""
 from __future__ import annotations
 
 import argparse
@@ -41,7 +10,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.dont_write_bytecode = True
-import engine                                       # noqa: E402
+import engine  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 H = yaml.safe_load((ROOT / "coding-registry" / "harness.yaml").read_text(encoding="utf-8"))
@@ -92,11 +61,9 @@ def ask(engine_name: str, claim: dict) -> dict:
 
 
 def load_claims(path: str) -> list[dict]:
-    """A list of objects each carrying a non-empty `claim`. Anything else stops,
-    naming the file: the parser's own words say what is wrong, not with which input."""
     try:
         claims = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
-    except (ValueError, RecursionError) as e:     # malformed, not UTF-8, too deep
+    except (ValueError, RecursionError) as e:
         raise ValueError(f"{path}: {e}") from None
     if isinstance(claims, dict):
         claims = [claims]
@@ -116,7 +83,6 @@ def refuters(running: str) -> list[str]:
 
 
 def verdict(votes: dict[str, dict]) -> str:
-    """Stated, not inferred. A split stays a split."""
     if not votes:
         return "UNCHECKED"
     said = [v.get("refuted") for v in votes.values()]
@@ -156,7 +122,6 @@ def main() -> int:
             try:
                 votes[name] = ask(name, claim)
             except engine.EngineError as e:
-                # An engine that did not answer is not an engine that agreed.
                 silent[name] = str(e)
         results.append({"id": claim.get("id"), "verdict": verdict(votes),
                         "independent_readings": len(votes),

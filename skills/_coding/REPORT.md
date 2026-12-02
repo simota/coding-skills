@@ -43,7 +43,7 @@ comes.
 1. The answer, one line. The status and what changed. A reader who stops
    after this line has the result
 2. The evidence, one line. The sweep (`_coding/CONTRACT.md`), which already
-   carries the counts: `swept, 0 markers; 7 changed / 7 evidenced`
+   carries the counts: `swept, 0 notes; 7 changed / 7 evidenced`
 3. What is unresolved: one line per residual that needs a human decision.
    `BLOCKED` and `UNVERIFIED` always. `DEFERRED` and `OUT-OF-SCOPE` are in the
    handoff and named here only if the reader would act on them today
@@ -83,8 +83,8 @@ options, at whatever length that takes. **Cut noise, never risk.**
 ## What the report leaves out
 
 Whatever the reader already has: the request, the diff's own file list, output
-already quoted, and the path taken to the answer. Confidence and hedging appear
-where they would change a decision.
+already quoted, and the path taken to the answer, and hedging: a claim is
+stated with its evidence grade, or it is not made.
 
 ## Asked for more
 

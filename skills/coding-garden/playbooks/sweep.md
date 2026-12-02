@@ -35,7 +35,7 @@ what the host already has. Nothing here installs, edits or regenerates.
 6. **What has grown.** Dead code, unused exports and dependencies, duplication,
    complexity above the host's threshold, and every comment `_coding/CONTRACT.md`
    does not keep: code commented out, a what the name should say, an excuse for a
-   workaround, a TODO with no owner (not a `#TODO(agent):` marker). [checks](checks.md) finds each
+   workaround, a `TODO`, `FIXME` or `#TODO(agent):` note, a hedge ("probably", "for now", 「暫定」). [checks](checks.md) finds each
 7. **Dependencies.** Outdated packages and published advisories, only on a
    go-ahead, because the registry learns the dependency list
 

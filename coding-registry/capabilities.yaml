@@ -1,13 +1,3 @@
-# What each skill owns, what it does not, and the words that select it.
-#
-# `not:` is the only place a boundary is written. Putting boundaries in
-# descriptions means every skill added rewrites its neighbours, and the
-# marginal cost of an addition stops being O(1).
-#
-# `signals` are the words a request actually uses. Each must appear literally
-# in that skill's description: the listing carries name and description only,
-# so a signal that lives here and nowhere else never reaches the engine.
-
 coding-explore:
   class: read-only
   does: [where-is, how-it-works, blast-radius, structure, history, dependencies]
