@@ -407,7 +407,7 @@ class ValidatorBoundaries(unittest.TestCase):
                 self.assert_fails(validate.v10_fixtures, "V10")
 
     def test_bad_fixture_entries_are_reported_and_later_entries_checked(self):
-        fixtures = [None, {"ask": 1}, {"ask": "somewhere", "expect": "coding-explore"}]
+        fixtures = [None, {"ask": 1}, {"ask": "somewhere", "expect": "coding-elsewhere"}]
         with mock.patch.object(validate, "FIX", fixtures):
             self.assert_fails(validate.v10_fixtures, "V10")
             self.assertTrue(any("somewhere" in f for f in validate.FAILURES), validate.FAILURES)

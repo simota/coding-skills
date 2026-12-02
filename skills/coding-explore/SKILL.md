@@ -1,6 +1,6 @@
 ---
 name: coding-explore
-description: "Reading a codebase without changing it: where something lives, who calls it, how a path works, what a change touches, blast radius, structure, and history. Use before touching unfamiliar code."
+description: "Load before reading code to answer a question: where something lives, who calls it, how a path works, what a change touches, blast radius, structure, history, unfamiliar code. Load it first."
 allowed-tools: Read, Grep, Glob, Bash
 ---
 <!-- coding:contract -->

@@ -1,6 +1,6 @@
 ---
 name: coding-ship
-description: "Getting finished code out: commit granularity and messages, history shape, merge order, rebase and squash, splitting an oversized pull request, PR text, changelog, release notes. Use when done."
+description: "Load before any commit, rebase, squash or PR: commit granularity, history shape, merge order, splitting an oversized pull request, PR text, changelog, release notes. Load it first, before git runs."
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 <!-- coding:contract -->

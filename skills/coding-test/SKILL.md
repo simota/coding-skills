@@ -1,6 +1,6 @@
 ---
 name: coding-test
-description: "Building checks that catch defects: test cases, coverage of untested behaviour, regression tests, flaky repair, formal verification, what to assert. Use for standalone tests or an unreliable suite."
+description: "Load before writing tests or repairing a flaky one: test cases, coverage, regression tests, what to assert, an unreliable suite, formal verification. Load it first, before reading or running anything."
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 <!-- coding:contract -->

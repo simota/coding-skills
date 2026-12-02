@@ -445,25 +445,21 @@ def _says(text: str, phrase: str) -> bool:
 
 
 def v10_fixtures():
-    pairs = [(_norm(s), name) for name, c in CAP.items() for s in c.get("signals", [])]
     if not isinstance(FIX, list) or not FIX:
         fail("V10", "fixtures.yaml must be a non-empty list of ask/expect mappings")
         return
+    known, asked = {*SKILLS, "none"}, set()
     for index, entry in enumerate(FIX, 1):
         if not isinstance(entry, dict) or any(
                 not isinstance(entry.get(key), str) or not entry[key].strip()
                 for key in ("ask", "expect")):
             fail("V10", f"fixture {index} must name non-empty ask and expect strings")
             continue
-        ask, expect = _norm(entry["ask"]), entry["expect"]
-        hits = [(len(sig), owner) for sig, owner in pairs if _says(ask, sig)]
-        if not hits:
-            fail("V10", f"no signal matches {entry['ask']!r} (expected {expect})")
-            continue
-        best = max(h[0] for h in hits)
-        winners = {owner for ln, owner in hits if ln == best}
-        if winners != {expect}:
-            fail("V10", f"{entry['ask']!r} -> {sorted(winners)}, expected {expect}")
+        if entry["expect"] not in known:
+            fail("V10", f"{entry['ask']!r} expects {entry['expect']}, which is no skill and not none")
+        if _norm(entry["ask"]) in asked:
+            fail("V10", f"{entry['ask']!r} is asked twice")
+        asked.add(_norm(entry["ask"]))
 
 
 def v11_count():

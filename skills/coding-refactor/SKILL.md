@@ -1,6 +1,6 @@
 ---
 name: coding-refactor
-description: "Refactor: structure changes, behaviour stays identical — extract and extraction, rename, duplication, dead code, module boundaries, mechanical migration. Use when correct code is hard to work with."
+description: "Load before any refactor, behaviour identical: extract and extraction, rename, duplication, dead code, module boundaries, mechanical migration, code hard to work with. Load it first, before editing."
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 <!-- coding:contract -->

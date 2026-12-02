@@ -1,6 +1,6 @@
 ---
 name: coding-toolbox
-description: "Reuse helper scripts between runs: check the project toolbox before writing a throwaway script, keep any script rewritten each time for the next agent to reuse, and prune stale tools."
+description: "Load before writing or looking for a helper script: check the project toolbox, keep a throwaway script for reuse between runs, prune stale tools. Load it first, before searching or writing one."
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 <!-- coding:contract -->

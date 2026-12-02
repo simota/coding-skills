@@ -1,6 +1,6 @@
 ---
 name: coding-debug
-description: "Diagnosing something already broken: reproduce the bug, isolate and prove the root cause, then fix it minimally. Use for a regression, an error, a failing suite, or any why is this broken question."
+description: "Load first when something is broken: a bug, an error, a regression, a failing suite, or why is this broken. Reproduce, prove the root cause, fix minimally. Load it before reading or running anything."
 allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 <!-- coding:contract -->

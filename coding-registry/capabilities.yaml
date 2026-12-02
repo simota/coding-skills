@@ -18,7 +18,7 @@ coding-plan:
       go: coding-implement
     - what: "attacking a plan that is already written"
       go: coding-plan-review
-  signals: [interfaces, signatures, data model, error and state design, state design, build order, between options, trade-off]
+  signals: [interfaces, signatures, data model, error and state design, state design, build order, between options, trade-off, weigh]
 
 coding-plan-review:
   class: doc-write

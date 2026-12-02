@@ -105,6 +105,7 @@ The budget is reported, never failed: [suite-cost](suite-cost.md) says why, and 
 - Change only what the task needs. Unrelated edits go in their own pull request
 
 ## Coding
+- Before the first tool call on a coding request, load the coding-* skill whose description matches it. Search, read, git and shell come after it
 - New behaviour comes with a test for it
 - No existing test is deleted or skipped without a person agreeing
 - A type error or lint warning is fixed, never silenced

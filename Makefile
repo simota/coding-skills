@@ -12,7 +12,7 @@ HOST_DIRS  := "$$CLAUDE_DIR" "$$CODEX_DIR" "$$AGY_DIR"
 
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help check deps lint validate test figures drift engines refute render hooks link unlink status
+.PHONY: help check deps lint validate test figures drift engines refute route render hooks link unlink status
 
 help:
 	@echo "make check     deps + lint + validate + test + figures + render drift (what CI runs)"
@@ -22,6 +22,7 @@ help:
 	@echo "make test      prove every rule still fires, and test the tools"
 	@echo "make figures   re-run the git behaviour the reference layer states"
 	@echo "make refute CLAIMS=claims.json RUNNING=claude   put each claim to the engines that did not make it"
+	@echo "make route     put every routing fixture to a real Claude Code run, bare and laid by setup; costs API usage"
 	@echo "make engines   ask each checker engine for one object; reports what is unreachable"
 	@echo "make drift     check the delivered blocks are current; writes nothing"
 	@echo "make render    write the delivered blocks back into every SKILL.md"
@@ -59,6 +60,9 @@ refute:
 	@test -n "$$CLAIMS" && test -n "$$RUNNING" || { \
 		echo "usage: make refute CLAIMS=claims.json RUNNING=claude|codex|agy"; exit 2; }
 	@python3 coding-tools/refute.py --running "$$RUNNING" "$$CLAIMS"
+
+route:
+	@python3 coding-tools/route.py && python3 coding-tools/route.py --laid
 
 render:
 	@python3 coding-tools/render.py

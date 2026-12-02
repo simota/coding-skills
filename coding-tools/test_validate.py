@@ -56,8 +56,8 @@ def _(r): sub(r / f"{S}coding-test/SKILL.md", "## Owns", "## Owns\n" + "x\n" * 2
 
 
 @case("V2")
-def _(r): sub(r / f"{S}coding-test/SKILL.md", "Building checks",
-              "Not for coding-debug. Building checks")
+def _(r): sub(r / f"{S}coding-test/SKILL.md", "Load before writing tests",
+              "Not for coding-debug. Load before writing tests")
 
 
 @case("V3")
@@ -93,13 +93,13 @@ def _(r): sub(r / "coding-registry/capabilities.yaml", "signals: [where, how a p
 @case("V10")
 def _(r): sub(r / "coding-registry/fixtures.yaml",
               '- ask: "where does the retry logic live"\n  expect: coding-explore',
-              '- ask: "where does the retry logic live"\n  expect: coding-ship')
+              '- ask: "where does the retry logic live"\n  expect: coding-shipping')
 
 
-@case("V10-substring")
+@case("V10-twice")
 def _(r):
     t = (r / "coding-registry/fixtures.yaml").read_text(encoding="utf-8")
-    t += '- ask: "somewhere"\n  expect: coding-explore\n'
+    t += '- ask: "Where does the retry logic live"\n  expect: coding-explore\n'
     (r / "coding-registry/fixtures.yaml").write_text(t, encoding="utf-8")
 
 
@@ -407,13 +407,13 @@ def _(r): sub(r / "coding-registry/harness.yaml", "source_authorities:", "unused
 
 @case("V1-multiline")
 def _(r):
-    sub(r / f"{S}coding-test/SKILL.md", "Use for standalone tests or an unreliable suite.\"",
-        "Use for standalone tests or an unreliable suite.\n  " + "y" * 250 + "\"")
+    sub(r / f"{S}coding-test/SKILL.md", "Load it first, before reading or running anything.\"",
+        "Load it first, before reading or running anything.\n  " + "y" * 250 + "\"")
 
 
 @case("V2-case")
-def _(r): sub(r / f"{S}coding-test/SKILL.md", 'description: "Building',
-              'description: "Instead of guessing, building')
+def _(r): sub(r / f"{S}coding-test/SKILL.md", 'description: "Load',
+              'description: "Instead of guessing, load')
 
 
 @case("V8-outside")

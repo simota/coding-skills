@@ -1,6 +1,6 @@
 ---
 name: coding-plan
-description: "Deciding the shape before code exists: interfaces and signatures, the data model, error and state design, build order, and the trade-off between options. Use when the approach is not obvious."
+description: "Load before code exists to decide its shape or weigh up designs: interfaces and signatures, the data model, error and state design, build order, the trade-off between options. Load it first."
 allowed-tools: Read, Grep, Glob, Bash, Write
 ---
 <!-- coding:contract -->

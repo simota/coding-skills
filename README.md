@@ -36,7 +36,7 @@
 | [`coding-registry/harness.yaml`](coding-registry/harness.yaml) | Every budget and every piece of fixed vocabulary |
 | [`coding-registry/capabilities.yaml`](coding-registry/capabilities.yaml) | Per skill: permission class, what it does, `not:`, and its signals |
 | [`coding-registry/routes.yaml`](coding-registry/routes.yaml) | The chains that recur, with their control structure |
-| [`coding-registry/fixtures.yaml`](coding-registry/fixtures.yaml) | A record of misroutes, grown from accidents |
+| [`coding-registry/fixtures.yaml`](coding-registry/fixtures.yaml) | The asks `make route` puts to a real run, and the skill each must load first, or `none` |
 | [`coding-registry/slop.yaml`](coding-registry/slop.yaml) | The classes of slop, each with the check that decides it; rendered into review, read by implement |
 | [`coding-registry/delivered/`](coding-registry/delivered) | The blocks copied verbatim into each `SKILL.md` that owes them |
 
@@ -58,6 +58,7 @@
 python3 -m pip install -r coding-tools/requirements.txt
 make check
 make drift
+make route
 make render
 make hooks
 make link

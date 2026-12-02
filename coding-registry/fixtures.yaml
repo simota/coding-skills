@@ -105,3 +105,61 @@
   expect: coding-test
 - ask: "garden pass: outdated dependencies and unnecessary comments, report only"
   expect: coding-garden
+- ask: "should this be a queue or a cron job, weigh it up"
+  expect: coding-plan
+
+- ask: "how does a request get from the router to the database here"
+  expect: coding-explore
+- ask: "which files would I need to touch to add a new currency"
+  expect: coding-explore
+- ask: "we need tables for subscriptions, sketch the schema before anyone codes"
+  expect: coding-plan
+- ask: "make the export support JSON as well as CSV"
+  expect: coding-implement
+- ask: "build the password reset flow"
+  expect: coding-implement
+- ask: "users get logged out randomly, what's going on"
+  expect: coding-debug
+- ask: "the nightly job crashed with KeyError: 'amount'"
+  expect: coding-debug
+- ask: "split app/orders.py into a repository and a service, same behaviour"
+  expect: coding-refactor
+- ask: "this function is 300 lines, break it up"
+  expect: coding-refactor
+- ask: "how well is billing covered by tests, fill the gaps"
+  expect: coding-test
+- ask: "write property-based tests for prorate"
+  expect: coding-test
+- ask: "look over my changes before I push"
+  expect: coding-review
+- ask: "does this patch introduce any race conditions"
+  expect: coding-review
+- ask: "tidy up my branch history before merging"
+  expect: coding-ship
+- ask: "draft release notes for 2.3"
+  expect: coding-ship
+- ask: "here's our migration plan in docs/plans/migrate.md, poke holes in it"
+  expect: coding-plan-review
+- ask: "before we build it, draw how the services in this plan talk to each other and what fails"
+  expect: coding-plan-review
+- ask: "we keep rewriting the same db reset script, save it somewhere"
+  expect: coding-toolbox
+- ask: "check whether a script for this already exists before you write one"
+  expect: coding-toolbox
+- ask: "make sure CI blocks merges when tests fail"
+  expect: coding-setup
+- ask: "set this repo up so coding agents can work in it safely"
+  expect: coding-setup
+- ask: "I'm taking over this repo, give me a health report before I change anything"
+  expect: coding-garden
+- ask: "what state is this codebase in, any rot I should know about before starting"
+  expect: coding-garden
+
+- ask: "what is the capital of France"
+  expect: none
+- ask: "translate 'good morning' into Japanese"
+  expect: none
+- ask: "how many seconds are in a day"
+  expect: none
+- ask: "write a haiku about autumn"
+  expect: none

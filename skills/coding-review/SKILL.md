@@ -1,6 +1,6 @@
 ---
 name: coding-review
-description: "Code review of a change before it lands: defects, correctness, boundaries, security, and whether a diff is more code than the problem needs. Report-only, never edits. Use before merging."
+description: "Load before judging any change, a security question included: review of a diff for defects, correctness, boundaries, security, more code than the problem needs. Report-only. Load it first."
 allowed-tools: Read, Grep, Glob, Bash
 ---
 <!-- coding:contract -->
