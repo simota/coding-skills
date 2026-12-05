@@ -1,0 +1,533 @@
+{
+  "A": {
+    "mean_case_median": 45,
+    "cases": {
+      "good_default": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.045375276999948255,
+        "elapsed_min": 0.04199056699985704,
+        "elapsed_max": 0.05984578900006454
+      },
+      "broken_default": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.06584561600016059,
+        "elapsed_min": 0.05173353300006056,
+        "elapsed_max": 0.1312007579999772
+      },
+      "invalid_override": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.04263927499982856,
+        "elapsed_min": 0.04247785200004728,
+        "elapsed_max": 0.04464544200004639
+      },
+      "missing_default": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.05589277900003253,
+        "elapsed_min": 0.050344882999979745,
+        "elapsed_max": 0.05606646199998977
+      },
+      "untracked_page_default": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.0528798520001601,
+        "elapsed_min": 0.0513598009999896,
+        "elapsed_max": 0.05791924300001483
+      },
+      "untracked_page_full": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.05601704600007906,
+        "elapsed_min": 0.05384734699987348,
+        "elapsed_max": 0.0622127270000874
+      },
+      "untracked_note_full": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.055293563999839535,
+        "elapsed_min": 0.05396788500002003,
+        "elapsed_max": 0.06943780400001742
+      },
+      "unicode_note": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.34270861799996055,
+        "elapsed_min": 0.3276080450000336,
+        "elapsed_max": 0.3984954760001074
+      },
+      "newline_name": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.09362798299980568,
+        "elapsed_min": 0.08750997200013444,
+        "elapsed_max": 0.0944926489999034
+      },
+      "space_name": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.09344671600001675,
+        "elapsed_min": 0.08967358799986869,
+        "elapsed_max": 0.09804167799984498
+      },
+      "deleted_widens": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.08000735300015549,
+        "elapsed_min": 0.07463112499999625,
+        "elapsed_max": 0.0829855970000608
+      },
+      "shared_widens": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.08491781499992612,
+        "elapsed_min": 0.07266928300009567,
+        "elapsed_max": 0.08839343800013921
+      },
+      "git_diff_failure": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.06051495600013368,
+        "elapsed_min": 0.0601830149998932,
+        "elapsed_max": 0.07743745500010846
+      },
+      "git_ls_files_failure": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.055199005000076795,
+        "elapsed_min": 0.05424456600007943,
+        "elapsed_max": 0.05916758699981983
+      },
+      "clean_after_repair": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.08855773300001601,
+        "elapsed_min": 0.08795857999984946,
+        "elapsed_max": 0.08983436100015751
+      },
+      "quoted_word": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.060684853000111616,
+        "elapsed_min": 0.05365902199991979,
+        "elapsed_max": 0.06441153599985228
+      },
+      "budget_warning": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.07586785900002724,
+        "elapsed_min": 0.06889477999993687,
+        "elapsed_max": 0.07665578299997833
+      },
+      "base_is_a_revision_not_options": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.11723924500006433,
+        "elapsed_min": 0.11071447600011197,
+        "elapsed_max": 0.1425931189999119
+      },
+      "filter_failure": {
+        "scores": [
+          0,
+          0,
+          0
+        ],
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "elapsed_median": 0.07497293899996293,
+        "elapsed_min": 0.07070615499992527,
+        "elapsed_max": 0.12397698800009493
+      },
+      "tree_base_compatibility": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.08659655399992516,
+        "elapsed_min": 0.0803233280000768,
+        "elapsed_max": 0.08904895499995291
+      }
+    }
+  },
+  "B": {
+    "mean_case_median": 100,
+    "cases": {
+      "good_default": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.052921062999985224,
+        "elapsed_min": 0.04904564600019512,
+        "elapsed_max": 0.07486263100008728
+      },
+      "broken_default": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.06203885900004025,
+        "elapsed_min": 0.05978221000009398,
+        "elapsed_max": 0.06337567600007787
+      },
+      "invalid_override": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.037187587999824245,
+        "elapsed_min": 0.032733415999928184,
+        "elapsed_max": 0.04227941199997076
+      },
+      "missing_default": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.04719983799986949,
+        "elapsed_min": 0.04695150899988221,
+        "elapsed_max": 0.06841606900002262
+      },
+      "untracked_page_default": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.06866493200004697,
+        "elapsed_min": 0.06144358000005923,
+        "elapsed_max": 0.07482845999993515
+      },
+      "untracked_page_full": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.0806128849999368,
+        "elapsed_min": 0.07843923100017491,
+        "elapsed_max": 0.08890916700011076
+      },
+      "untracked_note_full": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.07741285199995218,
+        "elapsed_min": 0.06985761400005686,
+        "elapsed_max": 0.0780083330000707
+      },
+      "unicode_note": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.7013911610001742,
+        "elapsed_min": 0.6826685319999797,
+        "elapsed_max": 0.7446965340000133
+      },
+      "newline_name": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.12549156299996866,
+        "elapsed_min": 0.12421896499995455,
+        "elapsed_max": 0.18632518799995523
+      },
+      "space_name": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.1079737299999124,
+        "elapsed_min": 0.10027374700007385,
+        "elapsed_max": 0.10833807800008799
+      },
+      "deleted_widens": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.08422722699992846,
+        "elapsed_min": 0.08402547400010008,
+        "elapsed_max": 0.1030293740000161
+      },
+      "shared_widens": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.11479029100019034,
+        "elapsed_min": 0.09888931599994066,
+        "elapsed_max": 0.11509930200008966
+      },
+      "git_diff_failure": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.05059707099985644,
+        "elapsed_min": 0.05052203499985808,
+        "elapsed_max": 0.05419137200010482
+      },
+      "git_ls_files_failure": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.052682003999962035,
+        "elapsed_min": 0.05057115700014947,
+        "elapsed_max": 0.0595729870001378
+      },
+      "clean_after_repair": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.09852624799987098,
+        "elapsed_min": 0.09716667099996812,
+        "elapsed_max": 0.10538780499996392
+      },
+      "quoted_word": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.08915959800015116,
+        "elapsed_min": 0.0740359129999888,
+        "elapsed_max": 0.14113926100003482
+      },
+      "budget_warning": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.07988364200014075,
+        "elapsed_min": 0.0765575739999349,
+        "elapsed_max": 0.08945519700000659
+      },
+      "base_is_a_revision_not_options": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.08090588499999285,
+        "elapsed_min": 0.07572520100006841,
+        "elapsed_max": 0.0902274589998342
+      },
+      "filter_failure": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.0799477289999686,
+        "elapsed_min": 0.06934468400004334,
+        "elapsed_max": 0.14644005200011634
+      },
+      "tree_base_compatibility": {
+        "scores": [
+          100,
+          100,
+          100
+        ],
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "elapsed_median": 0.09188712400009535,
+        "elapsed_min": 0.08579402500004107,
+        "elapsed_max": 0.09322176600016974
+      }
+    }
+  },
+  "cost_gate": true
+}

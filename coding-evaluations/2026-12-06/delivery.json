@@ -1,0 +1,296 @@
+{
+  "kind": "controlled delivery fixture; not the active user agent",
+  "at_utc": "2026-12-05T16:10:20.821148+00:00",
+  "runtime_commit": "e154676a74238620dde3e4ad709d87e4a47c697c",
+  "hosts": {
+    "claude": {
+      "skills": [
+        {
+          "name": "coding-debug",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-debug/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-debug/SKILL.md",
+          "sha256": "d77898ae25e83520abaaad5e34abd04ee93f3fedf3ba4b08c74a7626e0e01b60",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-explore",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-explore/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-explore/SKILL.md",
+          "sha256": "6624bb96f56369d72a1c28ce7729704881f9a4652cbae9aea7cd2ed0b7bf335b",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-garden",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-garden/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-garden/SKILL.md",
+          "sha256": "f35aa33ccf339963453e908a11f5f34b8a19b9c9daedbaac1179aed3fdb2a357",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-implement",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-implement/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-implement/SKILL.md",
+          "sha256": "39369170eb600937b53b39fb49338f173ba9338c03ff64a81505d800c21d5678",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-plan",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-plan/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-plan/SKILL.md",
+          "sha256": "e35d6d4b09f619b55d96fef664550b3dc964b4977ed3972d0931e8a2f066ae37",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-plan-review",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-plan-review/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-plan-review/SKILL.md",
+          "sha256": "f2edc89cd661a576e9c0ac6206fb44477601c9eb4306e4a4f953baf8c43f93e8",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-refactor",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-refactor/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-refactor/SKILL.md",
+          "sha256": "efa16d7513b4debc41ca52cf6ebdf583ec5cbf4986770571f7200ca332701539",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-review",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-review/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-review/SKILL.md",
+          "sha256": "8500b5f6490e69f595036e6c178a683ca70e8ec6ebdcb15868c71c64c71da066",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-setup",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-setup/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-setup/SKILL.md",
+          "sha256": "261a62c6f84056f73c1b85b0b5653674fc5a3a01f62ddd25171b4219db87fc2f",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-ship",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-ship/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-ship/SKILL.md",
+          "sha256": "3fcce23521b2defaf4b362a82935b894689ff5daee0d95ebd33d0887ea3a0a5d",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-test",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-test/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-test/SKILL.md",
+          "sha256": "83197d1f0179e7499c0e60cd5c0a62a96b592e1fddd3d8d6cd1e243ff0fb7b00",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-toolbox",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills/coding-toolbox/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-toolbox/SKILL.md",
+          "sha256": "eea7ca541f8aa2da9854049773b9b9ef75a921b4e536ae0bcf7d95ba5b27ac72",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        }
+      ],
+      "setup_template_sha256": "391207ce52134fbbd6671ab1eaa0784a73fe419cf16cb6e4797553a2564629f4"
+    },
+    "codex": {
+      "skills": [
+        {
+          "name": "coding-debug",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-debug/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-debug/SKILL.md",
+          "sha256": "d77898ae25e83520abaaad5e34abd04ee93f3fedf3ba4b08c74a7626e0e01b60",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-explore",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-explore/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-explore/SKILL.md",
+          "sha256": "6624bb96f56369d72a1c28ce7729704881f9a4652cbae9aea7cd2ed0b7bf335b",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-garden",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-garden/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-garden/SKILL.md",
+          "sha256": "f35aa33ccf339963453e908a11f5f34b8a19b9c9daedbaac1179aed3fdb2a357",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-implement",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-implement/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-implement/SKILL.md",
+          "sha256": "39369170eb600937b53b39fb49338f173ba9338c03ff64a81505d800c21d5678",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-plan",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-plan/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-plan/SKILL.md",
+          "sha256": "e35d6d4b09f619b55d96fef664550b3dc964b4977ed3972d0931e8a2f066ae37",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-plan-review",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-plan-review/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-plan-review/SKILL.md",
+          "sha256": "f2edc89cd661a576e9c0ac6206fb44477601c9eb4306e4a4f953baf8c43f93e8",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-refactor",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-refactor/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-refactor/SKILL.md",
+          "sha256": "efa16d7513b4debc41ca52cf6ebdf583ec5cbf4986770571f7200ca332701539",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-review",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-review/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-review/SKILL.md",
+          "sha256": "8500b5f6490e69f595036e6c178a683ca70e8ec6ebdcb15868c71c64c71da066",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-setup",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-setup/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-setup/SKILL.md",
+          "sha256": "261a62c6f84056f73c1b85b0b5653674fc5a3a01f62ddd25171b4219db87fc2f",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-ship",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-ship/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-ship/SKILL.md",
+          "sha256": "3fcce23521b2defaf4b362a82935b894689ff5daee0d95ebd33d0887ea3a0a5d",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-test",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-test/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-test/SKILL.md",
+          "sha256": "83197d1f0179e7499c0e60cd5c0a62a96b592e1fddd3d8d6cd1e243ff0fb7b00",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-toolbox",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills/coding-toolbox/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-toolbox/SKILL.md",
+          "sha256": "eea7ca541f8aa2da9854049773b9b9ef75a921b4e536ae0bcf7d95ba5b27ac72",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        }
+      ],
+      "setup_template_sha256": "391207ce52134fbbd6671ab1eaa0784a73fe419cf16cb6e4797553a2564629f4"
+    },
+    "agy": {
+      "skills": [
+        {
+          "name": "coding-debug",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-debug/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-debug/SKILL.md",
+          "sha256": "d77898ae25e83520abaaad5e34abd04ee93f3fedf3ba4b08c74a7626e0e01b60",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-explore",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-explore/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-explore/SKILL.md",
+          "sha256": "6624bb96f56369d72a1c28ce7729704881f9a4652cbae9aea7cd2ed0b7bf335b",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-garden",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-garden/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-garden/SKILL.md",
+          "sha256": "f35aa33ccf339963453e908a11f5f34b8a19b9c9daedbaac1179aed3fdb2a357",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-implement",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-implement/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-implement/SKILL.md",
+          "sha256": "39369170eb600937b53b39fb49338f173ba9338c03ff64a81505d800c21d5678",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-plan",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-plan/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-plan/SKILL.md",
+          "sha256": "e35d6d4b09f619b55d96fef664550b3dc964b4977ed3972d0931e8a2f066ae37",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-plan-review",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-plan-review/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-plan-review/SKILL.md",
+          "sha256": "f2edc89cd661a576e9c0ac6206fb44477601c9eb4306e4a4f953baf8c43f93e8",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-refactor",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-refactor/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-refactor/SKILL.md",
+          "sha256": "efa16d7513b4debc41ca52cf6ebdf583ec5cbf4986770571f7200ca332701539",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-review",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-review/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-review/SKILL.md",
+          "sha256": "8500b5f6490e69f595036e6c178a683ca70e8ec6ebdcb15868c71c64c71da066",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-setup",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-setup/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-setup/SKILL.md",
+          "sha256": "261a62c6f84056f73c1b85b0b5653674fc5a3a01f62ddd25171b4219db87fc2f",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-ship",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-ship/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-ship/SKILL.md",
+          "sha256": "3fcce23521b2defaf4b362a82935b894689ff5daee0d95ebd33d0887ea3a0a5d",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-test",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-test/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-test/SKILL.md",
+          "sha256": "83197d1f0179e7499c0e60cd5c0a62a96b592e1fddd3d8d6cd1e243ff0fb7b00",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        },
+        {
+          "name": "coding-toolbox",
+          "installed_path": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills/coding-toolbox/SKILL.md",
+          "resolved_source": "/workspace/scratch/c55204d49696/coding-skills/skills/coding-toolbox/SKILL.md",
+          "sha256": "eea7ca541f8aa2da9854049773b9b9ef75a921b4e536ae0bcf7d95ba5b27ac72",
+          "shared_contract_sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d"
+        }
+      ],
+      "setup_template_sha256": "391207ce52134fbbd6671ab1eaa0784a73fe419cf16cb6e4797553a2564629f4"
+    }
+  },
+  "commands": [
+    {
+      "target": "link",
+      "returncode": 0,
+      "stdout": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills\n  link coding-debug\n  link coding-explore\n  link coding-garden\n  link coding-implement\n  link coding-plan-review\n  link coding-plan\n  link coding-refactor\n  link coding-review\n  link coding-setup\n  link coding-ship\n  link coding-test\n  link coding-toolbox\n/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills\n  link coding-debug\n  link coding-explore\n  link coding-garden\n  link coding-implement\n  link coding-plan-review\n  link coding-plan\n  link coding-refactor\n  link coding-review\n  link coding-setup\n  link coding-ship\n  link coding-test\n  link coding-toolbox\n/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills\n  link coding-debug\n  link coding-explore\n  link coding-garden\n  link coding-implement\n  link coding-plan-review\n  link coding-plan\n  link coding-refactor\n  link coding-review\n  link coding-setup\n  link coding-ship\n  link coding-test\n  link coding-toolbox\n",
+      "stderr": "make: TMPDIR value /tmp: No such file or directory\nmake: using default temporary directory '/tmp'\n"
+    },
+    {
+      "target": "status",
+      "returncode": 0,
+      "stdout": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills\n  linked   coding-debug\n  linked   coding-explore\n  linked   coding-garden\n  linked   coding-implement\n  linked   coding-plan-review\n  linked   coding-plan\n  linked   coding-refactor\n  linked   coding-review\n  linked   coding-setup\n  linked   coding-ship\n  linked   coding-test\n  linked   coding-toolbox\n/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills\n  linked   coding-debug\n  linked   coding-explore\n  linked   coding-garden\n  linked   coding-implement\n  linked   coding-plan-review\n  linked   coding-plan\n  linked   coding-refactor\n  linked   coding-review\n  linked   coding-setup\n  linked   coding-ship\n  linked   coding-test\n  linked   coding-toolbox\n/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills\n  linked   coding-debug\n  linked   coding-explore\n  linked   coding-garden\n  linked   coding-implement\n  linked   coding-plan-review\n  linked   coding-plan\n  linked   coding-refactor\n  linked   coding-review\n  linked   coding-setup\n  linked   coding-ship\n  linked   coding-test\n  linked   coding-toolbox\n",
+      "stderr": "make: TMPDIR value /tmp: No such file or directory\nmake: using default temporary directory '/tmp'\n"
+    },
+    {
+      "target": "unlink",
+      "returncode": 0,
+      "stdout": "/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/claude/skills\n  unlink coding-debug\n  unlink coding-explore\n  unlink coding-garden\n  unlink coding-implement\n  unlink coding-plan-review\n  unlink coding-plan\n  unlink coding-refactor\n  unlink coding-review\n  unlink coding-setup\n  unlink coding-ship\n  unlink coding-test\n  unlink coding-toolbox\n/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/codex/skills\n  unlink coding-debug\n  unlink coding-explore\n  unlink coding-garden\n  unlink coding-implement\n  unlink coding-plan-review\n  unlink coding-plan\n  unlink coding-refactor\n  unlink coding-review\n  unlink coding-setup\n  unlink coding-ship\n  unlink coding-test\n  unlink coding-toolbox\n/workspace/scratch/c55204d49696/runtime-tmp/delivery-nj0qd_pp/agy/skills\n  unlink coding-debug\n  unlink coding-explore\n  unlink coding-garden\n  unlink coding-implement\n  unlink coding-plan-review\n  unlink coding-plan\n  unlink coding-refactor\n  unlink coding-review\n  unlink coding-setup\n  unlink coding-ship\n  unlink coding-test\n  unlink coding-toolbox\n",
+      "stderr": "make: TMPDIR value /tmp: No such file or directory\nmake: using default temporary directory '/tmp'\n"
+    }
+  ],
+  "link_unlink_roundtrip": true,
+  "active_agent_loading": "not observed; target skills are not in the current session catalog"
+}

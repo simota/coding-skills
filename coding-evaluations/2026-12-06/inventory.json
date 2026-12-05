@@ -1,0 +1,3656 @@
+{
+  "schema_version": 1,
+  "kind": "fixed_source_inventory",
+  "repository": "https://github.com/simota/coding-skills",
+  "base_commit": "561f2cac6ca4a7eeae3c18a45ee6dfa75e9c666f",
+  "base_tree": "a3acf20da1af667fd14e8a0bf0ee5bb2635035c0",
+  "read_scope": "all tracked source file metadata and hashes; all 12 SKILL.md bodies, primary shared pages, registry, render/install/route/engine/refute/toolbox/setup verification source inspected; not every playbook sentence reviewed",
+  "working_status_when_recorded": "",
+  "source_of_truth": {
+    "skill_specific_body": "skills/coding-*/SKILL.md outside generated marker pairs",
+    "common_delivered_blocks": "coding-registry/delivered/*.md",
+    "slop_classes": "coding-registry/slop.yaml",
+    "registry_configuration": [
+      "coding-registry/harness.yaml",
+      "coding-registry/capabilities.yaml",
+      "coding-registry/routes.yaml"
+    ],
+    "supporting_assets": "skills/*/playbooks, skills/*/reference, skills/coding-plan-review/sheet.html, coding-tools/*.py"
+  },
+  "generated_copies": {
+    "command": "make render",
+    "check": "make drift",
+    "delivered_sections": {
+      "sizing": {
+        "section": "Before starting"
+      },
+      "predict": {
+        "section": "Before starting",
+        "only": "signature"
+      },
+      "values": {
+        "section": "Decide first"
+      },
+      "report": {
+        "section": "Verify with"
+      },
+      "surface": {
+        "section": "Done when"
+      }
+    },
+    "slop_destinations": [
+      "skills/coding-review/reference/machine-authored.md"
+    ],
+    "installed_bundle": "make link uses symlinks, not independent copies; changing source immediately changes linked content"
+  },
+  "loading_paths": {
+    "documented_hosts": {
+      "claude": "$HOME/.claude/skills/coding-*",
+      "codex": "$HOME/.codex/skills/coding-*",
+      "agy": "$HOME/.gemini/antigravity-cli/skills/coding-*"
+    },
+    "path_overrides": [
+      "CLAUDE_DIR",
+      "CODEX_DIR",
+      "AGY_DIR"
+    ],
+    "target": "<checkout>/skills/coding-*",
+    "transitive_symlinks": {
+      "_coding": "../_coding",
+      "registry": "../../coding-registry",
+      "refute.py": "../../coding-tools/refute.py",
+      "toolbox.py": "../../coding-tools/toolbox.py (coding-toolbox only)"
+    },
+    "installed_state_current_conversation": "target coding-* names are absent from provided current catalogue; actual host discovery/read is not observed",
+    "scope": "source checkout is authorized edit scope; personal installation and global host settings are not modified by this audit"
+  },
+  "measurement": {
+    "body_size": "exact UTF-8 bytes in fixed git blobs",
+    "resource_size": "each own regular file once; symlink targets listed separately",
+    "actual_exposure": "not_measured; file size is potential payload, not input tokens",
+    "tokens": "not_measured: no verified model tokenizer in this runtime",
+    "time": "only diagnostic subprocess timing where recorded, not agent task latency"
+  },
+  "dependencies": {
+    "requirements": [
+      "pyyaml==6.0.2",
+      "markdown-it-py==3.0.0",
+      "ruff==0.15.10"
+    ],
+    "standard_tools": [
+      "Python 3.11+ for current CI baseline",
+      "git",
+      "GNU make",
+      "bash for setup verify template",
+      "grep/sed/sort for setup verify template"
+    ],
+    "optional_external_engines": [
+      "claude",
+      "codex",
+      "agy"
+    ],
+    "engine_calls": "refute.py invokes engines other than declared running engine; credentials/executable availability separate from static checks"
+  },
+  "validation": {
+    "ci": "Python 3.11 and 3.13 on ubuntu-latest; pip pinned requirements; make check",
+    "make_check": [
+      "deps",
+      "lint",
+      "validate",
+      "test",
+      "figures",
+      "drift"
+    ],
+    "route": "not in make check; make route runs first-tool fixtures for Claude bare and --laid; no end-to-end artifact correctness probe",
+    "limitations": [
+      "no checked-in raw routing transcripts or full execution artifacts were found among tracked files",
+      "route output saves transcript hashes but not payloads",
+      "test_route uses a stub engine, so proves parser/CLI wiring not model task capability",
+      "source budgets constrain lines/description characters, not actual token consumption",
+      "permission classes include Bash in read-only class; declarations are not OS-level write isolation"
+    ]
+  },
+  "shared_assets": {
+    "paths": [
+      "skills/_coding/CONTRACT.md",
+      "skills/_coding/HANDOFF.md",
+      "skills/_coding/PREDICTION.md",
+      "skills/_coding/REPORT.md",
+      "skills/_coding/ROUTING.md",
+      "skills/_coding/SIZING.md",
+      "skills/_coding/VALUES.md"
+    ],
+    "bytes": 33568,
+    "lines": 621
+  },
+  "routes": {
+    "bug-fix": {
+      "pattern": "linear",
+      "when": "fix a bug and prepare commits or a PR",
+      "chain": [
+        "coding-debug",
+        "coding-ship"
+      ],
+      "gate": "the cause fits in one sentence before the fix is edited"
+    },
+    "feature": {
+      "pattern": "linear",
+      "when": "new behaviour with design, independent test work, review, and shipping requested",
+      "chain": [
+        "coding-explore",
+        "coding-plan",
+        "coding-implement",
+        "coding-test",
+        "coding-review",
+        "coding-ship"
+      ],
+      "gate": "the brief's open_questions is empty before coding-explore starts"
+    },
+    "small-feature": {
+      "pattern": "linear",
+      "when": "new behaviour with a settled shape, and commits or a PR requested",
+      "chain": [
+        "coding-implement",
+        "coding-ship"
+      ]
+    },
+    "cleanup": {
+      "pattern": "linear",
+      "when": "map unfamiliar code, then restructure it without changing behaviour",
+      "chain": [
+        "coding-explore",
+        "coding-refactor"
+      ],
+      "gate": "coding-refactor establishes a green characterisation net before structural edits"
+    },
+    "coverage-gap": {
+      "pattern": "linear",
+      "when": "behaviour is unguarded",
+      "chain": [
+        "coding-explore",
+        "coding-test"
+      ]
+    },
+    "locate": {
+      "pattern": "report-only",
+      "when": "where does X happen",
+      "chain": [
+        "coding-explore"
+      ],
+      "stops_at": "the answer and the paths it rests on. Nothing is edited"
+    },
+    "garden": {
+      "pattern": "report-only",
+      "when": "is the tree in good shape before work starts",
+      "chain": [
+        "coding-garden"
+      ],
+      "stops_at": "two lists, blocks the start and recorded, each finding with the skill that takes it. Nothing is edited"
+    },
+    "pre-merge": {
+      "pattern": "report-only",
+      "when": "is this safe to land",
+      "chain": [
+        "coding-review"
+      ],
+      "stops_at": "classified findings. Nothing is edited"
+    },
+    "review-to-zero": {
+      "pattern": "loop",
+      "when": "land it with no outstanding findings",
+      "chain": [
+        "coding-review",
+        "coding-implement"
+      ],
+      "oracle": "no unresolved finding of rank 1-4, and one full pass adds none",
+      "checker": "other-engine",
+      "max_cycles": 4
+    },
+    "plan-to-zero": {
+      "pattern": "loop",
+      "when": "prove a written plan before any of it is built",
+      "chain": [
+        "coding-plan-review",
+        "coding-plan"
+      ],
+      "oracle": "no unresolved flaw of rank 1-3, and one full pass over every view and seam adds none",
+      "checker": "other-engine",
+      "max_cycles": 3
+    }
+  },
+  "skills": [
+    {
+      "name": "coding-explore",
+      "description": "Load before reading code to answer a question: where something lives, who calls it, how a path works, what a change touches, blast radius, structure, history, unfamiliar code. Load it first.",
+      "description_characters": 190,
+      "permission_class": "read-only",
+      "declared_tools": "Read, Grep, Glob, Bash",
+      "owns": [
+        "where-is",
+        "how-it-works",
+        "blast-radius",
+        "structure",
+        "history",
+        "dependencies"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "something that is broken",
+          "go": "coding-debug"
+        },
+        {
+          "what": "deciding a design once the code is understood",
+          "go": "coding-plan"
+        }
+      ],
+      "signals": [
+        "where",
+        "how a path works",
+        "who calls",
+        "blast radius",
+        "structure",
+        "history",
+        "unfamiliar"
+      ],
+      "entry": {
+        "path": "skills/coding-explore/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "97a1bef9a889b13470ba30077f19965a401e2869",
+        "sha256": "6624bb96f56369d72a1c28ce7729704881f9a4652cbae9aea7cd2ed0b7bf335b",
+        "bytes": 8639,
+        "lines": 135,
+        "unicode_characters": 8625,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 4,
+      "own_regular_bytes": 21262,
+      "body_bytes": 8639,
+      "body_lines": 135,
+      "playbook_paths": [
+        "skills/coding-explore/playbooks/blast-radius.md",
+        "skills/coding-explore/playbooks/search.md"
+      ],
+      "playbook_bytes": 6360,
+      "reference_paths": [
+        "skills/coding-explore/reference/history.md"
+      ],
+      "reference_bytes": 6263,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/search.md",
+        "playbooks/blast-radius.md",
+        "reference/history.md",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 3847,
+      "linked_assets": [
+        {
+          "path": "skills/coding-explore/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-explore/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-explore/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-plan",
+      "description": "Load before code exists to decide its shape or weigh up designs: interfaces and signatures, the data model, error and state design, build order, the trade-off between options. Load it first.",
+      "description_characters": 190,
+      "permission_class": "doc-write",
+      "declared_tools": "Read, Grep, Glob, Bash, Write",
+      "owns": [
+        "interfaces",
+        "data-model",
+        "error-design",
+        "state-design",
+        "build-order",
+        "options"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "locating code that already exists",
+          "go": "coding-explore"
+        },
+        {
+          "what": "writing the code once the shape is settled",
+          "go": "coding-implement"
+        },
+        {
+          "what": "attacking a plan that is already written",
+          "go": "coding-plan-review"
+        }
+      ],
+      "signals": [
+        "interfaces",
+        "signatures",
+        "data model",
+        "error and state design",
+        "state design",
+        "build order",
+        "between options",
+        "trade-off",
+        "weigh"
+      ],
+      "entry": {
+        "path": "skills/coding-plan/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "4f43c727b764ea277212102a784bf74feb315a4e",
+        "sha256": "e35d6d4b09f619b55d96fef664550b3dc964b4977ed3972d0931e8a2f066ae37",
+        "bytes": 9817,
+        "lines": 151,
+        "unicode_characters": 9803,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 5,
+      "own_regular_bytes": 26274,
+      "body_bytes": 9817,
+      "body_lines": 151,
+      "playbook_paths": [
+        "skills/coding-plan/playbooks/interfaces.md",
+        "skills/coding-plan/playbooks/options.md",
+        "skills/coding-plan/playbooks/sequencing.md",
+        "skills/coding-plan/playbooks/states.md"
+      ],
+      "playbook_bytes": 16457,
+      "reference_paths": [],
+      "reference_bytes": 0,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/options.md",
+        "playbooks/interfaces.md",
+        "playbooks/states.md",
+        "playbooks/sequencing.md",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 3847,
+      "linked_assets": [
+        {
+          "path": "skills/coding-plan/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-plan/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-plan/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-plan-review",
+      "description": "Reviewing an implementation plan (a preflight): visualise every view as a diagram — dependencies, data flow, sequence, failure paths — and hunt each design flaw to zero. Use on a written plan.",
+      "description_characters": 192,
+      "permission_class": "doc-write",
+      "declared_tools": "Read, Grep, Glob, Bash, Write",
+      "owns": [
+        "plan-views",
+        "usage-view",
+        "structure-view",
+        "data-flow-view",
+        "sequence-view",
+        "failure-view",
+        "build-order-view",
+        "design-flaw-hunt"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "deciding the shape, or revising the plan a flaw was found in",
+          "go": "coding-plan"
+        },
+        {
+          "what": "judging code that already exists",
+          "go": "coding-review"
+        }
+      ],
+      "signals": [
+        "preflight",
+        "implementation plan",
+        "visualise",
+        "diagram",
+        "data flow",
+        "failure paths",
+        "design flaw",
+        "written plan"
+      ],
+      "entry": {
+        "path": "skills/coding-plan-review/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "52354c6fb0211d7d4edc48f560af7110b0ff832e",
+        "sha256": "f2edc89cd661a576e9c0ac6206fb44477601c9eb4306e4a4f953baf8c43f93e8",
+        "bytes": 9872,
+        "lines": 144,
+        "unicode_characters": 9852,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 5,
+      "own_regular_bytes": 107531,
+      "body_bytes": 9872,
+      "body_lines": 144,
+      "playbook_paths": [
+        "skills/coding-plan-review/playbooks/hunt.md",
+        "skills/coding-plan-review/playbooks/sheet.md",
+        "skills/coding-plan-review/playbooks/views.md"
+      ],
+      "playbook_bytes": 18559,
+      "reference_paths": [],
+      "reference_bytes": 0,
+      "other_resource_paths": [
+        "skills/coding-plan-review/sheet.html"
+      ],
+      "declared_relative_links": [
+        "playbooks/views.md",
+        "playbooks/hunt.md",
+        "playbooks/sheet.md",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 3847,
+      "linked_assets": [
+        {
+          "path": "skills/coding-plan-review/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-plan-review/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-plan-review/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-implement",
+      "description": "Load before writing any code: a feature, an endpoint, a screen, business logic, a CLI, an integration, a dependency upgrade, performance work. Load it first, before reading or running anything.",
+      "description_characters": 193,
+      "permission_class": "full",
+      "declared_tools": "Read, Grep, Glob, Bash, Write, Edit",
+      "owns": [
+        "feature",
+        "endpoint",
+        "screen",
+        "business-logic",
+        "cli",
+        "integration",
+        "upgrade",
+        "performance"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "cleanup that preserves behaviour",
+          "go": "coding-refactor"
+        },
+        {
+          "what": "a defect in code that already ran",
+          "go": "coding-debug"
+        },
+        {
+          "what": "a slowdown in code that used to be fast",
+          "go": "coding-debug"
+        }
+      ],
+      "signals": [
+        "feature",
+        "endpoint",
+        "screen",
+        "business logic",
+        "CLI",
+        "integration",
+        "dependency upgrade",
+        "performance"
+      ],
+      "entry": {
+        "path": "skills/coding-implement/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "4ca800d157e64ec16cc4db3473d91e0ae0bdb70a",
+        "sha256": "39369170eb600937b53b39fb49338f173ba9338c03ff64a81505d800c21d5678",
+        "bytes": 10379,
+        "lines": 153,
+        "unicode_characters": 10364,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 3,
+      "own_regular_bytes": 20729,
+      "body_bytes": 10379,
+      "body_lines": 153,
+      "playbook_paths": [
+        "skills/coding-implement/playbooks/boundaries.md",
+        "skills/coding-implement/playbooks/traps.md"
+      ],
+      "playbook_bytes": 10350,
+      "reference_paths": [],
+      "reference_bytes": 0,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/boundaries.md",
+        "playbooks/traps.md",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/predict.md",
+          "generated_bytes": 509,
+          "generated_lines": 7
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 4356,
+      "linked_assets": [
+        {
+          "path": "skills/coding-implement/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-implement/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-implement/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-debug",
+      "description": "Load first when something is broken: a bug, an error, a regression, a failing suite, or why is this broken. Reproduce, prove the root cause, fix minimally. Load it before reading or running anything.",
+      "description_characters": 199,
+      "permission_class": "full",
+      "declared_tools": "Read, Grep, Glob, Bash, Write, Edit",
+      "owns": [
+        "reproduce",
+        "isolate",
+        "root-cause",
+        "minimal-fix",
+        "regression-diagnosis"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "reading code that works",
+          "go": "coding-explore"
+        },
+        {
+          "what": "standalone regression-test work beyond the current fix",
+          "go": "coding-test"
+        }
+      ],
+      "signals": [
+        "broken",
+        "bug",
+        "reproduce",
+        "root cause",
+        "failing",
+        "why is this broken",
+        "regression",
+        "error"
+      ],
+      "entry": {
+        "path": "skills/coding-debug/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "2f7d1e2a2d0b38ab955fc0c825a078c02b9f488a",
+        "sha256": "d77898ae25e83520abaaad5e34abd04ee93f3fedf3ba4b08c74a7626e0e01b60",
+        "bytes": 9704,
+        "lines": 149,
+        "unicode_characters": 9690,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 3,
+      "own_regular_bytes": 16826,
+      "body_bytes": 9704,
+      "body_lines": 149,
+      "playbook_paths": [
+        "skills/coding-debug/playbooks/bisect.md",
+        "skills/coding-debug/playbooks/reproduce.md"
+      ],
+      "playbook_bytes": 7122,
+      "reference_paths": [],
+      "reference_bytes": 0,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/reproduce.md",
+        "playbooks/reproduce.md",
+        "playbooks/bisect.md",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/predict.md",
+          "generated_bytes": 509,
+          "generated_lines": 7
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 4356,
+      "linked_assets": [
+        {
+          "path": "skills/coding-debug/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-debug/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-debug/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-refactor",
+      "description": "Load before any refactor, behaviour identical: extract and extraction, rename, duplication, dead code, module boundaries, mechanical migration, code hard to work with. Load it first, before editing.",
+      "description_characters": 198,
+      "permission_class": "full",
+      "declared_tools": "Read, Grep, Glob, Bash, Write, Edit",
+      "owns": [
+        "extract",
+        "rename",
+        "duplication",
+        "dead-code",
+        "module-boundary",
+        "mechanical-migration"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "any change a caller can observe",
+          "go": "coding-implement"
+        },
+        {
+          "what": "reading a diff for defects",
+          "go": "coding-review"
+        },
+        {
+          "what": "a schema or data migration, or a dependency upgrade and the call-site changes it forces",
+          "go": "coding-implement"
+        }
+      ],
+      "signals": [
+        "refactor",
+        "extract",
+        "rename",
+        "extraction",
+        "duplication",
+        "dead code",
+        "module boundaries",
+        "mechanical migration",
+        "hard to work with"
+      ],
+      "entry": {
+        "path": "skills/coding-refactor/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "d6fc7eff56d4653cfdc3b4bc1e990d63ba589679",
+        "sha256": "efa16d7513b4debc41ca52cf6ebdf583ec5cbf4986770571f7200ca332701539",
+        "bytes": 10635,
+        "lines": 153,
+        "unicode_characters": 10620,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 3,
+      "own_regular_bytes": 18797,
+      "body_bytes": 10635,
+      "body_lines": 153,
+      "playbook_paths": [
+        "skills/coding-refactor/playbooks/moves.md",
+        "skills/coding-refactor/playbooks/safety-net.md"
+      ],
+      "playbook_bytes": 8162,
+      "reference_paths": [],
+      "reference_bytes": 0,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/safety-net.md",
+        "playbooks/moves.md",
+        "playbooks/safety-net.md",
+        "playbooks/moves.md",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/predict.md",
+          "generated_bytes": 509,
+          "generated_lines": 7
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 4356,
+      "linked_assets": [
+        {
+          "path": "skills/coding-refactor/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-refactor/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-refactor/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-test",
+      "description": "Load before writing tests or repairing a flaky one: test cases, coverage, regression tests, what to assert, an unreliable suite, formal verification. Load it first, before reading or running anything.",
+      "description_characters": 200,
+      "permission_class": "full",
+      "declared_tools": "Read, Grep, Glob, Bash, Write, Edit",
+      "owns": [
+        "test-cases",
+        "coverage",
+        "regression-test",
+        "flaky-repair",
+        "suite-repair",
+        "test-design"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "diagnosing why the code is wrong",
+          "go": "coding-debug"
+        },
+        {
+          "what": "checks of the current implementation, diagnosis, or refactor, including retained guards",
+          "go": "the skill making that run"
+        }
+      ],
+      "signals": [
+        "test cases",
+        "coverage",
+        "regression test",
+        "regression tests",
+        "assert",
+        "flaky",
+        "unreliable suite",
+        "formal verification"
+      ],
+      "entry": {
+        "path": "skills/coding-test/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "ae30c96e6c2884383f5ec379d0c97ee83fabacb7",
+        "sha256": "83197d1f0179e7499c0e60cd5c0a62a96b592e1fddd3d8d6cd1e243ff0fb7b00",
+        "bytes": 11123,
+        "lines": 155,
+        "unicode_characters": 11105,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 5,
+      "own_regular_bytes": 30573,
+      "body_bytes": 11123,
+      "body_lines": 155,
+      "playbook_paths": [
+        "skills/coding-test/playbooks/cases.md",
+        "skills/coding-test/playbooks/flaky.md"
+      ],
+      "playbook_bytes": 8615,
+      "reference_paths": [
+        "skills/coding-test/reference/oracles.md",
+        "skills/coding-test/reference/proofs.md"
+      ],
+      "reference_bytes": 10835,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/cases.md",
+        "playbooks/flaky.md",
+        "reference/oracles.md",
+        "reference/proofs.md",
+        "reference/oracles.md",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/predict.md",
+          "generated_bytes": 509,
+          "generated_lines": 7
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 4356,
+      "linked_assets": [
+        {
+          "path": "skills/coding-test/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-test/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-test/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-review",
+      "description": "Load before judging any change, a security question included: review of a diff for defects, correctness, boundaries, security, more code than the problem needs. Report-only. Load it first.",
+      "description_characters": 188,
+      "permission_class": "read-only",
+      "declared_tools": "Read, Grep, Glob, Bash",
+      "owns": [
+        "defect-finding",
+        "correctness",
+        "boundaries",
+        "security",
+        "over-engineering"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "writing the check that catches the finding",
+          "go": "coding-test"
+        },
+        {
+          "what": "a defect observed at runtime",
+          "go": "coding-debug"
+        },
+        {
+          "what": "a plan with no code yet",
+          "go": "coding-plan-review"
+        }
+      ],
+      "signals": [
+        "review",
+        "defects",
+        "diff",
+        "correctness",
+        "boundaries",
+        "security",
+        "more code than"
+      ],
+      "entry": {
+        "path": "skills/coding-review/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "ee5f186ec923775cb9440721c465d5f7f350cfae",
+        "sha256": "8500b5f6490e69f595036e6c178a683ca70e8ec6ebdcb15868c71c64c71da066",
+        "bytes": 10390,
+        "lines": 144,
+        "unicode_characters": 10375,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 7,
+      "own_regular_bytes": 39994,
+      "body_bytes": 10390,
+      "body_lines": 144,
+      "playbook_paths": [
+        "skills/coding-review/playbooks/passes.md",
+        "skills/coding-review/playbooks/severity.md",
+        "skills/coding-review/playbooks/visualise.md"
+      ],
+      "playbook_bytes": 13241,
+      "reference_paths": [
+        "skills/coding-review/reference/diagram-forms.md",
+        "skills/coding-review/reference/diff-scoping.md",
+        "skills/coding-review/reference/machine-authored.md"
+      ],
+      "reference_bytes": 16363,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "reference/diff-scoping.md",
+        "playbooks/passes.md",
+        "playbooks/severity.md",
+        "playbooks/visualise.md",
+        "reference/machine-authored.md",
+        "reference/diff-scoping.md",
+        "refute.py",
+        "playbooks/severity.md",
+        "playbooks/severity.md",
+        "playbooks/passes.md"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 3847,
+      "linked_assets": [
+        {
+          "path": "skills/coding-review/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-review/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-review/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-ship",
+      "description": "Load before any commit, rebase, squash or PR: commit granularity, history shape, merge order, splitting an oversized pull request, PR text, changelog, release notes. Load it first, before git runs.",
+      "description_characters": 197,
+      "permission_class": "full",
+      "declared_tools": "Read, Grep, Glob, Bash, Write, Edit",
+      "owns": [
+        "commit-granularity",
+        "commit-message",
+        "history",
+        "branch",
+        "merge-order",
+        "split",
+        "changelog",
+        "release"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "fixing code so a commit looks tidy",
+          "go": "coding-implement"
+        },
+        {
+          "what": "judging whether the change is correct",
+          "go": "coding-review"
+        }
+      ],
+      "signals": [
+        "commit",
+        "history shape",
+        "merge order",
+        "splitting",
+        "oversized pull request",
+        "pr",
+        "changelog",
+        "release notes",
+        "squash",
+        "rebase"
+      ],
+      "entry": {
+        "path": "skills/coding-ship/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "532092623018658c8b5b7e5cc8f3d4e08a520592",
+        "sha256": "3fcce23521b2defaf4b362a82935b894689ff5daee0d95ebd33d0887ea3a0a5d",
+        "bytes": 9730,
+        "lines": 142,
+        "unicode_characters": 9715,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 4,
+      "own_regular_bytes": 25951,
+      "body_bytes": 9730,
+      "body_lines": 142,
+      "playbook_paths": [
+        "skills/coding-ship/playbooks/commits.md",
+        "skills/coding-ship/playbooks/pr.md"
+      ],
+      "playbook_bytes": 8909,
+      "reference_paths": [
+        "skills/coding-ship/reference/recovery.md"
+      ],
+      "reference_bytes": 7312,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/commits.md",
+        "playbooks/commits.md",
+        "playbooks/pr.md",
+        "reference/recovery.md",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 3847,
+      "linked_assets": [
+        {
+          "path": "skills/coding-ship/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-ship/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-ship/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-toolbox",
+      "description": "Load before writing or looking for a helper script: check the project toolbox, keep a throwaway script for reuse between runs, prune stale tools. Load it first, before searching or writing one.",
+      "description_characters": 193,
+      "permission_class": "full",
+      "declared_tools": "Read, Grep, Glob, Bash, Write, Edit",
+      "owns": [
+        "find-tool",
+        "keep-script",
+        "tool-header",
+        "tool-index",
+        "tool-upkeep",
+        "prune-tools"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "a check of the product's own behaviour, kept in its suite",
+          "go": "coding-test"
+        },
+        {
+          "what": "a command or script the product itself ships",
+          "go": "coding-implement"
+        },
+        {
+          "what": "a defect in the product that a tool brought to light",
+          "go": "coding-debug"
+        }
+      ],
+      "signals": [
+        "toolbox",
+        "helper script",
+        "throwaway script",
+        "reuse",
+        "stale tools",
+        "between runs"
+      ],
+      "entry": {
+        "path": "skills/coding-toolbox/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "e6e2b73d24ef848f47325d2f0ff8024c88c8ebdf",
+        "sha256": "eea7ca541f8aa2da9854049773b9b9ef75a921b4e536ae0bcf7d95ba5b27ac72",
+        "bytes": 9799,
+        "lines": 144,
+        "unicode_characters": 9785,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 3,
+      "own_regular_bytes": 17837,
+      "body_bytes": 9799,
+      "body_lines": 144,
+      "playbook_paths": [
+        "skills/coding-toolbox/playbooks/keep.md",
+        "skills/coding-toolbox/playbooks/tend.md"
+      ],
+      "playbook_bytes": 8038,
+      "reference_paths": [],
+      "reference_bytes": 0,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/keep.md",
+        "playbooks/tend.md",
+        "toolbox.py",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/predict.md",
+          "generated_bytes": 509,
+          "generated_lines": 7
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 4356,
+      "linked_assets": [
+        {
+          "path": "skills/coding-toolbox/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-toolbox/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-toolbox/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-toolbox/toolbox.py",
+          "git_mode": "120000",
+          "git_blob_sha": "e85315b55c168b1ddc53ec35a3748ee0faff0f8b",
+          "sha256": "8ba2958f36fae2d6305d737dab7c4a339e188ce2be627256dfc2f0ea648cb6ee",
+          "bytes": 29,
+          "lines": 1,
+          "unicode_characters": 29,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/toolbox.py",
+          "resolved_repo_path": "coding-tools/toolbox.py",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": "coding-toolbox invokes linked toolbox.py index/check after toolbox changes"
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-setup",
+      "description": "Making a repo agent-ready: AGENTS.md, feature map, verify script, CI gates that block merges or check nothing, CODEOWNERS, PR template (pull request template), branch protection, required checks.",
+      "description_characters": 195,
+      "permission_class": "full",
+      "declared_tools": "Read, Grep, Glob, Bash, Write, Edit",
+      "owns": [
+        "readiness-audit",
+        "agent-rules",
+        "feature-map",
+        "verify-script",
+        "ci-gate",
+        "review-gate",
+        "gate-proof"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "the product's own tests, written so the gate has something to run",
+          "go": "coding-test"
+        },
+        {
+          "what": "restructuring product code so it fits the rules written about it",
+          "go": "coding-refactor"
+        },
+        {
+          "what": "a script one run wrote for itself and the next could reuse",
+          "go": "coding-toolbox"
+        }
+      ],
+      "signals": [
+        "agent-ready",
+        "AGENTS.md",
+        "feature map",
+        "verify script",
+        "CI gates",
+        "CODEOWNERS",
+        "pull request template",
+        "PR template",
+        "branch protection",
+        "required checks"
+      ],
+      "entry": {
+        "path": "skills/coding-setup/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "4bbe37005d3786bb618a0639f9d2196ff68ca1c7",
+        "sha256": "261a62c6f84056f73c1b85b0b5653674fc5a3a01f62ddd25171b4219db87fc2f",
+        "bytes": 11397,
+        "lines": 155,
+        "unicode_characters": 11382,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 5,
+      "own_regular_bytes": 42448,
+      "body_bytes": 11397,
+      "body_lines": 155,
+      "playbook_paths": [
+        "skills/coding-setup/playbooks/audit.md",
+        "skills/coding-setup/playbooks/lay.md"
+      ],
+      "playbook_bytes": 16686,
+      "reference_paths": [
+        "skills/coding-setup/reference/suite-cost.md",
+        "skills/coding-setup/reference/templates.md"
+      ],
+      "reference_bytes": 14365,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/audit.md",
+        "playbooks/lay.md",
+        "reference/templates.md",
+        "reference/suite-cost.md",
+        "playbooks/lay.md",
+        "playbooks/audit.md",
+        "refute.py"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/predict.md",
+          "generated_bytes": 509,
+          "generated_lines": 7
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 4356,
+      "linked_assets": [
+        {
+          "path": "skills/coding-setup/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-setup/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-setup/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    },
+    {
+      "name": "coding-garden",
+      "description": "Garden pass on a repo before work starts, or when resuming or inheriting one: tree health, red tests, silent checks, doc drift, stale dependencies, over-implementation. Report-only, routed.",
+      "description_characters": 189,
+      "permission_class": "read-only",
+      "declared_tools": "Read, Grep, Glob, Bash",
+      "owns": [
+        "gate-state",
+        "silent-checks",
+        "test-health",
+        "doc-drift",
+        "architecture-rules",
+        "dead-weight",
+        "comment-hygiene",
+        "dependency-age",
+        "finding-routing"
+      ],
+      "exclusions_and_next_owners": [
+        {
+          "what": "fixing, upgrading or regenerating anything a finding names",
+          "go": "the skill the finding is routed to"
+        },
+        {
+          "what": "a defect in one change before it lands",
+          "go": "coding-review"
+        },
+        {
+          "what": "laying or proving a check the host is missing",
+          "go": "coding-setup"
+        },
+        {
+          "what": "the cause of a red gate or a failing test",
+          "go": "coding-debug"
+        }
+      ],
+      "signals": [
+        "garden pass",
+        "tree health"
+      ],
+      "entry": {
+        "path": "skills/coding-garden/SKILL.md",
+        "git_mode": "100644",
+        "git_blob_sha": "929622acb0dba62218971bb6ffe05fe3b88bc10b",
+        "sha256": "f35aa33ccf339963453e908a11f5f34b8a19b9c9daedbaac1179aed3fdb2a357",
+        "bytes": 10528,
+        "lines": 148,
+        "unicode_characters": 10513,
+        "tokens": null,
+        "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+      },
+      "own_regular_file_count": 3,
+      "own_regular_bytes": 22857,
+      "body_bytes": 10528,
+      "body_lines": 148,
+      "playbook_paths": [
+        "skills/coding-garden/playbooks/checks.md",
+        "skills/coding-garden/playbooks/sweep.md"
+      ],
+      "playbook_bytes": 12329,
+      "reference_paths": [],
+      "reference_bytes": 0,
+      "other_resource_paths": [],
+      "declared_relative_links": [
+        "playbooks/sweep.md",
+        "playbooks/checks.md",
+        "playbooks/sweep.md",
+        "playbooks/sweep.md",
+        "refute.py",
+        "playbooks/sweep.md"
+      ],
+      "generated_blocks": [
+        {
+          "source": "coding-registry/delivered/sizing.md",
+          "generated_bytes": 1119,
+          "generated_lines": 14
+        },
+        {
+          "source": "coding-registry/delivered/values.md",
+          "generated_bytes": 420,
+          "generated_lines": 6
+        },
+        {
+          "source": "coding-registry/delivered/report.md",
+          "generated_bytes": 1048,
+          "generated_lines": 13
+        },
+        {
+          "source": "coding-registry/delivered/surface.md",
+          "generated_bytes": 1260,
+          "generated_lines": 17
+        }
+      ],
+      "generated_body_bytes": 3847,
+      "linked_assets": [
+        {
+          "path": "skills/coding-garden/_coding",
+          "git_mode": "120000",
+          "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+          "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+          "bytes": 10,
+          "lines": 1,
+          "unicode_characters": 10,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../_coding",
+          "resolved_repo_path": "skills/_coding",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-garden/refute.py",
+          "git_mode": "120000",
+          "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+          "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+          "bytes": 28,
+          "lines": 1,
+          "unicode_characters": 28,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-tools/refute.py",
+          "resolved_repo_path": "coding-tools/refute.py",
+          "target_exists_in_base": true
+        },
+        {
+          "path": "skills/coding-garden/registry",
+          "git_mode": "120000",
+          "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+          "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+          "bytes": 21,
+          "lines": 1,
+          "unicode_characters": 21,
+          "tokens": null,
+          "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+          "symlink_target": "../../coding-registry",
+          "resolved_repo_path": "coding-registry",
+          "target_exists_in_base": true
+        }
+      ],
+      "reading_conditions": {
+        "metadata": "host skill catalogue; host-specific discovery not executed in this audit",
+        "body": "explicit skill selection; route.py measures the first requested tool, not content returned",
+        "playbooks": "conditional branches in SKILL.md Decide first; guidance",
+        "references": "conditional links from body/playbooks, each reference Read when recorded in files",
+        "shared": "body cites _coding by relative symlink; generated summaries are already exposed with body",
+        "refute": "all skills conditionally offer refute.py on costly claims with transmission authorization",
+        "toolbox": null
+      },
+      "execution_observed": "not_run: audit read source only; host-independent tool diagnostics recorded separately"
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "git_mode": "100644",
+      "git_blob_sha": "1cd4ea049a5b26ebfad735753814d71c75f541e3",
+      "sha256": "8859fec0b023670320053e1729caeeeb07e698e6b2748b8459d55878a62bdeb1",
+      "bytes": 462,
+      "lines": 24,
+      "unicode_characters": 462,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": ".gitignore",
+      "git_mode": "100644",
+      "git_blob_sha": "57c1b8dd256e7a2549f5ea1278fcb1cd7d63d1c3",
+      "sha256": "bc8dc34e9e0781276530c8dd14f341a84969d2c11859381f22722b90b944249f",
+      "bytes": 90,
+      "lines": 2,
+      "unicode_characters": 90,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "Makefile",
+      "git_mode": "100644",
+      "git_blob_sha": "56cd68f8fc7c37e6ca29cfb3ddcd1baf7709ea06",
+      "sha256": "17e3b61c53b42c914c86ec3607c02a17543429060251c7bd5f3cea1c755df9c7",
+      "bytes": 6671,
+      "lines": 139,
+      "unicode_characters": 6671,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "README.md",
+      "git_mode": "100644",
+      "git_blob_sha": "18325a336ad0ca6bff8d748dd8cfd1770bab49f1",
+      "sha256": "85d840e621a9aa7d1d29e47356a87a1eaeaf3f3c1d344f5e20e49853d79b0665",
+      "bytes": 5127,
+      "lines": 68,
+      "unicode_characters": 5127,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/capabilities.yaml",
+      "git_mode": "100644",
+      "git_blob_sha": "21daf077b7c51b80c404ad9679edb722f970a79a",
+      "sha256": "2d89b782f75d0e063c9319f533a5794e9d1688c4d69f8dc5c279a149a391f01c",
+      "bytes": 5627,
+      "lines": 135,
+      "unicode_characters": 5627,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/delivered/predict.md",
+      "git_mode": "100644",
+      "git_blob_sha": "42f83cee21d092da430a9a93998ed1f781229b54",
+      "sha256": "d580bc7dcd15108dd298dd7d030239f538480775a4893128a96fdc88241da800",
+      "bytes": 509,
+      "lines": 7,
+      "unicode_characters": 509,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/delivered/report.md",
+      "git_mode": "100644",
+      "git_blob_sha": "a441f961f8fef01014e6457e4514e2f77dbf9c12",
+      "sha256": "9787ee7ae8a5b24dbdccddabd8748e17f3b0e97fb993415f9d94b975e3607022",
+      "bytes": 1048,
+      "lines": 13,
+      "unicode_characters": 1040,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/delivered/sizing.md",
+      "git_mode": "100644",
+      "git_blob_sha": "d12e022af29035382070a353a21ccaa7b4d5c0bb",
+      "sha256": "76fa566165048195a85f1e83783ad7244b97ae179cd3861e92a876612e630db3",
+      "bytes": 1119,
+      "lines": 14,
+      "unicode_characters": 1119,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/delivered/surface.md",
+      "git_mode": "100644",
+      "git_blob_sha": "4735b40df22711d3efe531430683ba09f99d5854",
+      "sha256": "2b97ca660c2834323ba1e3c2ad206cdd1084c668f2eb3f4eb5c58a26b27bc4b5",
+      "bytes": 1260,
+      "lines": 17,
+      "unicode_characters": 1260,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/delivered/values.md",
+      "git_mode": "100644",
+      "git_blob_sha": "15f0f37d37cfbcc9f38549a02ed7f4d042a3c1d6",
+      "sha256": "5cf8fe3be84f851bc81eaa1235a440c16c62e2d7cd5087eefd3b55d87119ed0c",
+      "bytes": 420,
+      "lines": 6,
+      "unicode_characters": 415,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/fixtures.yaml",
+      "git_mode": "100644",
+      "git_blob_sha": "a468bd8610683552afda71850ec1dd03c8f6f636",
+      "sha256": "b08b106e5b84f703b6a4f6aecef9c6265adb493139679082d769089972547442",
+      "bytes": 6659,
+      "lines": 165,
+      "unicode_characters": 6659,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/harness.yaml",
+      "git_mode": "100644",
+      "git_blob_sha": "53a0cc33626c80aeccbcb4c816756f3f26f8e1d8",
+      "sha256": "37768a3c6add5625553129cc2bb26a2958c511465fdc2c2c8f23bf4ae3747012",
+      "bytes": 3278,
+      "lines": 117,
+      "unicode_characters": 3274,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/routes.yaml",
+      "git_mode": "100644",
+      "git_blob_sha": "cd2fc0d25feb2b574b5bc420cdc3e77e84479693",
+      "sha256": "4e1078dcb66528ea77a1aea3a39460a85782b2f08286786e8e5c418a31ced352",
+      "bytes": 2003,
+      "lines": 61,
+      "unicode_characters": 2003,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-registry/slop.yaml",
+      "git_mode": "100644",
+      "git_blob_sha": "5cc606db27773bdfebbb4f795e0604af33eea715",
+      "sha256": "58de2b6cb138dab8e22e7ae0b0173aeb56b9edacef0acd243efcd505dd0d37dc",
+      "bytes": 6300,
+      "lines": 124,
+      "unicode_characters": 6300,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/engine.py",
+      "git_mode": "100644",
+      "git_blob_sha": "c3331d986cdf2ed2b032325dbd1bfd05795ad5cd",
+      "sha256": "f2bceca1ba56c57de8ad951d486a0670f87a3fb45a280bf82f404c524b7471c0",
+      "bytes": 17678,
+      "lines": 468,
+      "unicode_characters": 17674,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/fences.py",
+      "git_mode": "100644",
+      "git_blob_sha": "8074f4066441c3ad84a05b20b00b7c68c8614741",
+      "sha256": "0d06fa5a53b863e01bae7da95b7418c8c2f8cdb3d64c28e73f64ca51544772cf",
+      "bytes": 11360,
+      "lines": 325,
+      "unicode_characters": 11360,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/figures_check.py",
+      "git_mode": "100644",
+      "git_blob_sha": "b319cb49d09fd2164ebaafab5a39533d92380846",
+      "sha256": "573970d47ed1b1c6c0470823d35f756bfc3ea76551c47af966f85e38e6e8a78a",
+      "bytes": 24100,
+      "lines": 527,
+      "unicode_characters": 24082,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/githooks/pre-commit",
+      "git_mode": "100755",
+      "git_blob_sha": "6b9216e881b780107c7c61bc21dd89d57d43269e",
+      "sha256": "15dc0adf3a78889ed0b2dab0e321d495c0a0ab0c947fc813564b5bf73d4a0f52",
+      "bytes": 2284,
+      "lines": 65,
+      "unicode_characters": 2284,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/pins.py",
+      "git_mode": "100644",
+      "git_blob_sha": "e3af09f67358b46fa2a8b2adc0d5483b64e425c7",
+      "sha256": "00a1edfe414cd7aef25afbe89ac3545daf05fbbba99e4e60d3131a1a16587fe2",
+      "bytes": 1382,
+      "lines": 48,
+      "unicode_characters": 1382,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/refute.py",
+      "git_mode": "100644",
+      "git_blob_sha": "3c8a2758b2510b2342719fb92f74685c8a874dca",
+      "sha256": "2fc5cc62b3d900bd7eb1a8643dac7b385804e08c034483863dafc6173d716c0f",
+      "bytes": 5554,
+      "lines": 151,
+      "unicode_characters": 5543,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/render.py",
+      "git_mode": "100755",
+      "git_blob_sha": "922eae2163ae5a4ad92acc76bb522b0c2e9cdaf8",
+      "sha256": "d018ad3eeddc4b8dbedffde2538810e7f9d0a5fa9ce99fbd0d542a540cd7d1dd",
+      "bytes": 8284,
+      "lines": 215,
+      "unicode_characters": 8284,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/requirements.txt",
+      "git_mode": "100644",
+      "git_blob_sha": "fa72f4ad579719ffcbf3cbe0f0bad55b55f040a0",
+      "sha256": "b644f1d80512547e171edd5d190ceececb7ffc16407c94b2e929651058789a74",
+      "bytes": 50,
+      "lines": 3,
+      "unicode_characters": 50,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/route.py",
+      "git_mode": "100644",
+      "git_blob_sha": "4eeb90877c85182df37f352b4a552ac75afe66f2",
+      "sha256": "bed346cf296844f7f87f03ea71468ad249b5b5d332aafaf68642477619e1c3db",
+      "bytes": 8025,
+      "lines": 162,
+      "unicode_characters": 8025,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/ruff.toml",
+      "git_mode": "100644",
+      "git_blob_sha": "08958bfca18e3fd45e49f606f9f2248f8ff4a0c3",
+      "sha256": "5e55bc4aceed5753f758f00962a53ef350dea45630be1aaff34f0296f5f2926f",
+      "bytes": 66,
+      "lines": 4,
+      "unicode_characters": 66,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_comment_ban.py",
+      "git_mode": "100644",
+      "git_blob_sha": "1d1f823f6828d8b9cd1a102818c853fe358397f0",
+      "sha256": "c2b07cac99382617a34670ac541feb2bb5a220aaf780229074ff6b79f8e774ae",
+      "bytes": 8147,
+      "lines": 186,
+      "unicode_characters": 8081,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_install.py",
+      "git_mode": "100644",
+      "git_blob_sha": "4e0636bf84cf40f56464363bd3b162a96b277976",
+      "sha256": "efe5fe314a2e0181e95506ac7c2fbf8ae413671bbe956b85693e67c4f9572625",
+      "bytes": 20655,
+      "lines": 420,
+      "unicode_characters": 20655,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_pins.py",
+      "git_mode": "100644",
+      "git_blob_sha": "768e247883704275b07fcf1b3947190bbc43f63e",
+      "sha256": "9dfbd4592d15d947e0ecf950aacb31cac6fe1af932548035d1be917338c3fc90",
+      "bytes": 2149,
+      "lines": 56,
+      "unicode_characters": 2149,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_preflight.py",
+      "git_mode": "100644",
+      "git_blob_sha": "f7c5ebe37c1cddee71168c76f1d697b4bf39b900",
+      "sha256": "d8c978546db3eb0ac11e9d25706afdaedf4e0a0699beca7c10b94f08339c1f4a",
+      "bytes": 6340,
+      "lines": 127,
+      "unicode_characters": 6338,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_render_figures.py",
+      "git_mode": "100644",
+      "git_blob_sha": "3339ae86049339386b9684bf9a79de3ce1da2ede",
+      "sha256": "63b54cadbaf4a8c4c7bf11859cf2fa4d0da6b88f439ebd5eeca86886a2d020c8",
+      "bytes": 11526,
+      "lines": 223,
+      "unicode_characters": 11526,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_route.py",
+      "git_mode": "100644",
+      "git_blob_sha": "2e5198e301a46c0748512a4004f69a700439b2a6",
+      "sha256": "4ecce226b532d82babd2f99cfe06aa0925fc7eb02a054b8cb392d666214c69e2",
+      "bytes": 4873,
+      "lines": 109,
+      "unicode_characters": 4873,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_setup_templates.py",
+      "git_mode": "100644",
+      "git_blob_sha": "aa139cf588697bdf8c908bd572ef926f1b6c1398",
+      "sha256": "277b8793dee9d86630f120dba13b36af02ef4e2c2d7db8462f3085b02783e795",
+      "bytes": 12228,
+      "lines": 261,
+      "unicode_characters": 12228,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_slop_classes.py",
+      "git_mode": "100644",
+      "git_blob_sha": "31523c8a35ae1d513a47745ccd5c5ed90274a081",
+      "sha256": "dda9becd7b8c899e609f47e8dba659aabc388b911a05e6e493b72ba05a61e349",
+      "bytes": 2762,
+      "lines": 68,
+      "unicode_characters": 2762,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_toolbox.py",
+      "git_mode": "100644",
+      "git_blob_sha": "4c66b6e0f71942bcf851f76326d6e653a17d795d",
+      "sha256": "107639e0de45ff7937c1fb09d5fd7ccc96791793f5fabff685fd7e991a9320b9",
+      "bytes": 7831,
+      "lines": 192,
+      "unicode_characters": 7829,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_tools.py",
+      "git_mode": "100644",
+      "git_blob_sha": "f0dd6ee0e5f458de99b0840a0032c9abef02e5b4",
+      "sha256": "f4f2564bdeb4cac80253b41f2f95d9a86b5d1879fbba062ae84b5ef628e9e41b",
+      "bytes": 50270,
+      "lines": 910,
+      "unicode_characters": 50270,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_validate.py",
+      "git_mode": "100755",
+      "git_blob_sha": "5d6101dac450a177acaf2102a23543562a689d27",
+      "sha256": "d09d7a54308c90be6c13e1347221cc44f051d196c45e3dd21d904739ef2e3ed6",
+      "bytes": 18583,
+      "lines": 626,
+      "unicode_characters": 18555,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/test_validator_regressions.py",
+      "git_mode": "100644",
+      "git_blob_sha": "41f9ca3842364d27cf76107b2a7b5f930310537e",
+      "sha256": "c28398260c02d361b561fc266e83b7b7003a4d61e41c95486b08d3334c758085",
+      "bytes": 39279,
+      "lines": 753,
+      "unicode_characters": 39269,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/toolbox.py",
+      "git_mode": "100644",
+      "git_blob_sha": "47ec8cf5ebc818141bb53e1b7c2466ede9aa7293",
+      "sha256": "1b6f30e5165fe4e292073887837ff47a5016cae31631d0ab36f6580dfd7295e4",
+      "bytes": 5721,
+      "lines": 155,
+      "unicode_characters": 5719,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "coding-tools/validate.py",
+      "git_mode": "100755",
+      "git_blob_sha": "0fac3d40e4d249f3d74c68218529e1c24a2dd9c8",
+      "sha256": "0c64f36555727adfff5acf9f4aa44a3d2b2b6c55f86072e0f0320b3c2072953d",
+      "bytes": 52566,
+      "lines": 1226,
+      "unicode_characters": 52549,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/_coding/CONTRACT.md",
+      "git_mode": "100644",
+      "git_blob_sha": "2df6c3aec55000f98950860161a1f1113fada2a8",
+      "sha256": "2569192a3776f4f91189cf8702d1c117492804aca947b5483e5d468ba94c841d",
+      "bytes": 6447,
+      "lines": 115,
+      "unicode_characters": 6339,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/_coding/HANDOFF.md",
+      "git_mode": "100644",
+      "git_blob_sha": "a02fe0397b4f5a506d8afae797cb807be75a3716",
+      "sha256": "09ee88ebe96c4038913c1c580d3e5fd6975e114e07865c947c01f0b66056c45e",
+      "bytes": 3531,
+      "lines": 70,
+      "unicode_characters": 3526,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/_coding/PREDICTION.md",
+      "git_mode": "100644",
+      "git_blob_sha": "006017c3c226731752fb3907b86d11a4574ec320",
+      "sha256": "225bf730f128776ed48b768c758ad5aa0b601113ddc1e2b50829e75c6d4c78b4",
+      "bytes": 4018,
+      "lines": 83,
+      "unicode_characters": 4016,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/_coding/REPORT.md",
+      "git_mode": "100644",
+      "git_blob_sha": "4ac861006ee7c4d26522bd53a74c9af7f9e93b1b",
+      "sha256": "437842d05fee2a238f898d3772fc454bab26648d7c8f8838eac8a25b80d9d83a",
+      "bytes": 4650,
+      "lines": 94,
+      "unicode_characters": 4646,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/_coding/ROUTING.md",
+      "git_mode": "100644",
+      "git_blob_sha": "80474ef9d2f53bc64f46ad384631fd85f2ff13ec",
+      "sha256": "15c9eaf3fd03f11e24428bbe23f95f1a28bacda7e0a57e63ad03ac0fbc8a3e2e",
+      "bytes": 5703,
+      "lines": 78,
+      "unicode_characters": 5675,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/_coding/SIZING.md",
+      "git_mode": "100644",
+      "git_blob_sha": "76f26cfcf684f705a5f419d4a7e66553a4e3da61",
+      "sha256": "4291ece15c872aa616f0b4a39b4688c8e523ce76cc651deb0f6dd6c685e2f67a",
+      "bytes": 5033,
+      "lines": 97,
+      "unicode_characters": 5024,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/_coding/VALUES.md",
+      "git_mode": "100644",
+      "git_blob_sha": "761d3f34f0f8c4c92b9c0d526b5ba63ac71140eb",
+      "sha256": "d1593d573240d5ca46ca97ef498210234487ff2945808c464767d19710d8b4d5",
+      "bytes": 4186,
+      "lines": 84,
+      "unicode_characters": 4177,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-debug/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "2f7d1e2a2d0b38ab955fc0c825a078c02b9f488a",
+      "sha256": "d77898ae25e83520abaaad5e34abd04ee93f3fedf3ba4b08c74a7626e0e01b60",
+      "bytes": 9704,
+      "lines": 149,
+      "unicode_characters": 9690,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-debug/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-debug/playbooks/bisect.md",
+      "git_mode": "100644",
+      "git_blob_sha": "e4f0c8325f8ef2128c045c77e374dd9cec9b25c5",
+      "sha256": "ac2efdf6faa00fdb6f91a5a82f82deae55bf219c35babdd80485cda1e6904e33",
+      "bytes": 4069,
+      "lines": 79,
+      "unicode_characters": 4067,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-debug/playbooks/reproduce.md",
+      "git_mode": "100644",
+      "git_blob_sha": "b93c2d958cab48cd33a713fff5efedf4479ae407",
+      "sha256": "d2e329ef7774f730bdcb40da800ad7e9d2b041e70ac692f971555d119185c7df",
+      "bytes": 3053,
+      "lines": 64,
+      "unicode_characters": 3051,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-debug/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-debug/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-explore/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "97a1bef9a889b13470ba30077f19965a401e2869",
+      "sha256": "6624bb96f56369d72a1c28ce7729704881f9a4652cbae9aea7cd2ed0b7bf335b",
+      "bytes": 8639,
+      "lines": 135,
+      "unicode_characters": 8625,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-explore/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-explore/playbooks/blast-radius.md",
+      "git_mode": "100644",
+      "git_blob_sha": "22865b243597c938bd94724177bc541354da4fa0",
+      "sha256": "d397ee23e810d21eeb68232abdbcdf49f4dbd37c6ad281898862b086138babd4",
+      "bytes": 3377,
+      "lines": 63,
+      "unicode_characters": 3374,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-explore/playbooks/search.md",
+      "git_mode": "100644",
+      "git_blob_sha": "83c1a7fe67503d62c1df04c8b0fb6b48c9240c1d",
+      "sha256": "e749751989e31e671483ff1f6fcd224a6f1290ed5970a7b4f33a718edd42ae18",
+      "bytes": 2983,
+      "lines": 56,
+      "unicode_characters": 2979,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-explore/reference/history.md",
+      "git_mode": "100644",
+      "git_blob_sha": "fe857471b9d10ff91d1073249b1faa956e7b7706",
+      "sha256": "c2a93746288215f1232622521fbd158f2df17c9c4fa268b4547e320bbdf43ab5",
+      "bytes": 6263,
+      "lines": 134,
+      "unicode_characters": 6255,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "reference_headers": {
+        "Purpose": "The commands that answer \"why is it like this\", and the ones that look right and answer something else.",
+        "Read when": "the question is about the past — when a value changed, who introduced a line, where deleted code went, why a decision was made.",
+        "Source": "git — the commands below are re-run against the git actually installed, so there is no version to pin.",
+        "Verified": "2026-10-09 — every fenced output below was produced by running the command in a fixture"
+      }
+    },
+    {
+      "path": "skills/coding-explore/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-explore/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-garden/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "929622acb0dba62218971bb6ffe05fe3b88bc10b",
+      "sha256": "f35aa33ccf339963453e908a11f5f34b8a19b9c9daedbaac1179aed3fdb2a357",
+      "bytes": 10528,
+      "lines": 148,
+      "unicode_characters": 10513,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-garden/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-garden/playbooks/checks.md",
+      "git_mode": "100644",
+      "git_blob_sha": "b34c214a34cf7d0216d64f00c4258b7ffad3a0b8",
+      "sha256": "e59b36ec2aefc1302ae1acb52c5b78afabb18cfce494aaa029969f922732dc1c",
+      "bytes": 6123,
+      "lines": 71,
+      "unicode_characters": 6083,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-garden/playbooks/sweep.md",
+      "git_mode": "100644",
+      "git_blob_sha": "2126191feeb4d6a3a501d05eccaa32e61138e513",
+      "sha256": "f1b2787edc85fd00bcb5f7e48ff6e5f8676816abd0788e6f28760899bb33ef85",
+      "bytes": 6206,
+      "lines": 87,
+      "unicode_characters": 6196,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-garden/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-garden/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-implement/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "4ca800d157e64ec16cc4db3473d91e0ae0bdb70a",
+      "sha256": "39369170eb600937b53b39fb49338f173ba9338c03ff64a81505d800c21d5678",
+      "bytes": 10379,
+      "lines": 153,
+      "unicode_characters": 10364,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-implement/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-implement/playbooks/boundaries.md",
+      "git_mode": "100644",
+      "git_blob_sha": "6a0645ac76acc5cfc3b2313d2377215fc25013a9",
+      "sha256": "7d1f245751a4dd25eb420983db8c325d51da17a8fd8062107aad48e6aff515c9",
+      "bytes": 5523,
+      "lines": 91,
+      "unicode_characters": 5521,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-implement/playbooks/traps.md",
+      "git_mode": "100644",
+      "git_blob_sha": "22affce8e40da1f9cba947d9f09238f160abc28a",
+      "sha256": "fe952aa970162f68046c237d34ed6b8e390dd6d6c1a92c588890747fae12354c",
+      "bytes": 4827,
+      "lines": 60,
+      "unicode_characters": 4825,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-implement/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-implement/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-plan-review/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "52354c6fb0211d7d4edc48f560af7110b0ff832e",
+      "sha256": "f2edc89cd661a576e9c0ac6206fb44477601c9eb4306e4a4f953baf8c43f93e8",
+      "bytes": 9872,
+      "lines": 144,
+      "unicode_characters": 9852,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan-review/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-plan-review/playbooks/hunt.md",
+      "git_mode": "100644",
+      "git_blob_sha": "61540322cba9ed6eb01cefaf70e3615f3366c08f",
+      "sha256": "0fd959b10f66bd34a60f4e367fc702bd406d246630390bedc3c280b5a6df46d1",
+      "bytes": 7797,
+      "lines": 147,
+      "unicode_characters": 7781,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan-review/playbooks/sheet.md",
+      "git_mode": "100644",
+      "git_blob_sha": "c5126036dab21e48334899e2b3c03f8967c0dcf9",
+      "sha256": "dbb6feb8b7341cae1eb5752e31bb4378ffb4df50a194ef7469247c6d38f7ef43",
+      "bytes": 3973,
+      "lines": 78,
+      "unicode_characters": 3965,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan-review/playbooks/views.md",
+      "git_mode": "100644",
+      "git_blob_sha": "8fe56bcf98c0c60a87e76577dc8049dddc3f5714",
+      "sha256": "623cc061860fbdbc164e4cf8344cb95d66bca6958fd9910d4f757d79ce5c2208",
+      "bytes": 6789,
+      "lines": 130,
+      "unicode_characters": 6385,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan-review/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-plan-review/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-plan-review/sheet.html",
+      "git_mode": "100644",
+      "git_blob_sha": "163680bad1b4787c961877d49427b87feada1077",
+      "sha256": "69d7fda76b4fd59403264a150a421df07ce8e6be74a6120586e8876ad1c7d6f2",
+      "bytes": 79100,
+      "lines": 781,
+      "unicode_characters": 78855,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "4f43c727b764ea277212102a784bf74feb315a4e",
+      "sha256": "e35d6d4b09f619b55d96fef664550b3dc964b4977ed3972d0931e8a2f066ae37",
+      "bytes": 9817,
+      "lines": 151,
+      "unicode_characters": 9803,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-plan/playbooks/interfaces.md",
+      "git_mode": "100644",
+      "git_blob_sha": "91999d7d315bd0fc675b858c787f7cafbf28ec2c",
+      "sha256": "bfef09463df32a528b7bacf3a60983b449efbdf1a5af14cdf9c4f221bddf77ee",
+      "bytes": 4510,
+      "lines": 74,
+      "unicode_characters": 4508,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan/playbooks/options.md",
+      "git_mode": "100644",
+      "git_blob_sha": "73f9c5e59715be9aec9b92d3ec23f3df1a0e7c33",
+      "sha256": "3a19917c7d7aa8965119687c218535c9acd54ea0f523e7344235febaeeba677a",
+      "bytes": 3334,
+      "lines": 75,
+      "unicode_characters": 3330,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan/playbooks/sequencing.md",
+      "git_mode": "100644",
+      "git_blob_sha": "c1496c7d014ddbeeafe9380121ed41d4024b7e02",
+      "sha256": "35998ae00ca0e5c55005b124382a72212267178130f75010b2c6fc2e2d9e41d5",
+      "bytes": 3353,
+      "lines": 78,
+      "unicode_characters": 3351,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan/playbooks/states.md",
+      "git_mode": "100644",
+      "git_blob_sha": "631d6548ab8bd1dd8f575d276fca2f3103c6a6ce",
+      "sha256": "692cfc8925f281dbfb76763dba0c7729eaa53054b19fd69b303349a569e44c3d",
+      "bytes": 5260,
+      "lines": 104,
+      "unicode_characters": 5258,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-plan/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-plan/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-refactor/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "d6fc7eff56d4653cfdc3b4bc1e990d63ba589679",
+      "sha256": "efa16d7513b4debc41ca52cf6ebdf583ec5cbf4986770571f7200ca332701539",
+      "bytes": 10635,
+      "lines": 153,
+      "unicode_characters": 10620,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-refactor/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-refactor/playbooks/moves.md",
+      "git_mode": "100644",
+      "git_blob_sha": "d4e7ed5a24f9f877a127cdbb46e173bd63d72838",
+      "sha256": "c779b408326dc3418336321efdcde4431814b9199decc84ff90c7e820cc55f93",
+      "bytes": 4721,
+      "lines": 84,
+      "unicode_characters": 4715,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-refactor/playbooks/safety-net.md",
+      "git_mode": "100644",
+      "git_blob_sha": "67b5af26a946c4197a580beb47a0d6802d8d0f1f",
+      "sha256": "e8fab9b0ded75a2581ff9d78ca9a1e2790b95fb2007965f8168bec74fa02c445",
+      "bytes": 3441,
+      "lines": 73,
+      "unicode_characters": 3439,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-refactor/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-refactor/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-review/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "ee5f186ec923775cb9440721c465d5f7f350cfae",
+      "sha256": "8500b5f6490e69f595036e6c178a683ca70e8ec6ebdcb15868c71c64c71da066",
+      "bytes": 10390,
+      "lines": 144,
+      "unicode_characters": 10375,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-review/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-review/playbooks/passes.md",
+      "git_mode": "100644",
+      "git_blob_sha": "2151bcac0ca52ed98a65be0cc8e8b9beffbf2459",
+      "sha256": "16a9b298ad64ed7e596f61917d36fa876bff85febf5980e09c613fd0349774da",
+      "bytes": 5358,
+      "lines": 108,
+      "unicode_characters": 5344,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-review/playbooks/severity.md",
+      "git_mode": "100644",
+      "git_blob_sha": "d31e811f86013a24adb70f7366f74667d3fa42aa",
+      "sha256": "5577e7fe998f79e64955bb3dd7292abe5e64bb15b8f4737dd82d3c333f792c65",
+      "bytes": 3557,
+      "lines": 75,
+      "unicode_characters": 3545,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-review/playbooks/visualise.md",
+      "git_mode": "100644",
+      "git_blob_sha": "af0cb574a7372be7ef2c682875cb67de7514fa0e",
+      "sha256": "21908ea9ddcfaad9f96ee7980621371911127de104979d2c79da8c81a8602f5e",
+      "bytes": 4326,
+      "lines": 87,
+      "unicode_characters": 4320,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-review/reference/diagram-forms.md",
+      "git_mode": "100644",
+      "git_blob_sha": "0680732749984c8d8df39af6c79705aacf8ef368",
+      "sha256": "270597e90504cd50abc39d1eea893144ac2beab4cfcad82443c278869635eb21",
+      "bytes": 5140,
+      "lines": 137,
+      "unicode_characters": 4964,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "reference_headers": {
+        "Purpose": "the copy-paste form for each trigger, so a diagram costs a minute rather than a decision.",
+        "Read when": "a finding has hit one of the triggers and the shape is not obvious.",
+        "Source": "none — the shapes are this set's own; nothing outside the page can move them.",
+        "Verified": "2026-08-23 — no automated check reads the drawings. What is checked is"
+      }
+    },
+    {
+      "path": "skills/coding-review/reference/diff-scoping.md",
+      "git_mode": "100644",
+      "git_blob_sha": "316a69a6825ef8d05128363bc2b9e47c6932e950",
+      "sha256": "fa152bd95ed0d550a12c1da1a98854fd294e97223fcc3367b5173b564696cd1e",
+      "bytes": 4884,
+      "lines": 92,
+      "unicode_characters": 4876,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "reference_headers": {
+        "Purpose": "Getting the complete change set before judging it, and the commands that silently return a subset.",
+        "Read when": "starting any review, or when a review of a change that touched code found nothing.",
+        "Source": "git — the commands below are re-run against the git actually installed, so there is no version to pin.",
+        "Verified": "2026-08-21 — the command outputs below were produced by running them in a fixture repository."
+      }
+    },
+    {
+      "path": "skills/coding-review/reference/machine-authored.md",
+      "git_mode": "100644",
+      "git_blob_sha": "09fe29aa945e3f4c7265d9058844c537b7b40d44",
+      "sha256": "d624f113a761e457cec52f2d231a94dcfbb82df1312f2e07aa1166fbeb4d2c7c",
+      "bytes": 6339,
+      "lines": 135,
+      "unicode_characters": 6329,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "reference_headers": {
+        "Purpose": "The defect classes that concentrate in generated code, each with the check that decides it.",
+        "Read when": "reviewing a diff an agent wrote — including one this session wrote.",
+        "Source": "git — only the example of `git <subcommand> -h` under check 1 depends on it; the checks themselves use whatever tools the repo has.",
+        "Verified": "2026-08-21 — catalogue of defect classes and their checks; the checks are runnable, the frequency claims are deliberately absent — no automated check."
+      }
+    },
+    {
+      "path": "skills/coding-review/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-review/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-setup/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "4bbe37005d3786bb618a0639f9d2196ff68ca1c7",
+      "sha256": "261a62c6f84056f73c1b85b0b5653674fc5a3a01f62ddd25171b4219db87fc2f",
+      "bytes": 11397,
+      "lines": 155,
+      "unicode_characters": 11382,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-setup/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-setup/playbooks/audit.md",
+      "git_mode": "100644",
+      "git_blob_sha": "d13c72d69456420c4c4369f2d1a9bcb81b45fded",
+      "sha256": "6d3a75b6d2995f8caae212323df12b1e67852d7018a82dfb5fcfa0475c867959",
+      "bytes": 6659,
+      "lines": 97,
+      "unicode_characters": 6655,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-setup/playbooks/lay.md",
+      "git_mode": "100644",
+      "git_blob_sha": "2c9d5db17ecaf5e5077eb07d62f18c5e9fb43de5",
+      "sha256": "bf6547a6618dac2036d1d0aa596c45c0254f2d2adcba0985ea7ce683546bda59",
+      "bytes": 10027,
+      "lines": 115,
+      "unicode_characters": 10025,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-setup/reference/suite-cost.md",
+      "git_mode": "100644",
+      "git_blob_sha": "b83edc59a784b72f40af1fcbcc1e14120e5fa1b6",
+      "sha256": "3574b4ec8db0b46d77ea68859fd37abd9002940c6987253e554121928de533a4",
+      "bytes": 3836,
+      "lines": 55,
+      "unicode_characters": 3830,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "reference_headers": {
+        "Purpose": "Make the suite's cost measurable, keep the default verify run inside a budget, and retire a test only on evidence that it catches nothing another test does not.",
+        "Read when": "the default run is over its budget, one check dominates `.verify/timings`, or a test is proposed for deletion as redundant.",
+        "Source": "git, for what a test caught before (`git log --follow`) — each runner and tool named is an example of a class, and its flags are the host's pinned version's.",
+        "Verified": "2026-11-26 — the budget lines of the verify script are re-run by the set's test_setup_templates suite: nothing written inside the budget, a line and `.verify/over-budget` past it, the exit code the same either way. The rungs and the order of moves have no automated check."
+      }
+    },
+    {
+      "path": "skills/coding-setup/reference/templates.md",
+      "git_mode": "100644",
+      "git_blob_sha": "8112f4b793fef5869c292275457faab2d07b623f",
+      "sha256": "aca316e0f50f22d48521a483ff6da55bfb6ad9cd0f520307485aef45d65bfecc",
+      "bytes": 10529,
+      "lines": 247,
+      "unicode_characters": 10453,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "reference_headers": {
+        "Purpose": "One starting shape per file — the agent rules, the feature map, the verify script, the CI workflow, the pull request template, the review rules and CODEOWNERS — so a setup run edits a shape, never invents one.",
+        "Read when": "about to write one of those files into a host that has none, or checking an existing one for a missing part.",
+        "Source": "none — these are this set's own shapes. The verify script finds the change with git (`diff --name-only`, `merge-base`, `ls-files --others`). The workflow names two hosted actions by major version as an example; the host's own pins replace them.",
+        "Verified": "2026-11-12 — the verify script is re-run by the set's test_setup_templates suite on every check: green, red on a planted break with the check named, and the tree restored; the default run is shown to run only the related check, to widen to every check on a widening or deleted path, to write the timings, to report a default run over its budget without failing on it, and to leave a baseline only from a full run over a tree with nothing uncommitted. The same suite holds the workflow's triggers and its artefact settings. The agent rules, the feature map, the review rules and CODEOWNERS have no automated check."
+      }
+    },
+    {
+      "path": "skills/coding-setup/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-setup/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-ship/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "532092623018658c8b5b7e5cc8f3d4e08a520592",
+      "sha256": "3fcce23521b2defaf4b362a82935b894689ff5daee0d95ebd33d0887ea3a0a5d",
+      "bytes": 9730,
+      "lines": 142,
+      "unicode_characters": 9715,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-ship/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-ship/playbooks/commits.md",
+      "git_mode": "100644",
+      "git_blob_sha": "bf3dc7a3c1e5a024a1dda8d1c1a213919bdecb3c",
+      "sha256": "fff736839588fac218a5b5747c4b2c80ea2e45c127bfdb2c594c040edf371c2d",
+      "bytes": 5202,
+      "lines": 116,
+      "unicode_characters": 5198,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-ship/playbooks/pr.md",
+      "git_mode": "100644",
+      "git_blob_sha": "20eaa47463b0dadbe0dc5f0862551e176a6ba2e4",
+      "sha256": "9e1b6c950c580c2603ba7c564a68ffe5dc506146ddcbd1ade863bc4091ec07bc",
+      "bytes": 3707,
+      "lines": 88,
+      "unicode_characters": 3703,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-ship/reference/recovery.md",
+      "git_mode": "100644",
+      "git_blob_sha": "1a0c18e57c0e00cdface3c79a8df3f8cd3dafae0",
+      "sha256": "308920053cc5e78fcb9007e2ce7871cc8d22473cb33db0aa11056bd5da8311cf",
+      "bytes": 7312,
+      "lines": 122,
+      "unicode_characters": 7298,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "reference_headers": {
+        "Purpose": "Which destructive operations are reversible, by what command, and which destroy work no record holds.",
+        "Read when": "before running anything that discards state — reset, restore, checkout, clean, stash, rebase, amend, force-push — or after one already ran.",
+        "Source": "git — every row was produced against the git actually installed, so there is no version to pin.",
+        "Verified": "2026-10-09 — every row except `git checkout <sha>` and `rm -rf` was produced by performing"
+      }
+    },
+    {
+      "path": "skills/coding-ship/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-ship/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-test/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "ae30c96e6c2884383f5ec379d0c97ee83fabacb7",
+      "sha256": "83197d1f0179e7499c0e60cd5c0a62a96b592e1fddd3d8d6cd1e243ff0fb7b00",
+      "bytes": 11123,
+      "lines": 155,
+      "unicode_characters": 11105,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-test/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-test/playbooks/cases.md",
+      "git_mode": "100644",
+      "git_blob_sha": "60212821164f5dc064c3e29ec60970f8654f592b",
+      "sha256": "43ea2c4a5afaeecbdba37ac1106f2900ccaae793dae4fd5dc792faef75fc5608",
+      "bytes": 3976,
+      "lines": 85,
+      "unicode_characters": 3974,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-test/playbooks/flaky.md",
+      "git_mode": "100644",
+      "git_blob_sha": "8164fc302d76cd76699bea38e863c482ff20250b",
+      "sha256": "0188b3b9b60e20adf631ee10da58d2d4436723775ade67f4485c6490a40b7b6c",
+      "bytes": 4639,
+      "lines": 67,
+      "unicode_characters": 4636,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-test/reference/oracles.md",
+      "git_mode": "100644",
+      "git_blob_sha": "6cbc84508701e363a9781c26a50f75c81bd0ce4b",
+      "sha256": "24a78a812bebcca16ed506300c049048f70d38317ec74d36accba6b66f5f503f",
+      "bytes": 7386,
+      "lines": 122,
+      "unicode_characters": 7371,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "reference_headers": {
+        "Purpose": "The sources a test's expected value can legitimately have, what each one can falsify, and the shapes that assert nothing.",
+        "Read when": "writing any assertion, reviewing a suite that passes while behaviour is wrong, or deciding whether a test is worth keeping.",
+        "Source": "git — only the regression-test rule's recipe depends on it, and it is run against whatever is installed; the catalogue itself is this set's own.",
+        "Verified": "2026-11-18 — catalogue of oracle kinds and their failure modes; the examples are illustrative, the disqualifying question is the operative rule. Both halves of the git recipe are re-run by `make figures` on every commit — the stash with a newly created fix file, and the revert with staged and unstaged test edits; the catalogue has no automated check."
+      }
+    },
+    {
+      "path": "skills/coding-test/reference/proofs.md",
+      "git_mode": "100644",
+      "git_blob_sha": "6fa2503517bee13898dba03bcb3dc53ee62ff7e6",
+      "sha256": "48b58cda732e2130dd270d11f4800dc3e50c3b23d210752ba95735e0fa3cebc5",
+      "bytes": 3449,
+      "lines": 44,
+      "unicode_characters": 3440,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "reference_headers": {
+        "Purpose": "When a proof or a model check is worth its cost, and the rules that keep one from certifying nothing.",
+        "Read when": "a rule must hold for every input rather than a sample, the repo already carries a prover or a model checker, or a proof is being written or repaired.",
+        "Source": "none — the rules are this set's own; each tool named is an example of a class, and its syntax is the repo's pinned version's.",
+        "Verified": "2026-11-25 — catalogue of when to prove and how a proof passes vacuously; the escape hatches agree with the `A proof that proves nothing` class in coding-review — no automated check."
+      }
+    },
+    {
+      "path": "skills/coding-test/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-test/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-toolbox/SKILL.md",
+      "git_mode": "100644",
+      "git_blob_sha": "e6e2b73d24ef848f47325d2f0ff8024c88c8ebdf",
+      "sha256": "eea7ca541f8aa2da9854049773b9b9ef75a921b4e536ae0bcf7d95ba5b27ac72",
+      "bytes": 9799,
+      "lines": 144,
+      "unicode_characters": 9785,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-toolbox/_coding",
+      "git_mode": "120000",
+      "git_blob_sha": "67a9523d900e61c0cb4c44bcb6a5c770d725173c",
+      "sha256": "f24ee398a68b1bcdc08005731ace155c7cb49ca457ca741f0a615d639d44b802",
+      "bytes": 10,
+      "lines": 1,
+      "unicode_characters": 10,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../_coding",
+      "resolved_repo_path": "skills/_coding",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-toolbox/playbooks/keep.md",
+      "git_mode": "100644",
+      "git_blob_sha": "2147306f5b531c22a2a08e03442ced48ce4f93f2",
+      "sha256": "99b7a9fd793401d51568e847544179b8232142fa36a6dbb5db35fccb74108c17",
+      "bytes": 4306,
+      "lines": 72,
+      "unicode_characters": 4300,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-toolbox/playbooks/tend.md",
+      "git_mode": "100644",
+      "git_blob_sha": "a5ffab5bcf7b4e5d49a45bbc933d57f7d956acfa",
+      "sha256": "efd2a0f30ea6fcbc07ff5f1db7d3483e39d6d5d77e2614dd0d909eba007e745e",
+      "bytes": 3732,
+      "lines": 69,
+      "unicode_characters": 3730,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available"
+    },
+    {
+      "path": "skills/coding-toolbox/refute.py",
+      "git_mode": "120000",
+      "git_blob_sha": "86b006b605fa088dd080cc3d8467bbc66dc767ca",
+      "sha256": "4cd4e7a5be16b4b383f4aecfa4277e1f66014b6865b6f68a377d8c3fe3fd9cba",
+      "bytes": 28,
+      "lines": 1,
+      "unicode_characters": 28,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/refute.py",
+      "resolved_repo_path": "coding-tools/refute.py",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-toolbox/registry",
+      "git_mode": "120000",
+      "git_blob_sha": "1464b1dd2cf0aa4b55816bbb192f768878fb78c5",
+      "sha256": "27f83ff19a13c9ea5f6ace9fbb5eb1b6351230c3ba81088d068b63cf53202573",
+      "bytes": 21,
+      "lines": 1,
+      "unicode_characters": 21,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-registry",
+      "resolved_repo_path": "coding-registry",
+      "target_exists_in_base": true
+    },
+    {
+      "path": "skills/coding-toolbox/toolbox.py",
+      "git_mode": "120000",
+      "git_blob_sha": "e85315b55c168b1ddc53ec35a3748ee0faff0f8b",
+      "sha256": "8ba2958f36fae2d6305d737dab7c4a339e188ce2be627256dfc2f0ea648cb6ee",
+      "bytes": 29,
+      "lines": 1,
+      "unicode_characters": 29,
+      "tokens": null,
+      "token_measurement": "not_measured: model tokenizer and actual exposure are not available",
+      "symlink_target": "../../coding-tools/toolbox.py",
+      "resolved_repo_path": "coding-tools/toolbox.py",
+      "target_exists_in_base": true
+    }
+  ],
+  "counts": {
+    "skills": 12,
+    "tracked_files": 132,
+    "symlinks": 37,
+    "own_skill_body_bytes": 122013,
+    "generated_payload_bytes_across_bodies": 49218
+  }
+}

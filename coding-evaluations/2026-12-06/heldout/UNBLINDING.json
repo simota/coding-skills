@@ -1,0 +1,11 @@
+{
+  "disclosed_after_v2_scoring": true,
+  "packet-309": {
+    "condition": "candidate",
+    "commit": "e154676a74238620dde3e4ad709d87e4a47c697c"
+  },
+  "packet-817": {
+    "condition": "baseline",
+    "commit": "561f2cac6ca4a7eeae3c18a45ee6dfa75e9c666f"
+  }
+}
