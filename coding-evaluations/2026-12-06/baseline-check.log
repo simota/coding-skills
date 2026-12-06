@@ -1,0 +1,23 @@
+make: Entering directory '/workspace/scratch/c55204d49696/baseline-check'
+40 rules · 12 skills · hooks off — run: make hooks
+  skill_md_lines 155/156 (coding-test)
+  description_chars 200/200 (coding-test)
+  playbook_lines 147/300 (coding-plan-review/hunt.md)
+  playbooks_per_skill 4/8 (coding-plan)
+  shared_file_lines 115/115 (CONTRACT.md)
+  shared_lines_total 621/622 (_coding)
+  skills_max 12/12 (skills)
+  routes_max 10/12 (routes)
+  route_stages_max 6/6 (feature)
+  repo_md_lines_total 6000/6202 (markdown)
+green
+100 rules exercised, 0 silent
+every rule fires (40 rules, 100 cases)
+..................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 274 tests in 36.454s
+
+OK
+figures green - 38 documented git behaviours re-run against git version 2.56.1
+delivered blocks current
+make: Leaving directory '/workspace/scratch/c55204d49696/baseline-check'

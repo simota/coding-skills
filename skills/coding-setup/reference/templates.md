@@ -22,8 +22,8 @@ Output goes to `.verify/`, which the same change adds to the host's ignore file.
 ```sh
 #!/usr/bin/env bash
 set -uo pipefail
-cd "$(dirname "$0")/.."
-mkdir -p .verify && : >.verify/timings
+cd "$(dirname "$0")/.." || exit 2
+mkdir -p .verify && : >.verify/timings || exit 2
 
 failed=()
 run() {
@@ -41,10 +41,26 @@ run() {
 
 widens='^(scripts/verify\.sh|\.github/|<dependency manifests>|<lockfiles>|<build and test config>|<shared code>)'
 full=0 changed=() budget=${VERIFY_BUDGET:-<seconds a default run may take>}; [ "${1:-}" = "--full" ] && full=1
-[ "$full" = 0 ] && while IFS= read -r path; do
-  if [ ! -e "$path" ] || [[ $path =~ $widens ]]; then echo "verify: $path widens the change"; full=1; break; fi
-  changed+=("$path")
-done < <({ git diff --name-only "${VERIFY_BASE:-$(git merge-base HEAD <default branch>)}" --; git ls-files --others --exclude-standard; } | sort -u)
+scope() {
+  local base revision path
+  git ls-files -z --cached --others --exclude-standard >.verify/files || return
+  [ "$full" = 1 ] && return 0
+  base=${VERIFY_BASE:-}
+  if [ -z "$base" ]; then base=$(git merge-base HEAD <default branch>) || return; fi
+  if ! revision=$(git rev-parse --verify --end-of-options "${base}^{tree}"); then
+    printf 'verify: cannot resolve base %s\n' "$base"; return 1
+  fi
+  git diff --name-only -z --no-renames "$revision" -- >.verify/changed || return
+  git ls-files -z --others --exclude-standard >>.verify/changed || return
+  while IFS= read -r -d '' path; do
+    if [ ! -e "$path" ] || [[ $path =~ $widens ]]; then echo "verify: $path widens the change"; full=1; fi
+    changed+=("$path")
+  done <.verify/changed
+}
+if ! scope >.verify/scope.log 2>&1; then
+  echo "verify: FAILED: scope; see .verify/scope.log"; cat .verify/scope.log; exit 2
+fi
+cat .verify/scope.log
 
 notes='\b(TODO|FIXME|XXX|HACK)\b'
 hedges='\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|temporary|temporarily|might|seems|etc\.)|たぶん|おそらく|とりあえず|一旦|暫定|後で|様子見|念のため|かも'
@@ -53,15 +69,25 @@ pages='\.(md|mdx|rst|adoc)$'
 index='^((README|AGENTS|CLAUDE|REVIEW)\.md|docs/feature-map\.md|docs/plans/.*|\.github/.*|\.agents/.*|LICENSE.*)$'
 index+='|^(<other index pages of the host>)$'
 noise() {
-  local path lines hit=0
-  while IFS= read -r path; do echo "$path: a page outside the index"; hit=1; done \
-    < <(git ls-files | grep -E "$pages" | grep -Ev "$index")
-  while IFS= read -r path; do
+  local path lines line status hit=0
+  while IFS= read -r -d '' path; do
+    if [ -f "$path" ] && [[ $path =~ $pages ]] && ! [[ $path =~ $index ]]; then
+      printf '%s: a page outside the index\n' "$path"; hit=1
+    fi
+  done <.verify/files
+  while IFS= read -r -d '' path; do
     [ -f "$path" ] && [ "$path" != scripts/verify.sh ] || continue
-    if [[ $path =~ $pages ]]; then lines=$(grep -In '' "$path"); else lines=$(grep -InE "$comment" "$path"); fi
-    lines=$(sed -E 's/`[^`]*`//g; s/"[^"]*"//g; s/「[^」]*」//g' <<<"$lines" | grep -iE "$notes|$hedges") &&
-      { sed "s|^|$path:|" <<<"$lines"; hit=1; }
-  done < <(if [ "$full" = 1 ]; then git ls-files; else printf '%s\n' "${changed[@]}"; fi)
+    if [[ $path =~ $pages ]]; then lines=$(grep -In '' -- "$path"); else lines=$(grep -InE "$comment" -- "$path"); fi
+    status=$?
+    if [ "$status" -gt 1 ]; then printf '%s: could not inspect contents\n' "$path"; hit=1; continue; fi
+    if ! lines=$(sed -E 's/`[^`]*`//g; s/"[^"]*"//g; s/「[^」]*」//g' <<<"$lines"); then
+      printf '%s: could not inspect contents\n' "$path"; hit=1; continue
+    fi
+    if lines=$(grep -iE "$notes|$hedges" <<<"$lines"); then
+      while IFS= read -r line; do printf '%s:%s\n' "$path" "$line"; done <<<"$lines"
+      hit=1
+    elif [ "$?" -gt 1 ]; then printf '%s: could not inspect contents\n' "$path"; hit=1; fi
+  done < <(if [ "$full" = 1 ]; then cat .verify/files; else printf '%s\0' "${changed[@]}"; fi)
   return "$hit"
 }
 
@@ -78,8 +104,17 @@ elif [ "${#changed[@]}" -gt 0 ]; then
   : # run related <the host's command for the tests that reach these files> "${changed[@]}"
 fi
 
+baseline=
+if [ "$full" = 1 ]; then
+  if ! state=$(git status --porcelain); then failed+=(state)
+  elif [ -z "$state" ]; then
+    if head=$(git rev-parse --verify HEAD); then baseline=".verify/baseline-$head"; else failed+=(state); fi
+  fi
+fi
 summary="verify: ok"; [ "${#failed[@]}" -gt 0 ] && summary="verify: FAILED: ${failed[*]}"
-[ "$full" = 1 ] && [ -z "$(git status --porcelain)" ] && echo "$summary" >".verify/baseline-$(git rev-parse HEAD)"
+if [ -n "$baseline" ]; then
+  printf '%s\n' "$summary" >"$baseline" || { echo "verify: FAILED: baseline write"; exit 2; }
+fi
 [ "$full" = 0 ] && rm -f .verify/over-budget && [ "$SECONDS" -gt "$budget" ] &&
   echo "verify: ${SECONDS}s, over the ${budget}s budget: see .verify/timings" | tee .verify/over-budget
 echo "not covered: <what the host has no check for>"

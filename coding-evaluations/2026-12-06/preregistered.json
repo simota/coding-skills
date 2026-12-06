@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "registered_at_utc": "2026-12-05T15:49:05.497077+00:00",
+  "baseline_commit": "561f2cac6ca4a7eeae3c18a45ee6dfa75e9c666f",
+  "authorization": {
+    "source_repository": "https://github.com/simota/coding-skills",
+    "scope": [
+      "repository-owned skills",
+      "required tools/tests/evidence"
+    ],
+    "deployment": "candidate branch; no merge or global skill installation without the full adoption gate",
+    "preexisting_worktree_changes": []
+  },
+  "priority": "Prevent false success when verification has not inspected the applicable inputs or an evaluator run is invalid.",
+  "baseline_observations": [
+    "verify: invalid VERIFY_BASE plus broken product returns zero without related/unit checks",
+    "verify --full: untracked out-of-index page returns zero",
+    "route.ask: exit 23 with error_during_execution and a Skill request is a successful pick"
+  ],
+  "fixed_conditions": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "dependencies": "coding-tools/requirements.txt unchanged",
+    "model": "same inherited model for independent design; no LLM execution result yet",
+    "upper_instructions": "unchanged",
+    "filesystem": "workspace-write; no permission escalation",
+    "network": "existing allow policy",
+    "random_seed": 20261206,
+    "trials_per_case": 3,
+    "case_timeout_seconds": 30,
+    "serial_comparison": true
+  },
+  "scope": {
+    "skill": "coding-setup",
+    "assets": [
+      "skills/coding-setup/reference/templates.md"
+    ],
+    "evaluation_infrastructure": [
+      "coding-tools/route.py",
+      "coding-tools/test_route.py"
+    ],
+    "names_descriptions_skill_bodies": "unchanged unless a separately preregistered live evaluation justifies a change",
+    "other_skills": "inventory only; retained without claiming measured additional value"
+  },
+  "public_requirements": {
+    "verify": [
+      "Git discovery failure cannot report success; error is actionable",
+      "track changed and untracked files without lossy filename splitting",
+      "deleted/widening paths select the full suite; other changed paths select related checks; unchanged tree keeps existing behavior",
+      "full checks include untracked pages and comments under the existing noise policy",
+      "all checks still run after a failed check; repaired reruns reflect current files",
+      "a budget warning alone does not change gate exit status",
+      "existing user changes remain intact"
+    ],
+    "route": [
+      "record first-tool selection separately from runtime validity, body exposure and task completion",
+      "error_during_execution, missing/invalid terminal events, timeout, malformed events, tool errors and unexpected nonzero exits never count as a valid successful observation",
+      "explicit error_max_turns with exit 0 or 1 is a bounded first-tool observation only, not task completion, and only without other errors",
+      "each trial starts from an independent copy without source symlinks/history",
+      "preserve stdout/stderr/status/timeout and per-trial IDs in persistent artifacts",
+      "seeded randomized order and parameter validation precede engine launch",
+      "no skill body exposure is inferred merely from a Skill request or a transcript hash"
+    ]
+  },
+  "mechanical_comparison": {
+    "conditions": [
+      "baseline artifact",
+      "candidate artifact"
+    ],
+    "not_equivalent_to": "A/B/C agent task evaluation",
+    "development_cases": "fixed in development-cases.json before candidate evaluation",
+    "holdout_cases": "independently authored under holdout-sealed; manifest/hash published before candidate freeze, root does not inspect before freeze",
+    "scoring": "100 for every requirement of a case, 0 otherwise; no partial credit",
+    "primary": "zero false-green outcomes on every development and held-out case",
+    "minimum_improvement": "all three reproduced failure families repaired; no valid-case regression",
+    "summary": "median of three per case; arithmetic mean of case medians; report min/max and every result",
+    "budget": "<= 24 development cases + <= 32 held-out cases per component, 3 repeats per A/B, no optional repeats",
+    "cost_gate": "per-case median <= baseline median * 3 + 0.250 seconds for verify; route orchestration <= baseline * 3 + 1 second excluding model calls",
+    "missing_or_timeout": "failure, no imputation",
+    "infra_retry": "only demonstrable external interruption before target launch; retain original, at most one retry",
+    "tie": "choose smaller change; a failing critical case cannot be offset",
+    "additional_experiments": "only a concrete failing development case; after heldout observation any revised candidate requires new heldout cases"
+  },
+  "full_adoption_gate": {
+    "must_pass": [
+      "all mechanical criteria",
+      "existing make check gates with pinned dependencies",
+      "normal selection then execution then verification under A/B/C",
+      "independent clean sessions, 3 per task per condition, with excluded skill resources inaccessible",
+      "heldout tasks not used during implementation",
+      "final combined version and actual loading hashes agree"
+    ],
+    "live_primary": "mean task-median objective quality increases at least 20 points over A on affected tasks, with every critical affected task median 100 and no retained task regression",
+    "C_rule": "report C; if equal quality with simpler/no skills, compare deletion/minimization before retention",
+    "text_retention": "same executable assets; full/minimal/no prose; keep larger only >=2 point gain and no critical-task regression",
+    "no_unmeasured_claims": [
+      "selection accuracy",
+      "autonomous task completion",
+      "input tokens",
+      "actual text exposure",
+      "human rework",
+      "runtime speed improvement"
+    ],
+    "blocked_when": "an authenticated isolated executor cannot be obtained under existing permissions",
+    "blocked_outcome": "candidate remains unadopted; preserve runnable probes, logs, requirements, branch and rollback"
+  },
+  "planned_live_budget": {
+    "selection": "12 natural requests x 3 conditions x 3 fresh sessions = 108; 6 positives, 3 near negatives, 3 boundary/multiskill; test immutable metadata",
+    "execution": "6 distinct tasks x 3 conditions x 3 sessions = 54; 3 development, 3 independent heldout",
+    "prose_ablation": "only if prose changed: 3 affected tasks x 3 variants x 3 sessions = 27",
+    "order": "seeded random permutation before calls",
+    "model_pin": "must be recorded before real runs, no model change between arms",
+    "per_run_timeout_seconds": 300,
+    "invalid_environment": "abort before first model run; do not substitute shared-context subagents"
+  },
+  "method_limitations": [
+    "subagents share filesystem: independent probe design is not technical isolation",
+    "Codex CLI not authenticated; claude/agy not on PATH",
+    "bwrap isolation denied by current runtime",
+    "deterministic asset tests are not LLM skill-completion evidence"
+  ],
+  "sources": [
+    "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+    "https://code.claude.com/docs/en/cli-reference"
+  ]
+}

@@ -1,0 +1,4 @@
+{"positive_case_count": 56, "positive_pass_count": 56, "negative_control_count": 43, "negative_detected_count": 43, "protocol_control_count": 7, "passed": true}
+{"passed": true, "v1_rejects_normal_null": true, "v2_accepts_normal_null": true, "v2_rejects_abnormal_complete_true": true, "timeout_lifecycle_controls": 2}
+{"ready": true, "trials": 336, "schedule_sha256": "e36160b9e525ea3a4e1d78b385bed28743cf686a0131c6790ac8c76725f2eb43", "binding_manifest_sha256": "293acbbb6518dbcf440bb88a56618fee679082aafe6884e5077e48440840c02d"}
+{"prepared": true, "version": "v2", "adapter": "/workspace/scratch/c55204d49696/replay-packaging-check/run/evaluation-v2", "schedule_sha256": "e36160b9e525ea3a4e1d78b385bed28743cf686a0131c6790ac8c76725f2eb43"}

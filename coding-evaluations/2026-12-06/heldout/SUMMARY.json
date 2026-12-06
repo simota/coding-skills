@@ -1,0 +1,332 @@
+{
+  "versions": {
+    "v1": {
+      "trial_count": 336,
+      "case_count": 56,
+      "aggregate": [
+        {
+          "packet": "packet-309",
+          "family": "verify",
+          "trials": 96,
+          "pass": 96,
+          "fail": 0,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 1.0,
+            "mean": 1,
+            "minimum": 1,
+            "maximum": 1,
+            "range": 0
+          },
+          "duration_statistics_seconds": {
+            "median": 0.3017154639999262,
+            "mean": 0.3737121083437434,
+            "minimum": 0.16533885899980305,
+            "maximum": 1.4271287020001182,
+            "range": 1.2617898430003152
+          }
+        },
+        {
+          "packet": "packet-309",
+          "family": "routing",
+          "trials": 72,
+          "pass": 48,
+          "fail": 24,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 1.0,
+            "mean": 0.6666666666666666,
+            "minimum": 0,
+            "maximum": 1,
+            "range": 1
+          },
+          "duration_statistics_seconds": {
+            "median": 0.24776406950013552,
+            "mean": 0.3433462950417139,
+            "minimum": 0.2093992159998379,
+            "maximum": 1.2504230109998389,
+            "range": 1.041023795000001
+          }
+        },
+        {
+          "packet": "packet-309",
+          "family": "all",
+          "trials": 168,
+          "pass": 144,
+          "fail": 24,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 1.0,
+            "mean": 0.8571428571428571,
+            "minimum": 0,
+            "maximum": 1,
+            "range": 1
+          },
+          "duration_statistics_seconds": {
+            "median": 0.27618835749990467,
+            "mean": 0.36069818835715933,
+            "minimum": 0.16533885899980305,
+            "maximum": 1.4271287020001182,
+            "range": 1.2617898430003152
+          }
+        },
+        {
+          "packet": "packet-817",
+          "family": "verify",
+          "trials": 96,
+          "pass": 72,
+          "fail": 24,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 1.0,
+            "mean": 0.75,
+            "minimum": 0,
+            "maximum": 1,
+            "range": 1
+          },
+          "duration_statistics_seconds": {
+            "median": 0.2793015910001486,
+            "mean": 0.3795045639166877,
+            "minimum": 0.13900449199991272,
+            "maximum": 1.496698219999871,
+            "range": 1.3576937279999584
+          }
+        },
+        {
+          "packet": "packet-817",
+          "family": "routing",
+          "trials": 72,
+          "pass": 0,
+          "fail": 72,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 0.0,
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0,
+            "range": 0
+          },
+          "duration_statistics_seconds": {
+            "median": 0.23715002049993927,
+            "mean": 0.3390960022499851,
+            "minimum": 0.19398373700005322,
+            "maximum": 1.6161692979999316,
+            "range": 1.4221855609998784
+          }
+        },
+        {
+          "packet": "packet-817",
+          "family": "all",
+          "trials": 168,
+          "pass": 72,
+          "fail": 96,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 0.0,
+            "mean": 0.42857142857142855,
+            "minimum": 0,
+            "maximum": 1,
+            "range": 1
+          },
+          "duration_statistics_seconds": {
+            "median": 0.2632613465000304,
+            "mean": 0.3621866089166723,
+            "minimum": 0.13900449199991272,
+            "maximum": 1.6161692979999316,
+            "range": 1.4771648060000189
+          }
+        }
+      ],
+      "results_sha256": "6ba5f57bb6424d043099542f0f8e23e9785a000c32cc1982ae73377f3a9a9264",
+      "checks": {
+        "fixed_hashes_unchanged": true,
+        "all_case_repeat_score_ranges_zero": true
+      }
+    },
+    "v2": {
+      "trial_count": 336,
+      "case_count": 56,
+      "aggregate": [
+        {
+          "packet": "packet-309",
+          "family": "verify",
+          "trials": 96,
+          "pass": 96,
+          "fail": 0,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 1.0,
+            "mean": 1,
+            "minimum": 1,
+            "maximum": 1,
+            "range": 0
+          },
+          "duration_statistics_seconds": {
+            "median": 0.2703755719999208,
+            "mean": 0.35023317590621633,
+            "minimum": 0.1417891559999589,
+            "maximum": 1.5143668239998078,
+            "range": 1.372577667999849
+          }
+        },
+        {
+          "packet": "packet-309",
+          "family": "routing",
+          "trials": 72,
+          "pass": 72,
+          "fail": 0,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 1.0,
+            "mean": 1,
+            "minimum": 1,
+            "maximum": 1,
+            "range": 0
+          },
+          "duration_statistics_seconds": {
+            "median": 0.2309888229997341,
+            "mean": 0.32746945677774875,
+            "minimum": 0.19183369999973365,
+            "maximum": 1.2915518720001273,
+            "range": 1.0997181720003937
+          }
+        },
+        {
+          "packet": "packet-309",
+          "family": "all",
+          "trials": 168,
+          "pass": 168,
+          "fail": 0,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 1.0,
+            "mean": 1,
+            "minimum": 1,
+            "maximum": 1,
+            "range": 0
+          },
+          "duration_statistics_seconds": {
+            "median": 0.25317286399990735,
+            "mean": 0.3404772962797302,
+            "minimum": 0.1417891559999589,
+            "maximum": 1.5143668239998078,
+            "range": 1.372577667999849
+          }
+        },
+        {
+          "packet": "packet-817",
+          "family": "verify",
+          "trials": 96,
+          "pass": 72,
+          "fail": 24,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 1.0,
+            "mean": 0.75,
+            "minimum": 0,
+            "maximum": 1,
+            "range": 1
+          },
+          "duration_statistics_seconds": {
+            "median": 0.2689211434999379,
+            "mean": 0.3576977607812495,
+            "minimum": 0.13799178199997186,
+            "maximum": 1.4179131890000463,
+            "range": 1.2799214070000744
+          }
+        },
+        {
+          "packet": "packet-817",
+          "family": "routing",
+          "trials": 72,
+          "pass": 0,
+          "fail": 72,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 0.0,
+            "mean": 0,
+            "minimum": 0,
+            "maximum": 0,
+            "range": 0
+          },
+          "duration_statistics_seconds": {
+            "median": 0.22164662699992732,
+            "mean": 0.30718513787497337,
+            "minimum": 0.19061122200037062,
+            "maximum": 1.2069291200000407,
+            "range": 1.01631789799967
+          }
+        },
+        {
+          "packet": "packet-817",
+          "family": "all",
+          "trials": 168,
+          "pass": 72,
+          "fail": 96,
+          "probe_error": 0,
+          "score_statistics": {
+            "median": 0.0,
+            "mean": 0.42857142857142855,
+            "minimum": 0,
+            "maximum": 1,
+            "range": 1
+          },
+          "duration_statistics_seconds": {
+            "median": 0.24583943400011776,
+            "mean": 0.33604949382141686,
+            "minimum": 0.13799178199997186,
+            "maximum": 1.4179131890000463,
+            "range": 1.2799214070000744
+          }
+        }
+      ],
+      "results_sha256": "a400e0c70ba7ef39de34ff921424dec54797a30e51996265915b231fbcc7e50b",
+      "checks": {
+        "fixed_hashes_unchanged": true,
+        "all_case_repeat_score_ranges_zero": true
+      }
+    }
+  },
+  "mapping": {
+    "disclosed_after_v2_scoring": true,
+    "packet-309": {
+      "condition": "candidate",
+      "commit": "e154676a74238620dde3e4ad709d87e4a47c697c"
+    },
+    "packet-817": {
+      "condition": "baseline",
+      "commit": "561f2cac6ca4a7eeae3c18a45ee6dfa75e9c666f"
+    }
+  },
+  "score_policy": "Each case repetition scores 1 only for PASS, otherwise 0. v1 and v2 are separate; repetitions are not additional unique tasks.",
+  "record_archives": {
+    "v1": {
+      "files": 5470,
+      "bytes": 4221564,
+      "archive": "raw-evidence-v1.tar.gz"
+    },
+    "v2": {
+      "files": 5660,
+      "bytes": 4246305,
+      "archive": "raw-evidence-v2.tar.gz"
+    }
+  },
+  "fixed_asset_entry_count": 256,
+  "timing_scope": "Outer wall time includes fixture creation, process startup and auditing. It is not pure CLI or model latency.",
+  "baseline_only_verify_failures": {
+    "git_acquisition": [
+      "V011"
+    ],
+    "lossless_filenames": [
+      "V013",
+      "V014",
+      "V015",
+      "V017"
+    ],
+    "untracked_noise_in_full_verification": [
+      "V020",
+      "V021",
+      "V025"
+    ]
+  }
+}

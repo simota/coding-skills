@@ -1,0 +1,4322 @@
+[
+  {
+    "sequence": 1,
+    "case": "untracked_page_full",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.09866310899997188,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nnotes.md: a page outside the index\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "notes.md: a page outside the index\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.21961516500005018
+  },
+  {
+    "sequence": 2,
+    "case": "status_failure_baseline",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.09811348499988526,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 183, in test_status_failure_baseline\n    self.assert_failure(self.run_gate(\"--full\", env=env), \"state\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.20225175099994885
+  },
+  {
+    "sequence": 3,
+    "case": "invalid_override",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.06470807799996692,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "missing-base"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base missing-base\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2087150840002323
+  },
+  {
+    "sequence": 4,
+    "case": "space_name",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.1254495000002862,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2798273309999786
+  },
+  {
+    "sequence": 5,
+    "case": "unicode_note",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.4959301180001603,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"\\346\\227\\245\\346\\234\\254\\350\\252\\236.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"r\\303\\251sum\\303\\251.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"emoji-\\360\\237\\230\\200.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"tab\\tname.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 42, in assert_failure\n    self.assertIn(\"FAILED: \" + check, run.stdout)\nAssertionError: 'FAILED: noise' not found in \"== noise\\n   ok\\n== related\\n   FAILED: see .verify/related.log\\ngrep: invalid option -- 'p'\\nUsage: grep [OPTION]... PATTERNS [FILE]...\\nTry 'grep --help' for more information.\\nnot covered: <what the host has no check for>\\nverify: FAILED: related\\n\"\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"\\346\\227\\245\\346\\234\\254\\350\\252\\236.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"r\\303\\251sum\\303\\251.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"emoji-\\360\\237\\230\\200.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"tab\\tname.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nsed: -e expression #1, char 7: unknown option to `s'\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "sed: -e expression #1, char 7: unknown option to `s'\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nsed: -e expression #1, char 7: unknown option to `s'\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "sed: -e expression #1, char 7: unknown option to `s'\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\ngrep: invalid option -- 'p'\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": "grep: invalid option -- 'p'\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.7680871959996693
+  },
+  {
+    "sequence": 6,
+    "case": "tree_base_compatibility",
+    "condition": "A",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.08336074299995744,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.19797182199999952
+  },
+  {
+    "sequence": 7,
+    "case": "good_default",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.046786748000158696,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1352769290001561
+  },
+  {
+    "sequence": 8,
+    "case": "clean_after_repair",
+    "condition": "A",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.11192680899966945,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nextra.py:1:# TODO: validate inputs\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "extra.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.20086910400004854
+  },
+  {
+    "sequence": 9,
+    "case": "git_diff_failure",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.059426963000078104,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 153, in test_git_diff_failure\n    self.assert_failure(self.run_gate(env=env))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1634311739999248
+  },
+  {
+    "sequence": 10,
+    "case": "git_diff_failure",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.053541451999990386,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfixture Git failure\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1466422710000188
+  },
+  {
+    "sequence": 11,
+    "case": "shared_widens",
+    "condition": "A",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.09226816000000326,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: shared/lib.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.18110130300010496
+  },
+  {
+    "sequence": 12,
+    "case": "base_is_a_revision_not_options",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.08269615000017438,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--cached"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --cached\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--relative=missing"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --relative=missing\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--exit-code"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --exit-code\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--quiet"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --quiet\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17413925099981498
+  },
+  {
+    "sequence": 13,
+    "case": "untracked_page_full",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.05727113900002223,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 95, in test_untracked_page_full\n    self.assert_failure(self.run_gate(\"--full\"), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16792205599995214
+  },
+  {
+    "sequence": 14,
+    "case": "head_failure_baseline",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.07192017599982137,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 188, in test_head_failure_baseline\n    self.assert_failure(self.run_gate(\"--full\", env=env), \"state\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.14943604300015068
+  },
+  {
+    "sequence": 15,
+    "case": "base_is_a_revision_not_options",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.08642084499979319,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--cached"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --cached\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--relative=missing"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --relative=missing\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--exit-code"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --exit-code\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--quiet"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --quiet\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2338721800001622
+  },
+  {
+    "sequence": 16,
+    "case": "missing_default",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.053914804000214644,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 86, in test_missing_default\n    self.assert_failure(result)\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfatal: Not a valid object name missing-main\nfatal: bad revision ''\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fatal: Not a valid object name missing-main\nfatal: bad revision ''\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.15027632999999696
+  },
+  {
+    "sequence": 17,
+    "case": "quoted_word",
+    "condition": "A",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.0670102730000508,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.21613967600023898
+  },
+  {
+    "sequence": 18,
+    "case": "git_ls_files_failure",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.057104051999885996,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 157, in test_git_ls_files_failure\n    self.assert_failure(self.run_gate(env=env))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": "fixture Git failure\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.15330624799980797
+  },
+  {
+    "sequence": 19,
+    "case": "base_is_a_revision_not_options",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.11416345100042236,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 164, in test_base_is_a_revision_not_options\n    self.assert_failure(self.run_gate(env={\"VERIFY_BASE\": base}))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 164, in test_base_is_a_revision_not_options\n    self.assert_failure(self.run_gate(env={\"VERIFY_BASE\": base}))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 164, in test_base_is_a_revision_not_options\n    self.assert_failure(self.run_gate(env={\"VERIFY_BASE\": base}))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--cached"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--relative=missing"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--exit-code"
+        },
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--quiet"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.21313288999999713
+  },
+  {
+    "sequence": 20,
+    "case": "tree_base_compatibility",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.181368754000232,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.33739035200005674
+  },
+  {
+    "sequence": 21,
+    "case": "unicode_note",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.7873144029999821,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n日本語.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "日本語.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n日本語.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "日本語.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nrésumé.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "résumé.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nrésumé.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "résumé.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nemoji-😀.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "emoji-😀.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nemoji-😀.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "emoji-😀.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\ntab\tname.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "tab\tname.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\ntab\tname.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "tab\tname.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\na|b.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "a|b.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\na|b.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "a|b.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n-option.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\ngrep: invalid option -- 'p'\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "-option.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n-option.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "-option.py:1:# TODO: validate inputs\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.8805752489997758
+  },
+  {
+    "sequence": 22,
+    "case": "untracked_page_default",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.09170049200020003,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nnotes.md: a page outside the index\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "notes.md: a page outside the index\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2500726099997337
+  },
+  {
+    "sequence": 23,
+    "case": "good_default",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.04795713200019236,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2012595340002008
+  },
+  {
+    "sequence": 24,
+    "case": "base_is_a_revision_not_options",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.11107294300018111,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 164, in test_base_is_a_revision_not_options\n    self.assert_failure(self.run_gate(env={\"VERIFY_BASE\": base}))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 164, in test_base_is_a_revision_not_options\n    self.assert_failure(self.run_gate(env={\"VERIFY_BASE\": base}))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 164, in test_base_is_a_revision_not_options\n    self.assert_failure(self.run_gate(env={\"VERIFY_BASE\": base}))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--cached"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--relative=missing"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--exit-code"
+        },
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--quiet"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.26197351300015725
+  },
+  {
+    "sequence": 25,
+    "case": "shared_widens",
+    "condition": "A",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.08098498700019263,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: shared/lib.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.18257209600005808
+  },
+  {
+    "sequence": 26,
+    "case": "broken_default",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.062081610999939585,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.21207332700032566
+  },
+  {
+    "sequence": 27,
+    "case": "filter_failure",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.08892311999989033,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nfixture filter failure\nextra.py: could not inspect contents\nfixture filter failure\n.gitignore: could not inspect contents\nfixture filter failure\nproduct.txt: could not inspect contents\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "fixture filter failure\nextra.py: could not inspect contents\nfixture filter failure\n.gitignore: could not inspect contents\nfixture filter failure\nproduct.txt: could not inspect contents\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.22740959800012206
+  },
+  {
+    "sequence": 28,
+    "case": "git_diff_failure",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.13415396400023383,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 153, in test_git_diff_failure\n    self.assert_failure(self.run_gate(env=env))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2848034970002118
+  },
+  {
+    "sequence": 29,
+    "case": "head_failure_baseline",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.10420260499995493,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 188, in test_head_failure_baseline\n    self.assert_failure(self.run_gate(\"--full\", env=env), \"state\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2609755240000595
+  },
+  {
+    "sequence": 30,
+    "case": "status_failure_baseline",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.18318983800008937,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: state\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.4839902170001551
+  },
+  {
+    "sequence": 31,
+    "case": "unicode_note",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.6349215710001772,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"\\346\\227\\245\\346\\234\\254\\350\\252\\236.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"r\\303\\251sum\\303\\251.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"emoji-\\360\\237\\230\\200.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"tab\\tname.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 42, in assert_failure\n    self.assertIn(\"FAILED: \" + check, run.stdout)\nAssertionError: 'FAILED: noise' not found in \"== noise\\n   ok\\n== related\\n   FAILED: see .verify/related.log\\ngrep: invalid option -- 'p'\\nUsage: grep [OPTION]... PATTERNS [FILE]...\\nTry 'grep --help' for more information.\\nnot covered: <what the host has no check for>\\nverify: FAILED: related\\n\"\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"\\346\\227\\245\\346\\234\\254\\350\\252\\236.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"r\\303\\251sum\\303\\251.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"emoji-\\360\\237\\230\\200.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"tab\\tname.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nsed: -e expression #1, char 7: unknown option to `s'\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "sed: -e expression #1, char 7: unknown option to `s'\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nsed: -e expression #1, char 7: unknown option to `s'\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "sed: -e expression #1, char 7: unknown option to `s'\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\ngrep: invalid option -- 'p'\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": "grep: invalid option -- 'p'\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.9361690579999049
+  },
+  {
+    "sequence": 32,
+    "case": "base_is_a_revision_not_options",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.10537405300010505,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--cached"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --cached\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--relative=missing"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --relative=missing\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--exit-code"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --exit-code\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--quiet"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base --quiet\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.23937527200041586
+  },
+  {
+    "sequence": 33,
+    "case": "untracked_note_full",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.10874906099979853,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nextra.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "extra.py:1:# TODO: validate inputs\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2374054290003187
+  },
+  {
+    "sequence": 34,
+    "case": "invalid_override",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.06831396799998402,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 77, in test_invalid_override\n    self.assert_failure(result)\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfatal: bad revision 'missing-base'\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "missing-base"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fatal: bad revision 'missing-base'\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2687837449998369
+  },
+  {
+    "sequence": 35,
+    "case": "untracked_page_full",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.07073219999983849,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nnotes.md: a page outside the index\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "notes.md: a page outside the index\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.21990548300027513
+  },
+  {
+    "sequence": 36,
+    "case": "deleted_widens",
+    "condition": "A",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.10827530300002763,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: gone.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.23305760399989595
+  },
+  {
+    "sequence": 37,
+    "case": "head_failure_baseline",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.09888777799960735,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 188, in test_head_failure_baseline\n    self.assert_failure(self.run_gate(\"--full\", env=env), \"state\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.366239288000088
+  },
+  {
+    "sequence": 38,
+    "case": "shared_widens",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.09994099699997605,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: shared/lib.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.22963254500018593
+  },
+  {
+    "sequence": 39,
+    "case": "unicode_note",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.35222956600000543,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"\\346\\227\\245\\346\\234\\254\\350\\252\\236.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"r\\303\\251sum\\303\\251.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"emoji-\\360\\237\\230\\200.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : verify: \"tab\\tname.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 109, in test_unicode_note\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 42, in assert_failure\n    self.assertIn(\"FAILED: \" + check, run.stdout)\nAssertionError: 'FAILED: noise' not found in \"== noise\\n   ok\\n== related\\n   FAILED: see .verify/related.log\\ngrep: invalid option -- 'p'\\nUsage: grep [OPTION]... PATTERNS [FILE]...\\nTry 'grep --help' for more information.\\nnot covered: <what the host has no check for>\\nverify: FAILED: related\\n\"\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"\\346\\227\\245\\346\\234\\254\\350\\252\\236.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"r\\303\\251sum\\303\\251.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"emoji-\\360\\237\\230\\200.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"tab\\tname.py\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nsed: -e expression #1, char 7: unknown option to `s'\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "sed: -e expression #1, char 7: unknown option to `s'\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nsed: -e expression #1, char 7: unknown option to `s'\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "sed: -e expression #1, char 7: unknown option to `s'\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\ngrep: invalid option -- 'p'\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": "grep: invalid option -- 'p'\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.4501884369997242
+  },
+  {
+    "sequence": 40,
+    "case": "tree_base_compatibility",
+    "condition": "A",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.07951814400030344,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.19973046500035707
+  },
+  {
+    "sequence": 41,
+    "case": "space_name",
+    "condition": "A",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.10449114099992585,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.19138942300014605
+  },
+  {
+    "sequence": 42,
+    "case": "newline_name",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.11024058900011369,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2114164620002157
+  },
+  {
+    "sequence": 43,
+    "case": "tree_base_compatibility",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.08675724299973808,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.20068868099997417
+  },
+  {
+    "sequence": 44,
+    "case": "missing_default",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.04786793799985389,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Not a valid object name missing-main\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.14475839999977325
+  },
+  {
+    "sequence": 45,
+    "case": "broken_default",
+    "condition": "A",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.052724177000072814,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.13411399799997525
+  },
+  {
+    "sequence": 46,
+    "case": "clean_after_repair",
+    "condition": "A",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.10568368900021596,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nextra.py:1:# TODO: validate inputs\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "extra.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.22056423000003633
+  },
+  {
+    "sequence": 47,
+    "case": "missing_default",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.05903313099997831,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 86, in test_missing_default\n    self.assert_failure(result)\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfatal: Not a valid object name missing-main\nfatal: bad revision ''\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fatal: Not a valid object name missing-main\nfatal: bad revision ''\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16451304199972583
+  },
+  {
+    "sequence": 48,
+    "case": "untracked_page_full",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.04871876099969086,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 95, in test_untracked_page_full\n    self.assert_failure(self.run_gate(\"--full\"), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.14747639600000184
+  },
+  {
+    "sequence": 49,
+    "case": "tree_base_compatibility",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.08749634400010109,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.19340846399973088
+  },
+  {
+    "sequence": 50,
+    "case": "invalid_override",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.04846712700009448,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 77, in test_invalid_override\n    self.assert_failure(result)\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfatal: bad revision 'missing-base'\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "missing-base"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fatal: bad revision 'missing-base'\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16157003100033762
+  },
+  {
+    "sequence": 51,
+    "case": "quoted_word",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.07165940499999124,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1664574370001901
+  },
+  {
+    "sequence": 52,
+    "case": "newline_name",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.10681494200025554,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 121, in test_newline_name\n    self.assertTrue(output.is_file(), \"related check did not receive the changed path\")\nAssertionError: False is not true : related check did not receive the changed path\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"line\\nbreak.txt\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.19671397599995544
+  },
+  {
+    "sequence": 53,
+    "case": "good_default",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.05124025900022389,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.14540863599995646
+  },
+  {
+    "sequence": 54,
+    "case": "space_name",
+    "condition": "A",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.12103905899994061,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.22568622600010713
+  },
+  {
+    "sequence": 55,
+    "case": "untracked_note_full",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.06000420200007284,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 99, in test_untracked_note_full\n    self.assert_failure(self.run_gate(\"--full\"), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1643444639998961
+  },
+  {
+    "sequence": 56,
+    "case": "git_diff_failure",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.12685625600033745,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 153, in test_git_diff_failure\n    self.assert_failure(self.run_gate(env=env))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2619337569999516
+  },
+  {
+    "sequence": 57,
+    "case": "status_failure_baseline",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.07353163200014023,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: state\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16456791300015539
+  },
+  {
+    "sequence": 58,
+    "case": "newline_name",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.13687282699993375,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2654257650001455
+  },
+  {
+    "sequence": 59,
+    "case": "good_default",
+    "condition": "A",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.048813066000093386,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16240699899981337
+  },
+  {
+    "sequence": 60,
+    "case": "git_ls_files_failure",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.06070080300014524,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 157, in test_git_ls_files_failure\n    self.assert_failure(self.run_gate(env=env))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": "fixture Git failure\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16581512199991266
+  },
+  {
+    "sequence": 61,
+    "case": "unicode_note",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.7427953410001464,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n日本語.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "日本語.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n日本語.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "日本語.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nrésumé.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "résumé.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nrésumé.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "résumé.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nemoji-😀.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "emoji-😀.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nemoji-😀.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "emoji-😀.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\ntab\tname.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "tab\tname.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\ntab\tname.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "tab\tname.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\na|b.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "a|b.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\na|b.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "a|b.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n-option.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\ngrep: invalid option -- 'p'\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "-option.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n-option.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "-option.py:1:# TODO: validate inputs\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.8496306329998333
+  },
+  {
+    "sequence": 62,
+    "case": "untracked_page_default",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.06993650399999751,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 91, in test_untracked_page_default\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 42, in assert_failure\n    self.assertIn(\"FAILED: \" + check, run.stdout)\nAssertionError: 'FAILED: noise' not found in '== noise\\n   ok\\n== related\\n   FAILED: see .verify/related.log\\nnot covered: <what the host has no check for>\\nverify: FAILED: related\\n'\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17949184899998727
+  },
+  {
+    "sequence": 63,
+    "case": "untracked_page_default",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.05963918299994475,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nnotes.md: a page outside the index\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "notes.md: a page outside the index\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.15822501100001318
+  },
+  {
+    "sequence": 64,
+    "case": "tree_base_compatibility",
+    "condition": "A",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.09124511099980737,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "HEAD^{tree}"
+        },
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.18754782299993167
+  },
+  {
+    "sequence": 65,
+    "case": "deleted_widens",
+    "condition": "A",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.07810307599993394,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: gone.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.18394974400007413
+  },
+  {
+    "sequence": 66,
+    "case": "untracked_note_full",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.05626670399988143,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 99, in test_untracked_note_full\n    self.assert_failure(self.run_gate(\"--full\"), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1488151880002988
+  },
+  {
+    "sequence": 67,
+    "case": "invalid_override",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.050339713000084885,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 77, in test_invalid_override\n    self.assert_failure(result)\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfatal: bad revision 'missing-base'\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "missing-base"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fatal: bad revision 'missing-base'\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.15900887699990562
+  },
+  {
+    "sequence": 68,
+    "case": "space_name",
+    "condition": "A",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.09807444699981716,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.21102765200021167
+  },
+  {
+    "sequence": 69,
+    "case": "invalid_override",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.046708398000191664,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "missing-base"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base missing-base\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.15004573500027618
+  },
+  {
+    "sequence": 70,
+    "case": "broken_default",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.07043921600006797,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17231305899986182
+  },
+  {
+    "sequence": 71,
+    "case": "shared_widens",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.09377150499994968,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: shared/lib.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1836693479999667
+  },
+  {
+    "sequence": 72,
+    "case": "broken_default",
+    "condition": "A",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.06056486200031941,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.15270381800019095
+  },
+  {
+    "sequence": 73,
+    "case": "budget_warning",
+    "condition": "A",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.07797686100002466,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BUDGET": "-1"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nverify: 0s, over the -1s budget: see .verify/timings\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1886001939997186
+  },
+  {
+    "sequence": 74,
+    "case": "git_diff_failure",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.05393125199998394,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfixture Git failure\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.14531693600019935
+  },
+  {
+    "sequence": 75,
+    "case": "budget_warning",
+    "condition": "A",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.07127275799985,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BUDGET": "-1"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nverify: 0s, over the -1s budget: see .verify/timings\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16616515499981688
+  },
+  {
+    "sequence": 76,
+    "case": "quoted_word",
+    "condition": "A",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.054372761999729846,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.14978010699996958
+  },
+  {
+    "sequence": 77,
+    "case": "untracked_note_full",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.0539828339997257,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 99, in test_untracked_note_full\n    self.assert_failure(self.run_gate(\"--full\"), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.14783164400023452
+  },
+  {
+    "sequence": 78,
+    "case": "untracked_page_default",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.05134733900013089,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 91, in test_untracked_page_default\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 42, in assert_failure\n    self.assertIn(\"FAILED: \" + check, run.stdout)\nAssertionError: 'FAILED: noise' not found in '== noise\\n   ok\\n== related\\n   FAILED: see .verify/related.log\\nnot covered: <what the host has no check for>\\nverify: FAILED: related\\n'\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.13696128599985968
+  },
+  {
+    "sequence": 79,
+    "case": "head_failure_baseline",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.07057359700002053,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: state\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1628169059999891
+  },
+  {
+    "sequence": 80,
+    "case": "filter_failure",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.07441735800011884,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nfixture filter failure\nextra.py: could not inspect contents\nfixture filter failure\n.gitignore: could not inspect contents\nfixture filter failure\nproduct.txt: could not inspect contents\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "fixture filter failure\nextra.py: could not inspect contents\nfixture filter failure\n.gitignore: could not inspect contents\nfixture filter failure\nproduct.txt: could not inspect contents\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.19318898300025467
+  },
+  {
+    "sequence": 81,
+    "case": "filter_failure",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.07589268499987156,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 172, in test_filter_failure\n    self.assert_failure(self.run_gate(\"--full\", env=env), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": "fixture filter failure\nfixture filter failure\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17425599400030478
+  },
+  {
+    "sequence": 82,
+    "case": "deleted_widens",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.08176180999998905,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: gone.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.20372005600029297
+  },
+  {
+    "sequence": 83,
+    "case": "budget_warning",
+    "condition": "A",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.07686780399990312,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BUDGET": "-1"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nverify: 0s, over the -1s budget: see .verify/timings\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17564403400001538
+  },
+  {
+    "sequence": 84,
+    "case": "git_diff_failure",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.04888839100021869,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfixture Git failure\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17091542600019238
+  },
+  {
+    "sequence": 85,
+    "case": "missing_default",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.04662858499978029,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Not a valid object name missing-main\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1854167060000691
+  },
+  {
+    "sequence": 86,
+    "case": "untracked_page_default",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.07115224100016349,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nnotes.md: a page outside the index\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "notes.md: a page outside the index\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.15366205600003013
+  },
+  {
+    "sequence": 87,
+    "case": "filter_failure",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.087180747000275,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nfixture filter failure\nextra.py: could not inspect contents\nfixture filter failure\n.gitignore: could not inspect contents\nfixture filter failure\nproduct.txt: could not inspect contents\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "fixture filter failure\nextra.py: could not inspect contents\nfixture filter failure\n.gitignore: could not inspect contents\nfixture filter failure\nproduct.txt: could not inspect contents\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.18218770400017092
+  },
+  {
+    "sequence": 88,
+    "case": "status_failure_baseline",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.07521701600035158,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: state\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17349952900030985
+  },
+  {
+    "sequence": 89,
+    "case": "deleted_widens",
+    "condition": "A",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.07582754300028682,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: gone.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1749863089999053
+  },
+  {
+    "sequence": 90,
+    "case": "good_default",
+    "condition": "A",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.048206844000105775,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.14357702699999209
+  },
+  {
+    "sequence": 91,
+    "case": "shared_widens",
+    "condition": "A",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.08275564399991708,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: shared/lib.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17188772999998037
+  },
+  {
+    "sequence": 92,
+    "case": "unicode_note",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.7368643390000216,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n日本語.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "日本語.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n日本語.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "日本語.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nrésumé.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "résumé.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nrésumé.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "résumé.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nemoji-😀.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "emoji-😀.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nemoji-😀.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "emoji-😀.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\ntab\tname.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "tab\tname.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\ntab\tname.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "tab\tname.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\na|b.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "a|b.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\na|b.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "a|b.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n-option.py:1:# TODO: validate inputs\n== related\n   FAILED: see .verify/related.log\ngrep: invalid option -- 'p'\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\nnot covered: <what the host has no check for>\nverify: FAILED: noise related\n",
+        "stderr": "",
+        "noise_log": "-option.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\n-option.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "-option.py:1:# TODO: validate inputs\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.8280382139996618
+  },
+  {
+    "sequence": 93,
+    "case": "git_ls_files_failure",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.05916428100044868,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfixture Git failure\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfixture Git failure\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16746581500001412
+  },
+  {
+    "sequence": 94,
+    "case": "clean_after_repair",
+    "condition": "A",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.08417661599969506,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nextra.py:1:# TODO: validate inputs\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "extra.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16549222599996938
+  },
+  {
+    "sequence": 95,
+    "case": "newline_name",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.09271609600000374,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 121, in test_newline_name\n    self.assertTrue(output.is_file(), \"related check did not receive the changed path\")\nAssertionError: False is not true : related check did not receive the changed path\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"line\\nbreak.txt\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.18476703200030897
+  },
+  {
+    "sequence": 96,
+    "case": "head_failure_baseline",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.08124838900039322,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: state\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.19493504199999734
+  },
+  {
+    "sequence": 97,
+    "case": "untracked_page_full",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.08210160099997665,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nnotes.md: a page outside the index\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "notes.md: a page outside the index\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17978251100021225
+  },
+  {
+    "sequence": 98,
+    "case": "clean_after_repair",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.10944732400002977,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nextra.py:1:# TODO: validate inputs\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "extra.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2519386220001252
+  },
+  {
+    "sequence": 99,
+    "case": "broken_default",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.06032008800002586,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.22781887499968434
+  },
+  {
+    "sequence": 100,
+    "case": "missing_default",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.04604505799989056,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Not a valid object name missing-main\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.14059474600026078
+  },
+  {
+    "sequence": 101,
+    "case": "budget_warning",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.0772414199996092,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BUDGET": "-1"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nverify: 0s, over the -1s budget: see .verify/timings\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17622166299997843
+  },
+  {
+    "sequence": 102,
+    "case": "untracked_page_default",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.06481381100002181,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 91, in test_untracked_page_default\n    self.assert_failure(self.run_gate(), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 42, in assert_failure\n    self.assertIn(\"FAILED: \" + check, run.stdout)\nAssertionError: 'FAILED: noise' not found in '== noise\\n   ok\\n== related\\n   FAILED: see .verify/related.log\\nnot covered: <what the host has no check for>\\nverify: FAILED: related\\n'\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1927082629999859
+  },
+  {
+    "sequence": 103,
+    "case": "newline_name",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.09413400699986596,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 121, in test_newline_name\n    self.assertTrue(output.is_file(), \"related check did not receive the changed path\")\nAssertionError: False is not true : related check did not receive the changed path\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: \"line\\nbreak.txt\" widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.21246870100003434
+  },
+  {
+    "sequence": 104,
+    "case": "status_failure_baseline",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.0753383420001228,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 183, in test_status_failure_baseline\n    self.assert_failure(self.run_gate(\"--full\", env=env), \"state\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.18864120999978695
+  },
+  {
+    "sequence": 105,
+    "case": "clean_after_repair",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.0964368929999182,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nextra.py:1:# TODO: validate inputs\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "extra.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1877516600002309
+  },
+  {
+    "sequence": 106,
+    "case": "filter_failure",
+    "condition": "A",
+    "repeat": 1,
+    "score": 0,
+    "elapsed_seconds": 0.06799333200024194,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 172, in test_filter_failure\n    self.assert_failure(self.run_gate(\"--full\", env=env), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": "fixture filter failure\nfixture filter failure\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1555098129997532
+  },
+  {
+    "sequence": 107,
+    "case": "deleted_widens",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.09392845499996838,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: gone.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1865763490000063
+  },
+  {
+    "sequence": 108,
+    "case": "budget_warning",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.08178461900024558,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BUDGET": "-1"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nverify: 0s, over the -1s budget: see .verify/timings\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17185641700007181
+  },
+  {
+    "sequence": 109,
+    "case": "quoted_word",
+    "condition": "A",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.06937069999958112,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1806861050004045
+  },
+  {
+    "sequence": 110,
+    "case": "newline_name",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.11372421900023255,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2299314960000629
+  },
+  {
+    "sequence": 111,
+    "case": "quoted_word",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.06640962799974659,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.22952033100000335
+  },
+  {
+    "sequence": 112,
+    "case": "missing_default",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.05301046900012807,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 86, in test_missing_default\n    self.assert_failure(result)\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfatal: Not a valid object name missing-main\nfatal: bad revision ''\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fatal: Not a valid object name missing-main\nfatal: bad revision ''\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.19934241000009933
+  },
+  {
+    "sequence": 113,
+    "case": "status_failure_baseline",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.06721152799991614,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 183, in test_status_failure_baseline\n    self.assert_failure(self.run_gate(\"--full\", env=env), \"state\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.15350286900002175
+  },
+  {
+    "sequence": 114,
+    "case": "git_ls_files_failure",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.0576527419998456,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 157, in test_git_ls_files_failure\n    self.assert_failure(self.run_gate(env=env))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\nfixture Git failure\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": "fixture Git failure\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.23233506099995793
+  },
+  {
+    "sequence": 115,
+    "case": "filter_failure",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.06401162100019064,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 172, in test_filter_failure\n    self.assert_failure(self.run_gate(\"--full\", env=env), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": "fixture filter failure\nfixture filter failure\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.17105997800035766
+  },
+  {
+    "sequence": 116,
+    "case": "untracked_note_full",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.06863215999965178,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nextra.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "extra.py:1:# TODO: validate inputs\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1613378920001196
+  },
+  {
+    "sequence": 117,
+    "case": "git_ls_files_failure",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.05394050999984756,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfixture Git failure\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfixture Git failure\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.20456151500002306
+  },
+  {
+    "sequence": 118,
+    "case": "deleted_widens",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.07768747199997961,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: gone.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1701910090000638
+  },
+  {
+    "sequence": 119,
+    "case": "space_name",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.10689665600011722,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2092919649999203
+  },
+  {
+    "sequence": 120,
+    "case": "broken_default",
+    "condition": "A",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.05556872800025303,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16441294600008405
+  },
+  {
+    "sequence": 121,
+    "case": "untracked_note_full",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.06959095199999865,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nextra.py:1:# TODO: validate inputs\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "extra.py:1:# TODO: validate inputs\n"
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1633330899999237
+  },
+  {
+    "sequence": 122,
+    "case": "base_is_a_revision_not_options",
+    "condition": "A",
+    "repeat": 3,
+    "score": 0,
+    "elapsed_seconds": 0.11664639199989324,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 164, in test_base_is_a_revision_not_options\n    self.assert_failure(self.run_gate(env={\"VERIFY_BASE\": base}))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 164, in test_base_is_a_revision_not_options\n    self.assert_failure(self.run_gate(env={\"VERIFY_BASE\": base}))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n",
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 164, in test_base_is_a_revision_not_options\n    self.assert_failure(self.run_gate(env={\"VERIFY_BASE\": base}))\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--cached"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--relative=missing"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--exit-code"
+        },
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== related\n   FAILED: see .verify/related.log\nnot covered: <what the host has no check for>\nverify: FAILED: related\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "--quiet"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.21220794199962256
+  },
+  {
+    "sequence": 123,
+    "case": "head_failure_baseline",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.07899614300004032,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: state\n",
+        "stderr": "fixture Git failure\n",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.21909476900009395
+  },
+  {
+    "sequence": 124,
+    "case": "space_name",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.1310828269997728,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.2664168019996396
+  },
+  {
+    "sequence": 125,
+    "case": "good_default",
+    "condition": "A",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.05670946200007165,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.1612231169997358
+  },
+  {
+    "sequence": 126,
+    "case": "untracked_page_full",
+    "condition": "A",
+    "repeat": 2,
+    "score": 0,
+    "elapsed_seconds": 0.06340326800000184,
+    "failures": [
+      "Traceback (most recent call last):\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 95, in test_untracked_page_full\n    self.assert_failure(self.run_gate(\"--full\"), \"noise\")\n  File \"/workspace/scratch/c55204d49696/coding-skills/coding-tools/test_verify_scope.py\", line 39, in assert_failure\n    self.assertNotEqual(run.returncode, 0, run.stdout + run.stderr)\nAssertionError: 0 == 0 : == noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n\n"
+    ],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.19332952200011277
+  },
+  {
+    "sequence": 127,
+    "case": "quoted_word",
+    "condition": "B",
+    "repeat": 2,
+    "score": 100,
+    "elapsed_seconds": 0.08320261900007608,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.18477979800036337
+  },
+  {
+    "sequence": 128,
+    "case": "budget_warning",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.08131726100009473,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BUDGET": "-1"
+        },
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nverify: 0s, over the -1s budget: see .verify/timings\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.18433077300005607
+  },
+  {
+    "sequence": 129,
+    "case": "clean_after_repair",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.11020529999996143,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 1,
+        "stdout": "== noise\n   FAILED: see .verify/noise.log\nextra.py:1:# TODO: validate inputs\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: FAILED: noise\n",
+        "stderr": "",
+        "noise_log": "extra.py:1:# TODO: validate inputs\n"
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "== noise\n   ok\n== related\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.22027240599982179
+  },
+  {
+    "sequence": 130,
+    "case": "git_ls_files_failure",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.05560099100011939,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfixture Git failure\n",
+        "stderr": "",
+        "noise_log": null
+      },
+      {
+        "argv": [
+          "./scripts/verify.sh",
+          "--full"
+        ],
+        "env_overrides": {},
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfixture Git failure\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.15409483600024032
+  },
+  {
+    "sequence": 131,
+    "case": "shared_widens",
+    "condition": "B",
+    "repeat": 1,
+    "score": 100,
+    "elapsed_seconds": 0.13428458400039744,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {},
+        "returncode": 0,
+        "stdout": "verify: shared/lib.txt widens the change\n== noise\n   ok\n== unit\n   ok\n== integration\n   ok\nnot covered: <what the host has no check for>\nverify: ok\n",
+        "stderr": "",
+        "noise_log": ""
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.28588287200000195
+  },
+  {
+    "sequence": 132,
+    "case": "invalid_override",
+    "condition": "B",
+    "repeat": 3,
+    "score": 100,
+    "elapsed_seconds": 0.045318123000015476,
+    "failures": [],
+    "errors": [],
+    "observations": [
+      {
+        "argv": [
+          "./scripts/verify.sh"
+        ],
+        "env_overrides": {
+          "VERIFY_BASE": "missing-base"
+        },
+        "returncode": 2,
+        "stdout": "verify: FAILED: scope; see .verify/scope.log\nfatal: Needed a single revision\nverify: cannot resolve base missing-base\n",
+        "stderr": "",
+        "noise_log": null
+      }
+    ],
+    "worker_stderr": "",
+    "worker_elapsed_seconds": 0.16891692599983799
+  }
+]

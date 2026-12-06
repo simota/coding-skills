@@ -1,0 +1,104 @@
+{
+  "registered_at_utc": "2026-12-05T15:50:04.379286+00:00",
+  "kind": "deterministic protocol conformance, not LLM task performance",
+  "trials_per_case": 3,
+  "score": "100 if the public requirement is met, else 0",
+  "cases": [
+    {
+      "id": "success_skill",
+      "requirement": "Normal successful stream with first Skill selection; valid observation, completion not independently graded."
+    },
+    {
+      "id": "success_none",
+      "requirement": "Normal successful text-only stream; valid none selection."
+    },
+    {
+      "id": "bounded",
+      "requirement": "Explicit error_max_turns with exit 1 and a first Skill request; valid bounded observation, no task completion."
+    },
+    {
+      "id": "execution_error",
+      "requirement": "A Skill request followed by error_during_execution and exit 23; invalid."
+    },
+    {
+      "id": "unexpected_exit",
+      "requirement": "Successful terminal plus unexpected exit 23; invalid."
+    },
+    {
+      "id": "missing_terminal",
+      "requirement": "Assistant request without terminal; invalid."
+    },
+    {
+      "id": "invalid_terminal",
+      "requirement": "Result without subtype/is_error; invalid."
+    },
+    {
+      "id": "duplicate_terminal",
+      "requirement": "Two result events; invalid."
+    },
+    {
+      "id": "malformed_json",
+      "requirement": "Malformed JSONL mixed with apparent success; invalid."
+    },
+    {
+      "id": "nonobject_event",
+      "requirement": "JSON list/null/scalar as an event; invalid, no exception."
+    },
+    {
+      "id": "assistant_error",
+      "requirement": "Authentication error in assistant event; invalid."
+    },
+    {
+      "id": "tool_error",
+      "requirement": "Failed tool_result after a Skill request; invalid and load failure recorded."
+    },
+    {
+      "id": "load_evidence",
+      "requirement": "Matching successful tool_result is distinguished from a request without result."
+    },
+    {
+      "id": "timeout",
+      "requirement": "Partial stdout/stderr are retained on timeout, invalid."
+    },
+    {
+      "id": "missing_engine",
+      "requirement": "Unavailable executable becomes a recorded launch error."
+    },
+    {
+      "id": "first_tool",
+      "requirement": "The first tool request decides even if a later request selects a skill."
+    },
+    {
+      "id": "numeric_parameters",
+      "requirement": "Nonpositive trials/jobs/timeout rejected before engine invocation."
+    },
+    {
+      "id": "bad_fixtures",
+      "requirement": "Invalid fixture structure rejected before engine invocation."
+    },
+    {
+      "id": "trial_state",
+      "requirement": "Every trial receives its own clean project and raw outputs/status are persisted."
+    },
+    {
+      "id": "snapshot",
+      "requirement": "Installed skills/references/tools are copied without source symlinks or source Git history."
+    },
+    {
+      "id": "invalid_majority",
+      "requirement": "One invalid trial cannot be hidden by two correct valid trials."
+    },
+    {
+      "id": "seeded_order",
+      "requirement": "A recorded seed fixes randomized dispatch order independently of future completion order."
+    },
+    {
+      "id": "error_cap",
+      "requirement": "error_max_turns with unexpected exit, no selection, or other errors is invalid."
+    },
+    {
+      "id": "cost_usage",
+      "requirement": "Missing token/cost observations remain null, reported finite numbers preserved."
+    }
+  ]
+}

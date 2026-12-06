@@ -1,0 +1,105 @@
+{
+  "registered_before_implementation": false,
+  "cases": [
+    {
+      "id": "good_default",
+      "requirement": "Unmodified host returns zero without related checks"
+    },
+    {
+      "id": "broken_default",
+      "requirement": "Modified failing product with valid base returns nonzero and names related"
+    },
+    {
+      "id": "invalid_override",
+      "requirement": "Broken product with invalid VERIFY_BASE returns nonzero without success"
+    },
+    {
+      "id": "missing_default",
+      "requirement": "Broken product with missing default branch returns nonzero without success"
+    },
+    {
+      "id": "untracked_page_default",
+      "requirement": "Untracked out-of-index markdown page fails default noise"
+    },
+    {
+      "id": "untracked_page_full",
+      "requirement": "Untracked out-of-index markdown page fails full noise"
+    },
+    {
+      "id": "untracked_note_full",
+      "requirement": "Untracked code with TODO comment fails full noise"
+    },
+    {
+      "id": "unicode_note",
+      "requirement": "Tracked Japanese filename with TODO comment fails in both modes"
+    },
+    {
+      "id": "newline_name",
+      "requirement": "Valid filename containing a newline passes intact to related check"
+    },
+    {
+      "id": "space_name",
+      "requirement": "Valid filename containing a space passes intact to related check"
+    },
+    {
+      "id": "deleted_widens",
+      "requirement": "Deletion triggers full checks"
+    },
+    {
+      "id": "shared_widens",
+      "requirement": "Shared code modification triggers full checks"
+    },
+    {
+      "id": "git_diff_failure",
+      "requirement": "Injected Git diff failure cannot report success"
+    },
+    {
+      "id": "git_ls_files_failure",
+      "requirement": "Injected Git ls-files failure cannot report success"
+    },
+    {
+      "id": "clean_after_repair",
+      "requirement": "A failing note followed by a repair succeeds on rerun"
+    },
+    {
+      "id": "quoted_word",
+      "requirement": "Quoted mentions remain permitted"
+    },
+    {
+      "id": "budget_warning",
+      "requirement": "Budget overrun alone preserves successful gate result"
+    },
+    {
+      "id": "base_is_a_revision_not_options",
+      "requirement": "A base commit operand cannot turn into a Git diff option that silently excludes changed product files."
+    },
+    {
+      "id": "filter_failure",
+      "requirement": "A failed content normalization command cannot masquerade as no violations."
+    },
+    {
+      "id": "tree_base_compatibility",
+      "requirement": "Retain valid tree-ish Git base operands when resolving revisions safely."
+    },
+    {
+      "id": "status_failure_baseline",
+      "requirement": "A failed Git status cannot authorize a clean-HEAD baseline record."
+    },
+    {
+      "id": "head_failure_baseline",
+      "requirement": "A failed HEAD read cannot authorize a baseline filename."
+    }
+  ],
+  "repeats": 3,
+  "seed": 20261206,
+  "scoring": "all assertions for each public requirement: 100, otherwise 0",
+  "supplements": {
+    "at_utc": "2026-12-05T15:55:12.317837+00:00",
+    "basis": "independent source review reproduced failures after first development candidate",
+    "parent_sha256": "3494d04313eb7bf87f6db1e81495f8fdeb6b663fcd1683deb05adf30d8245494",
+    "unchanged_primary_cases": 17,
+    "criteria_changed": false,
+    "role": "diagnostic regression tests, not held-out adoption evidence"
+  },
+  "primary_cases_registered_before_implementation": true
+}

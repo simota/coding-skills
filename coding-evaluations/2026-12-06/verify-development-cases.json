@@ -1,0 +1,76 @@
+{
+  "registered_before_implementation": true,
+  "cases": [
+    {
+      "id": "good_default",
+      "requirement": "Unmodified host returns zero without related checks"
+    },
+    {
+      "id": "broken_default",
+      "requirement": "Modified failing product with valid base returns nonzero and names related"
+    },
+    {
+      "id": "invalid_override",
+      "requirement": "Broken product with invalid VERIFY_BASE returns nonzero without success"
+    },
+    {
+      "id": "missing_default",
+      "requirement": "Broken product with missing default branch returns nonzero without success"
+    },
+    {
+      "id": "untracked_page_default",
+      "requirement": "Untracked out-of-index markdown page fails default noise"
+    },
+    {
+      "id": "untracked_page_full",
+      "requirement": "Untracked out-of-index markdown page fails full noise"
+    },
+    {
+      "id": "untracked_note_full",
+      "requirement": "Untracked code with TODO comment fails full noise"
+    },
+    {
+      "id": "unicode_note",
+      "requirement": "Tracked Japanese filename with TODO comment fails in both modes"
+    },
+    {
+      "id": "newline_name",
+      "requirement": "Valid filename containing a newline passes intact to related check"
+    },
+    {
+      "id": "space_name",
+      "requirement": "Valid filename containing a space passes intact to related check"
+    },
+    {
+      "id": "deleted_widens",
+      "requirement": "Deletion triggers full checks"
+    },
+    {
+      "id": "shared_widens",
+      "requirement": "Shared code modification triggers full checks"
+    },
+    {
+      "id": "git_diff_failure",
+      "requirement": "Injected Git diff failure cannot report success"
+    },
+    {
+      "id": "git_ls_files_failure",
+      "requirement": "Injected Git ls-files failure cannot report success"
+    },
+    {
+      "id": "clean_after_repair",
+      "requirement": "A failing note followed by a repair succeeds on rerun"
+    },
+    {
+      "id": "quoted_word",
+      "requirement": "Quoted mentions remain permitted"
+    },
+    {
+      "id": "budget_warning",
+      "requirement": "Budget overrun alone preserves successful gate result"
+    }
+  ],
+  "repeats": 3,
+  "seed": 20261206,
+  "scoring": "all assertions for each public requirement: 100, otherwise 0"
+}
