@@ -112,6 +112,5 @@ signature:
 delivered:
   sizing:  { section: "Before starting" }
   predict: { section: "Before starting", only: signature }
-  values:  { section: "Decide first" }
   report:  { section: "Verify with" }
   surface: { section: "Done when" }
