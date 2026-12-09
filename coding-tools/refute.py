@@ -96,7 +96,11 @@ def verdict(votes: dict[str, dict]) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(
+        description="Send each claim, and the code it cites, to the engines that did not make it, "
+                    "asked to break it.",
+        epilog="Exit 1: at least one claim went unchecked, or the input or --running was refused "
+               "(stderr says which). STANDS is n engines finding nothing, never proof.")
     ap.add_argument("claims", help="JSON list of {id, claim, [evidence], [where]}")
     ap.add_argument("--running", required=True,
                     help="the engine running this — stated, never sniffed")
