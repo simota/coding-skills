@@ -130,6 +130,8 @@
   expect: coding-test
 - ask: "write property-based tests for prorate"
   expect: coding-test
+- ask: "fuzz the CSV importer's parser"
+  expect: coding-test
 - ask: "look over my changes before I push"
   expect: coding-review
 - ask: "does this patch introduce any race conditions"
