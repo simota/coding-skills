@@ -21,8 +21,9 @@ the finding will recur.
 
 Before adding: can this be merged into what exists, deleted, compressed, or
 moved somewhere it already belongs? A codebase's cost is what it carries, not
-what it does. This is why a fix that removes a branch beats one that adds a
-flag guarding it.
+what it does: a fix that removes a branch beats one that adds a flag guarding
+it. Take the smallest change that removes the whole problem; when a fix grows
+special cases, reframe the problem until the solution is plain.
 
 ## 4. The existing shape over the better shape
 
