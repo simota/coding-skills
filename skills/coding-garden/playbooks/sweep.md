@@ -27,7 +27,7 @@ what the host already has. Nothing here installs, edits or regenerates.
    paths only, against the committed ones; uncommitted edits, or a copy that
    cannot run the generator, leave it unchecked. Doc examples run where they can.
    A page that says what the code says (behaviour, a design, usage, a decision, a
-   built plan, a changelog file) is one finding for `coding-refactor`, which deletes it.
+   built plan; never documentation published to users or a changelog the host keeps) is one finding for `coding-refactor`, which deletes it.
    `REVIEW.md` is held against the tree ([checks](checks.md)): each line it
    needs changed is one finding for `coding-setup`, which rewrites it. No
    `REVIEW.md` is itself one finding for `coding-setup`
@@ -64,7 +64,8 @@ Anything on neither list is recorded. The human may move a row; the pass may not
 | A boundary violation, a cycle, dead code, duplication, complexity over threshold; suppressions grown, each cleared by fixing the code under it | `coding-refactor` if behaviour is unchanged, else `coding-implement` |
 | No declared boundary rules | `coding-setup`, declaring the boundaries the code already keeps |
 | A boundary itself in question | `coding-plan` |
-| A doc that disagrees with the code, or a comment the contract does not keep | The skill that next changes that code; documentation and comments travel with it |
+| A comment the contract does not keep, or a page that says what the code says | `coding-refactor` |
+| A doc that disagrees with the code | The skill that next changes that code; documentation travels with it |
 | More code than the problem needed, or prose that may read out of date | The human, as a Question: judging the tree is nobody's standing work |
 | An outdated dependency or an advisory | `coding-implement`, after the human agrees to the upgrade |
 | Edits not yet committed | Whoever is making them; the human says whose they are |

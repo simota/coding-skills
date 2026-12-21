@@ -93,7 +93,7 @@ class Proof(unittest.TestCase):
             .replace("<default branch>", "HEAD") \
             .replace("<shared code>", "shared/") \
             .replace("<seconds a default run may take>", "60") \
-            .replace("index+='|^(<other index pages of the host>)$'\n", "") \
+            .replace("index+='|^(<other index pages, published docs and kept changelog of the host>)$'\n", "") \
             .replace("  : # run unit        <unit tests, each test's time written under .verify/>",
                      "  run unit grep -q ok product.txt") \
             .replace("  : # run integration <integration tests>",
@@ -197,6 +197,10 @@ class Proof(unittest.TestCase):
         self.commit_all()
         green = self.verify("--full")
         self.assertEqual(green.returncode, 0, green.stdout)
+        (self.repo / "app.py").write_text("x = 1  # RFC 9110 5.6.7: the date might be obsolete, etc.\n")
+        possibility = self.verify("--full")
+        self.assertEqual(possibility.returncode, 0, possibility.stdout)
+        (self.repo / "app.py").write_text("x = 1\n")
         planted = {
             "app.py": ("x = 1  # TODO: handle the retry case\n", "app.py:1:"),
             "lib.js": ("// this probably works\nconst y = 2\n", "lib.js:1:"),

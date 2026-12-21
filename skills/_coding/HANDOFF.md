@@ -7,7 +7,7 @@ person, or a later session. It is the single place the facts live, and it is the
 (`_coding/REPORT.md`), never this object rendered field by field.
 
 `T0` is the exception (`_coding/SIZING.md`): a one-skill, reversible,
-under-three-files change with one-sentence acceptance returns its one-line
+under-three-files change with one-sentence acceptance returns its short
 report and no handoff. It still names what was run and what was observed. `T0`
 drops the paperwork, never the evidence.
 

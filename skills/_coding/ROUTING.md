@@ -33,9 +33,9 @@ characterisation nets. Keeping a check does not create a second owner.
 `coding-test` owns standalone test work, broader coverage, and suite repair.
 Read-only skills may run checks, but their findings do not authorise edits.
 
-Not owned by this set: documentation and comments belong to whichever skill
-changes the code they describe, which deletes a copy rather than updating it.
-Anything else outside these twelve is said plainly, not absorbed by the nearest.
+Not owned by this set: documentation and comments belong to whichever skill changes the code they
+describe, which deletes a copy rather than updating it; one a garden or setup run finds standing is
+`coding-refactor`'s. Anything else is said plainly, not absorbed by the nearest.
 
 ## Disambiguation
 

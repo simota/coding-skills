@@ -50,12 +50,12 @@ comes.
 4. What is next: one line, or nothing if the answer is nothing
 
 A `T1` run with nothing unresolved reports lines 1 and 2; a `T2` adds line 4. A
-`T0` folds it all into line 1: status, sweep, residuals, and before/after and `hit`/`miss` where owed.
+`T0` says it in a sentence or two, no headings: status, sweep, residuals, and before/after and `hit`/`miss` where owed.
 
 ## Proportion
 
-The report is sized by the tier (`_coding/SIZING.md`): a `T0` is that one
-folded line; a `T1` adds the evidence line and what is unresolved; a `T2` adds
+The report is sized by the tier (`_coding/SIZING.md`): a `T0` is those
+sentences; a `T1` adds the evidence line and what is unresolved; a `T2` adds
 what is next and where the deliverable is. Trimming cuts content the reader
 already has, never the answer. Structure (a table, a list, a heading)
 is used when it lets the reader find a thing faster, not to make the same
