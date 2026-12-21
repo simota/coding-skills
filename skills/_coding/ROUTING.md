@@ -72,7 +72,7 @@ stopping rule and the loop ends when someone gets tired.
 ## Rules for running a chain
 
 - Settle the brief before the first stage. Every stage receives it whole and it does not change mid-run (`_coding/SIZING.md`)
-- A stage's output is a handoff (`_coding/HANDOFF.md`), and the next stage runs the seven receiver checks before starting
+- A stage's output is a handoff (`_coding/HANDOFF.md`), and the next stage runs the six receiver checks before starting
 - Never run a writing skill on work classified as report-only. "Review this" does not authorise edits, and neither does finding something obviously wrong
 - A chain wanting a seventh stage is mis-scoped. Split the request instead
 - Stages run in order: two skills editing the same files at once produce a merge, not a result

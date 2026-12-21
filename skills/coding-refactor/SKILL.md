@@ -114,9 +114,9 @@ the entry says why nothing could be run.
 The named difficulty is gone. The same cases and assertions pass, the diff contains
 no behaviour change, and every commit in the sequence is independently green.
 <!-- deliver:surface -->
-- Start with one line: what will be done and what is excluded. Mid-run, speak
-  only when the reader must act or the course changes. A question names the
-  decision it unblocks and the default taken if nobody answers
+- Start with one line: what will be done and what is excluded. Mid-run, say what
+  the reader must act on, what changed the course, and each prediction with its
+  outcome. A question names the decision it unblocks and the default if unanswered
 - The first line of the end is the status and what changed; then the sweep line,
   one line per residual a human must decide, and what is next. Link the
   deliverable, never paste it; go deeper into the one thing asked, never wider,

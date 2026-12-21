@@ -1,9 +1,9 @@
 <!-- coding:guidance -->
-# Passes — reading a diff one concern at a time
+# Passes — what a review of a diff has to cover
 
-Reading for everything at once finds whatever is most visible, which is
-formatting. Run separate passes; each is fast because it ignores everything the
-others handle.
+Each pass is a set of questions owed to every changed file, not a separate
+reading. A small diff can answer them all in one; a pass has run when each of its
+questions was asked of the whole diff.
 
 ## Pass 0 — shape
 
@@ -97,7 +97,7 @@ Short, mechanical, non-negotiable:
 
 ## Order and stopping
 
-Run 0, then 1, then 2 and 3, then 4 and 5. Stop and report early if pass 0
+Settle 0, then 1, then cover 2 to 5 in any order. Stop and report early if pass 0
 finds a shape problem, or if pass 1 finds a defect that will change the whole
 approach, since the rest of the review will be rewritten anyway.
 

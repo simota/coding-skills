@@ -19,20 +19,20 @@ paragraph, and it is the failure this file was added to stop.
 
 ## The moments a run speaks
 
-Four, and no others. Each owes something different, and **what is right at one moment is
+Four. Each owes something different, and **what is right at one moment is
 noise at the next.**
 
 | Moment | What it owes | Form |
 |---|---|---|
 | Start | What will be done and what is excluded, with the tier if it is not obvious | stated once, before work begins |
 | A question | The one decision that is blocked, and the default taken if nobody answers | one question, with its default |
-| Mid-run | A line when the reader must act (a divergence from what was agreed, a path found blocked, work that would grow the scope, a second prediction miss in one area) and when the run changes course | a line per event; tool calls are not replayed |
+| Mid-run | A line when the reader must act (a divergence from what was agreed, a path found blocked, work that would grow the scope, a second prediction miss in one area), when the run changes course, and each registered prediction with its outcome | a line per event, a prediction beside the command it is about; tool calls are not replayed |
 | End | The report below | the order below, sized by the proportion rule |
 
 **A tool call is already visible; what it changed is not.** "reading the
 tests" tells the reader nothing they can act on; "the handler is not where the
 bug is, moving to the parser" does. Say the second kind when it changes what
-the reader would do next, and nothing otherwise.
+the reader would do next.
 
 **A question is not a status update.** Ask when guessing wrong would be
 expensive to undo, ask one thing, and say what happens if the answer never

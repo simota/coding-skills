@@ -45,7 +45,7 @@ is. It produces understanding, never a diff.
 | The question is "what breaks if I change this" | [blast-radius](playbooks/blast-radius.md) |
 | The question is "why is it like this" | [history](reference/history.md): `-S` and `-G` search different axes, and `..`/`...` invert between `log` and `diff` |
 | Three searches returned nothing | The vocabulary is wrong. Find the entry point and read outward instead of guessing more names |
-| The answer looks obvious after one file | Confirm with a second, independent signal before reporting it |
+| The answer looks obvious after one file | Read the line and report it. Look further only where something in [search](playbooks/search.md) § What hides from grep applies |
 | Framework or generated code dominates the result | Exclude it by path and search again. Vendored code answers questions about the vendor |
 | A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
 
@@ -100,9 +100,9 @@ The one-sentence question has an answer anchored to specific lines, the
 confidence in it is stated, and the parts of the codebase that were not looked
 at are named.
 <!-- deliver:surface -->
-- Start with one line: what will be done and what is excluded. Mid-run, speak
-  only when the reader must act or the course changes. A question names the
-  decision it unblocks and the default taken if nobody answers
+- Start with one line: what will be done and what is excluded. Mid-run, say what
+  the reader must act on, what changed the course, and each prediction with its
+  outcome. A question names the decision it unblocks and the default if unanswered
 - The first line of the end is the status and what changed; then the sweep line,
   one line per residual a human must decide, and what is next. Link the
   deliverable, never paste it; go deeper into the one thing asked, never wider,

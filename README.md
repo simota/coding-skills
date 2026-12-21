@@ -24,7 +24,7 @@
 | [`skills/_coding/CONTRACT.md`](skills/_coding/CONTRACT.md) | Evidence grades, status, residual classes, the completion sweep |
 | [`skills/_coding/PREDICTION.md`](skills/_coding/PREDICTION.md) | The one line registered before a run; `hit` / `miss` / `void`; the stop rule |
 | [`skills/_coding/SIZING.md`](skills/_coding/SIZING.md) | How much ceremony a request is worth; when a dialogue is mandatory; the brief |
-| [`skills/_coding/HANDOFF.md`](skills/_coding/HANDOFF.md) | What passes between skills, and the seven checks the receiver runs |
+| [`skills/_coding/HANDOFF.md`](skills/_coding/HANDOFF.md) | What passes between skills, and the six checks the receiver runs |
 | [`skills/_coding/VALUES.md`](skills/_coding/VALUES.md) | The order that decides when two goods conflict, and the escape hatch |
 | [`skills/_coding/ROUTING.md`](skills/_coding/ROUTING.md) | **Guidance, not binding.** Read when the owner is unclear or the work spans several |
 | [`skills/_coding/REPORT.md`](skills/_coding/REPORT.md) | What a person reads: the moments a run speaks, the order at the end, proportion by tier, and why the handoff is the record |

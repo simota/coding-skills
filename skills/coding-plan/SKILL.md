@@ -83,7 +83,7 @@ claim about existing behaviour is anchored to `file:line` (evidence:
 (evidence: `executed`) or is declared unproved.
 
 - This skill holds `Write` but not `Edit`, so a residual inside an existing file
-  goes in the handoff's `open` and in the plan document, never as an in-place edit
+  goes in the handoff's `open` only, never as an in-place edit or a note in the plan
 - **`DONE` here**: decision made, grounds stated, exclusions named
 - **The report carries what is next at every tier, not only `T2`**: the first
   buildable step. The plan goes where the repo keeps design docs; with none,
@@ -116,9 +116,9 @@ One approach is chosen, its cost and what it forecloses are stated, the
 rejected options and the reason are recorded, the exclusions are explicit, and
 the first buildable step is small enough to start immediately.
 <!-- deliver:surface -->
-- Start with one line: what will be done and what is excluded. Mid-run, speak
-  only when the reader must act or the course changes. A question names the
-  decision it unblocks and the default taken if nobody answers
+- Start with one line: what will be done and what is excluded. Mid-run, say what
+  the reader must act on, what changed the course, and each prediction with its
+  outcome. A question names the decision it unblocks and the default if unanswered
 - The first line of the end is the status and what changed; then the sweep line,
   one line per residual a human must decide, and what is next. Link the
   deliverable, never paste it; go deeper into the one thing asked, never wider,

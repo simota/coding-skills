@@ -45,7 +45,7 @@ wrong does not change that.
 
 | Situation | How to proceed |
 |---|---|
-| Starting a review of any size | [passes](playbooks/passes.md). One concern per pass, correctness first |
+| Starting a review of any size | [passes](playbooks/passes.md). The passes are the coverage owed: shape first, then correctness, then the rest |
 | Deciding whether a finding is worth reporting | [severity](playbooks/severity.md) |
 | A finding spans places, an order, a disagreement, or a region | [visualise](playbooks/visualise.md), ASCII by default. The drawing carries the finding's certainty label (Confirmed / Likely / Question), never a better one. A reader who has to reassemble a finding will skim it |
 | It is style the codebase does not enforce, or just not how you would have written it | Drop it. Only a difference that is a defect, a risk, or a real cost is a finding. Taste presented as a defect is how reviews get ignored. A comment that restates the line under it is not taste. It is the code failing to say what it does, and it costs every later reader. Nor is a workaround, excuse, or caution left as a comment: the next agent to open the file copies it. The finding names the type, test, or lint rule that should carry it |
@@ -109,9 +109,9 @@ Every pass has run over the whole diff, each surviving finding carries a
 concrete failure and a location, the findings are ordered by consequence, and
 the review says plainly what it could not check.
 <!-- deliver:surface -->
-- Start with one line: what will be done and what is excluded. Mid-run, speak
-  only when the reader must act or the course changes. A question names the
-  decision it unblocks and the default taken if nobody answers
+- Start with one line: what will be done and what is excluded. Mid-run, say what
+  the reader must act on, what changed the course, and each prediction with its
+  outcome. A question names the decision it unblocks and the default if unanswered
 - The first line of the end is the status and what changed; then the sweep line,
   one line per residual a human must decide, and what is next. Link the
   deliverable, never paste it; go deeper into the one thing asked, never wider,
