@@ -35,12 +35,9 @@ In this domain, attack it here first:
 
 Treat the claim as refuted when: {refuted_when}
 
-Default to refuted=true when you are uncertain. A claim that cannot survive a
-hostile reading should not be relied on, and saying so costs one argument —
-whereas letting a false claim through costs whatever was built on it.
-
-If you cannot refute it, say refuted=false and state in `reason` what you checked
-and found solid. In `what_would_settle_it`, name the one observation that would
+Say refuted=true only when that condition holds, and name in `reason` what meets it.
+Otherwise say refuted=false and state in `reason` what you checked, what you found
+solid, and what you could not settle. In `what_would_settle_it`, name the one observation that would
 decide the matter either way.
 
 --- claim {cid}
