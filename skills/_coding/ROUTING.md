@@ -33,9 +33,9 @@ characterisation nets. Keeping a check does not create a second owner.
 `coding-test` owns standalone test work, broader coverage, and suite repair.
 Read-only skills may run checks, but their findings do not authorise edits.
 
-Not owned by this set: documentation and comments belong to whichever skill
-changes the code they describe, which deletes a copy rather than updating it.
-Anything else outside these twelve is said plainly, not absorbed by the nearest.
+Not owned by this set: documentation and comments belong to whichever skill changes the code they
+describe, which deletes a copy rather than updating it; one a garden or setup run finds standing is
+`coding-refactor`'s. Anything else is said plainly, not absorbed by the nearest.
 
 ## Disambiguation
 
@@ -72,7 +72,7 @@ stopping rule and the loop ends when someone gets tired.
 ## Rules for running a chain
 
 - Settle the brief before the first stage. Every stage receives it whole and it does not change mid-run (`_coding/SIZING.md`)
-- A stage's output is a handoff (`_coding/HANDOFF.md`), and the next stage runs the seven receiver checks before starting
+- A stage's output is a handoff (`_coding/HANDOFF.md`), and the next stage runs the six receiver checks before starting
 - Never run a writing skill on work classified as report-only. "Review this" does not authorise edits, and neither does finding something obviously wrong
 - A chain wanting a seventh stage is mis-scoped. Split the request instead
 - Stages run in order: two skills editing the same files at once produce a merge, not a result

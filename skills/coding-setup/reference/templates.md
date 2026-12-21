@@ -63,11 +63,11 @@ fi
 cat .verify/scope.log
 
 notes='\b(TODO|FIXME|XXX|HACK)\b'
-hedges='\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|temporary|temporarily|might|seems|etc\.)|たぶん|おそらく|とりあえず|一旦|暫定|後で|様子見|念のため|かも'
+hedges='\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|temporary|temporarily)\b|たぶん|おそらく|とりあえず|一旦|暫定|後で|様子見|念のため'
 comment='^[[:space:]]*(#|//|/\*|\*|--|<!--|;)|[[:space:]](#|//)[[:space:]]'
 pages='\.(md|mdx|rst|adoc)$'
 index='^((README|AGENTS|CLAUDE|REVIEW)\.md|docs/feature-map\.md|docs/plans/.*|\.github/.*|\.agents/.*|LICENSE.*)$'
-index+='|^(<other index pages of the host>)$'
+index+='|^(<other index pages, published docs and kept changelog of the host>)$'
 noise() {
   local path lines line status hit=0
   while IFS= read -r -d '' path; do
@@ -145,7 +145,7 @@ The budget is reported, never failed: [suite-cost](suite-cost.md) says why, and 
 - No existing test is deleted or skipped without a person agreeing
 - A type error or lint warning is fixed, never silenced
 - No comment in code, except a cited outside constraint (ticket, spec, upstream issue), a directive a tool reads, a licence or provenance header, or a test's oracle identifier. No `TODO`, `FIXME` or `#TODO(agent):` note and no hedge ("probably", "for now", "fix later") in code or docs. What a comment would excuse is fixed in the code; what is unfinished is reported, not written down
-- The codebase is the only documentation. A page outside the code is an index (paths, symbols, commands); one that describes behaviour, a design, usage or a decision is deleted, and the why goes in the commit. A plan is deleted once built, and no changelog file is written. `./scripts/verify.sh` fails on a page outside the index and on a note or hedge
+- The codebase is the only documentation. A page outside the code is an index (paths, symbols, commands); one that describes behaviour, a design, usage or a decision is deleted, and the why goes in the commit. A plan is deleted once built, and no changelog file is started. Documentation published to users and a changelog already kept are updated instead. `./scripts/verify.sh` fails on a page outside the index and on a note or hedge
 - <the host's own conventions that a linter does not hold>
 
 ## Verification

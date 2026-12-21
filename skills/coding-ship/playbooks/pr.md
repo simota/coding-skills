@@ -70,9 +70,9 @@ reads as complete, and the gap is discovered in production instead of in review.
 
 Different reader, different rules. A user does not care that a function was
 extracted. The notes are published where the reader looks (the release page,
-the tag), drawn from the commits; no changelog file is written into the tree,
-because it says a second time what the history says. Release tooling that
-reads one generates it from the commits.
+the tag), drawn from the commits; no changelog file is started,
+because it says a second time what the history says. A host that already keeps
+one gets its entry, in its format.
 
 - Group by what changed for the user: added, changed, fixed, removed
 - Write the effect, not the mechanism. "Exports no longer time out on

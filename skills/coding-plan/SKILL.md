@@ -26,12 +26,13 @@ reasoning, and at most a written plan. It does not implement.
   of these is fiction
 - **A plan is never `T0`**: a request that sizes `T0` has an obvious shape and goes
   to `coding-implement`, not through a plan
-- **The dialogue is mandatory here**, whatever the size of the change
+- **Open the dialogue on what reading leaves undetermined**: the shape, the
+  acceptance, a fixed constraint (`_coding/SIZING.md`). With none, plan without asking
 - Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
 <!-- deliver:sizing -->
 - Size it before the first write. `T0`: one skill owns it, reversible, under
-  three files, acceptance in one sentence: act and report in one line, the
-  evidence still required. Otherwise settle the brief first (`T1`), or route it
+  three files, acceptance in one sentence: act and report in a sentence or
+  two, the evidence still required. Otherwise settle the brief first (`T1`), or route it
   when two or more skills own parts of it (`T2`) (`_coding/SIZING.md`)
 - Ask before executing only when the deliverable's shape or its acceptance is
   not determined, a word carries no achievement condition ("improve", "clean
@@ -83,7 +84,7 @@ claim about existing behaviour is anchored to `file:line` (evidence:
 (evidence: `executed`) or is declared unproved.
 
 - This skill holds `Write` but not `Edit`, so a residual inside an existing file
-  goes in the handoff's `open` and in the plan document, never as an in-place edit
+  goes in the handoff's `open` only, never as an in-place edit or a note in the plan
 - **`DONE` here**: decision made, grounds stated, exclusions named
 - **The report carries what is next at every tier, not only `T2`**: the first
   buildable step. The plan goes where the repo keeps design docs; with none,
@@ -100,10 +101,11 @@ claim about existing behaviour is anchored to `file:line` (evidence:
   why; `asserted` never does. The unit is the file written to: each carries
   a grade or sits in the residuals as `UNVERIFIED`, and a file in neither is how
   an unverified change leaves
-- `status`: `DONE` (every criterion met, every file evidenced, zero
-  `UNVERIFIED`, `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
+- `status`: `DONE` (every criterion met, every file evidenced, where code
+  changed the full suite green or delegated to a required CI check, zero `UNVERIFIED`,
+  `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
 - Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`, in the
-  handoff's `open` (a `T0`: in its line) only, never a `TODO` or `fix later` note in the tree.
+  handoff's `open` (a `T0`: in its report) only, never a `TODO` or `fix later` note in the tree.
   What this run writes holds no page saying what the code says: a built plan, its sheet, a
   restated behaviour is deleted, the why goes in the commit. Never omit the sweep: no note
   or hedge ("probably", "for now", 「暫定」) in this run's diff, files written against files
@@ -116,9 +118,9 @@ One approach is chosen, its cost and what it forecloses are stated, the
 rejected options and the reason are recorded, the exclusions are explicit, and
 the first buildable step is small enough to start immediately.
 <!-- deliver:surface -->
-- Start with one line: what will be done and what is excluded. Mid-run, speak
-  only when the reader must act or the course changes. A question names the
-  decision it unblocks and the default taken if nobody answers
+- Start with one line: what will be done and what is excluded. Mid-run, say what
+  the reader must act on, what changed the course, and each prediction with its
+  outcome. A question names the decision it unblocks and the default if unanswered
 - The first line of the end is the status and what changed; then the sweep line,
   one line per residual a human must decide, and what is next. Link the
   deliverable, never paste it; go deeper into the one thing asked, never wider,

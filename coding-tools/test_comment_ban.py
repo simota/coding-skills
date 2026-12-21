@@ -116,8 +116,8 @@ TOOLS = ROOT / "coding-tools"
 CONFIG = [ROOT / "Makefile", TOOLS / "githooks" / "pre-commit", TOOLS / "ruff.toml",
           TOOLS / "requirements.txt", *sorted((ROOT / "coding-registry").glob("*.yaml")),
           *sorted((ROOT / ".github" / "workflows").glob("*.yml"))]
-HEDGE = re.compile(r"(?i)\b(probably|maybe|perhaps|hopefully|should work|for now|just in case|"
-                   r"might|seems?|etc)\b|たぶん|おそらく|とりあえず|一旦|暫定|様子見|念のため")
+HEDGE = re.compile(r"(?i)\b(probably|maybe|perhaps|hopefully|should work|for now|just in case)\b|"
+                   r"たぶん|おそらく|とりあえず|一旦|暫定|様子見|念のため")
 QUOTED = re.compile(r'"[^"]*"|“[^”]*”|「[^」]*」')
 
 

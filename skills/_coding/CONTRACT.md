@@ -29,7 +29,7 @@ unverified change leaves.**
 
 | Status | Condition |
 |---|---|
-| `DONE` | Every acceptance criterion met, every file evidenced by the checks that reach it, the full suite green or delegated to a required CI check that runs it on the pull request (named in the report, `regression: delegated to CI (<check>)`, and not a residual), and zero `UNVERIFIED`, `BLOCKED` or `DEFERRED` residuals |
+| `DONE` | Every acceptance criterion met, every file evidenced by the checks that reach it, where code changed the full suite green or delegated to a required CI check that runs it on the pull request (named in the report, `regression: delegated to CI (<check>)`, and not a residual), and zero `UNVERIFIED`, `BLOCKED` or `DEFERRED` residuals |
 | `PARTIAL` | Everything else that produced work. A single `UNVERIFIED`, `BLOCKED` or `DEFERRED` residual lands here |
 | `BLOCKED` | Could not proceed. Say what was tried and what stopped it |
 
@@ -39,7 +39,7 @@ document exists to prevent. Falling short is reported as falling short.
 ## Residuals
 
 Anything left behind is classified, and every residual is recorded in the
-handoff's `open` list (a `T0`, with no handoff, names it in its one line) with
+handoff's `open` list (a `T0`, with no handoff, names it in its report) with
 its class and the `file:line` it concerns, one per residual, not per file.
 
 **The tree carries no note about a residual**: no `TODO`, `FIXME`, `XXX`, `HACK`,
@@ -82,11 +82,10 @@ name; a caution (must be sorted, never null) into a type that cannot hold the
 bad value, a test that fails when it is ignored, or a lint rule. A workaround is
 fixed, or it is a residual in `open` and the tree says nothing about it.
 
-**What stays is stated, never hedged**: no "probably", "maybe", "should work",
-"for now", "fix later", "temporary", "just in case", "might", "seems", "etc.", 「たぶん」,
-「おそらく」, 「とりあえず」, 「一旦」, 「暫定」, 「後で」, 「様子見」, 「念のため」, 「〜かも」, 「など」. A sentence that needs
-one is a claim nobody checked: check it and state the result, or delete it and
-record it in `open` as `UNVERIFIED`.
+**What stays is stated, never hedged**: no "probably", "maybe", "should work", "for now", "fix
+later", "temporary", "just in case", 「たぶん」, 「おそらく」, 「とりあえず」, 「一旦」, 「暫定」, 「後で」, 「様子見」, 「念のため」. A
+sentence that needs one is a claim nobody checked: check it and state the result, or delete it and
+record it in `open` as `UNVERIFIED`. A stated possibility or an open-ended list is not one.
 
 **The codebase is the only documentation.** Names, types, tests, the commands
 that run them and the commit history say what the system does and why; no page
@@ -97,9 +96,10 @@ outside constraint into a comment citing its identifier (ticket, spec, upstream
 issue) at the line it binds. What remains outside the code is an index and
 nothing else: a path, a symbol or a command to run, with no sentence a reader
 could act on without opening the code it points to. A plan is deleted once the
-code says what it said. Never trimmed: a cited outside constraint, a directive a tool
-reads, a licence or provenance header, a test's oracle identifier. A reading
-pass over the files this run wrote binds those alone; a nearby workaround is not copied.
+code says what it said. Never trimmed: a cited outside constraint, a directive a tool reads, a
+licence or provenance header, a test's oracle identifier; nor documentation the host publishes to
+its users, or a changelog it already keeps: those are updated. A reading pass over the files this
+run wrote binds those alone; a nearby workaround is not copied.
 
 ## Boundary cases
 

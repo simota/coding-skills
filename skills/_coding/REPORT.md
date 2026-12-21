@@ -19,20 +19,20 @@ paragraph, and it is the failure this file was added to stop.
 
 ## The moments a run speaks
 
-Four, and no others. Each owes something different, and **what is right at one moment is
+Four. Each owes something different, and **what is right at one moment is
 noise at the next.**
 
 | Moment | What it owes | Form |
 |---|---|---|
 | Start | What will be done and what is excluded, with the tier if it is not obvious | stated once, before work begins |
 | A question | The one decision that is blocked, and the default taken if nobody answers | one question, with its default |
-| Mid-run | A line when the reader must act (a divergence from what was agreed, a path found blocked, work that would grow the scope, a second prediction miss in one area) and when the run changes course | a line per event; tool calls are not replayed |
+| Mid-run | A line when the reader must act (a divergence from what was agreed, a path found blocked, work that would grow the scope, a second prediction miss in one area), when the run changes course, and each registered prediction with its outcome | a line per event, a prediction beside the command it is about; tool calls are not replayed |
 | End | The report below | the order below, sized by the proportion rule |
 
 **A tool call is already visible; what it changed is not.** "reading the
 tests" tells the reader nothing they can act on; "the handler is not where the
 bug is, moving to the parser" does. Say the second kind when it changes what
-the reader would do next, and nothing otherwise.
+the reader would do next.
 
 **A question is not a status update.** Ask when guessing wrong would be
 expensive to undo, ask one thing, and say what happens if the answer never
@@ -50,12 +50,12 @@ comes.
 4. What is next: one line, or nothing if the answer is nothing
 
 A `T1` run with nothing unresolved reports lines 1 and 2; a `T2` adds line 4. A
-`T0` folds it all into line 1: status, sweep, residuals, and before/after and `hit`/`miss` where owed.
+`T0` says it in a sentence or two, no headings: status, sweep, residuals, and before/after and `hit`/`miss` where owed.
 
 ## Proportion
 
-The report is sized by the tier (`_coding/SIZING.md`): a `T0` is that one
-folded line; a `T1` adds the evidence line and what is unresolved; a `T2` adds
+The report is sized by the tier (`_coding/SIZING.md`): a `T0` is those
+sentences; a `T1` adds the evidence line and what is unresolved; a `T2` adds
 what is next and where the deliverable is. Trimming cuts content the reader
 already has, never the answer. Structure (a table, a list, a heading)
 is used when it lets the reader find a thing faster, not to make the same

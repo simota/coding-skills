@@ -9,7 +9,7 @@ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 
 The shape of the change as other people receive it: how it is divided into
 commits, what those commits say, the order things merge in, and what the PR
-or release notes tell a reader; the commits are the changelog, never a file. It moves code between commits and
+or release notes tell a reader; the commits are the changelog, and a file only where the host already keeps one. It moves code between commits and
 branches; it does not fix code to make a commit tidy.
 
 ## Before starting
@@ -26,8 +26,8 @@ branches; it does not fix code to make a commit tidy.
 - Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
 <!-- deliver:sizing -->
 - Size it before the first write. `T0`: one skill owns it, reversible, under
-  three files, acceptance in one sentence: act and report in one line, the
-  evidence still required. Otherwise settle the brief first (`T1`), or route it
+  three files, acceptance in one sentence: act and report in a sentence or
+  two, the evidence still required. Otherwise settle the brief first (`T1`), or route it
   when two or more skills own parts of it (`T2`) (`_coding/SIZING.md`)
 - Ask before executing only when the deliverable's shape or its acceptance is
   not determined, a word carries no achievement condition ("improve", "clean
@@ -91,10 +91,11 @@ passes (evidence: `executed`), and the diff was read hunk by hunk (evidence:
   why; `asserted` never does. The unit is the file written to: each carries
   a grade or sits in the residuals as `UNVERIFIED`, and a file in neither is how
   an unverified change leaves
-- `status`: `DONE` (every criterion met, every file evidenced, zero
-  `UNVERIFIED`, `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
+- `status`: `DONE` (every criterion met, every file evidenced, where code
+  changed the full suite green or delegated to a required CI check, zero `UNVERIFIED`,
+  `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
 - Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`, in the
-  handoff's `open` (a `T0`: in its line) only, never a `TODO` or `fix later` note in the tree.
+  handoff's `open` (a `T0`: in its report) only, never a `TODO` or `fix later` note in the tree.
   What this run writes holds no page saying what the code says: a built plan, its sheet, a
   restated behaviour is deleted, the why goes in the commit. Never omit the sweep: no note
   or hedge ("probably", "for now", 「暫定」) in this run's diff, files written against files
@@ -107,9 +108,9 @@ Every commit stands alone and is green, the messages say why, the description
 tells a reviewer what they cannot see in the diff, nothing left the machine
 without permission, and the residuals are visible to whoever picks this up next.
 <!-- deliver:surface -->
-- Start with one line: what will be done and what is excluded. Mid-run, speak
-  only when the reader must act or the course changes. A question names the
-  decision it unblocks and the default taken if nobody answers
+- Start with one line: what will be done and what is excluded. Mid-run, say what
+  the reader must act on, what changed the course, and each prediction with its
+  outcome. A question names the decision it unblocks and the default if unanswered
 - The first line of the end is the status and what changed; then the sweep line,
   one line per residual a human must decide, and what is next. Link the
   deliverable, never paste it; go deeper into the one thing asked, never wider,

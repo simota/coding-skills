@@ -12,12 +12,12 @@ Read top to bottom, take the first match.
 
 | Tier | All of these hold | What it costs |
 |---|---|---|
-| `T0` | One skill obviously owns it · reversible · fewer than three files · acceptance fits in one sentence | Act, report in one line. **No brief, no handoff** |
+| `T0` | One skill obviously owns it · reversible · fewer than three files · acceptance fits in one sentence | Act, report in a sentence or two. **No brief, no handoff** |
 | `T1` | One skill owns it, but a `T0` condition fails | Settle the brief, then run. Handoff on return |
 | `T2` | Two or more skills own parts of it, or the work spans phases | Route it: settle the brief once, run the chain, one report covers every stage |
 
 `T0` drops the paperwork. It never drops the evidence grades or the line about
-handing back when blocked; a one-line report still says what was run.
+handing back when blocked; a short report still says what was run.
 
 Finding mid-run that the tier was wrong means re-sizing and saying so, not
 finishing at the tier you started from. A `T0` that has reached its third file
@@ -27,8 +27,8 @@ is a `T1` that was mis-sized.
 
 Before executing, one of these makes the dialogue mandatory:
 
-- The shape of the deliverable is not uniquely determined by the request
-- The acceptance criteria do not fit in one sentence
+- The request, the code and the tests leave the deliverable's shape undetermined
+- They leave the acceptance criteria undetermined, however many there are
 - The request carries a word with no achievement condition: "improve",
   "optimise", "clean up", "make it robust", "modernise"
 - Doing it wrong would be expensive to undo: a migration, a public interface,
