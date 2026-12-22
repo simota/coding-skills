@@ -74,7 +74,7 @@ class Sweep(unittest.TestCase):
         for name, text, line in (("b.c", "/*\nTODO: validate\n*/\n", 2), ("t.ts", "f(); // FIXME\n", 1),
                                  ("n.py", "x=1#TODO\n", 1), ("y.yaml", "a: don't  # TODO\n", 1),
                                  ("q.sql", "select 1; -- HACK\n", 1), ("p.html", "<p>\n<!--\nTODO\n-->\n", 3),
-                                 ("Makefile", "all: # TODO\n", 1), ("k.unknown", "# TODO\n", 1)):
+                                 ("Makefile", "all: # TODO\n", 1), ("i.php", "$x = 1; # TODO\n", 1), ("k.unknown", "# TODO\n", 1)):
             with self.subTest(name=name):
                 self.assertEqual([hit.split(": ")[0] for hit in self.found(name, text)], [f"{name}:{line}"])
 

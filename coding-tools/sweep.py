@@ -20,8 +20,9 @@ MARKUP = r"<!--.*?(?:-->|\Z)"
 SYNTAX = (
     (r"\.pyi?", DOCSTRING + "|" + STRING, r"#[^\n]*"),
     (r"\.(?:[cm]?[jt]sx?|go)", STRING + r"|`(?:\\.|[^`\\])*`", rf"//[^\n]*|{BLOCK}"),
-    (r"\.(?:c|h|cc|cpp|cxx|hh|hpp|m|mm|java|kts?|cs|rs|swift|scala|dart|php|proto|scss|less)", STRING,
+    (r"\.(?:c|h|cc|cpp|cxx|hh|hpp|m|mm|java|kts?|cs|rs|swift|scala|dart|proto|scss|less)", STRING,
      rf"//[^\n]*|{BLOCK}"),
+    (r"\.php", STRING, rf"//[^\n]*|#(?!\[)[^\n]*|{BLOCK}"),
     (r"\.css", STRING, BLOCK),
     (r"\.(?:html?|xml|svg)", r"(?!)", MARKUP),
     (r"\.(?:vue|svelte)", STRING, rf"(?<!:)//[^\n]*|{BLOCK}|{MARKUP}"),
