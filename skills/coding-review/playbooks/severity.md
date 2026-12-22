@@ -66,10 +66,3 @@ everything below 7 stays out of the report.
 | A hot path | The loop, the query, and the allocation. Not the naming |
 | A prototype behind a flag | Shape and reversibility. Not polish |
 | A one-line fix | One-line review. A three-heading report on a three-line diff is noise |
-
-## Before sending
-
-- Every finding names a concrete failure or is explicitly a question
-- The most severe is first, and the report says plainly when nothing was found
-- Nothing pre-existing is presented as introduced by this change
-- Nothing was edited, because the review reports and does not fix

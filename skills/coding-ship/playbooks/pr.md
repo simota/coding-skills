@@ -57,15 +57,6 @@ one: it teaches the reader the headings are decorative.
 **The uncovered line is the important one.** A PR that lists only successes
 reads as complete, and the gap is discovered in production instead of in review.
 
-## Before opening
-
-- The body says something the diff does not
-- The risk and rollback are stated, especially for anything touching data
-- Verification names commands and results, including what was not covered
-- The diff holds no `TODO`, `FIXME` or `#TODO(agent):` note; every residual in `open` is named
-- No session URLs, agent metadata, or tool attribution anywhere in it
-- Permission to open it was given. A PR is a publish
-
 ## Release notes and changelogs
 
 Different reader, different rules. A user does not care that a function was

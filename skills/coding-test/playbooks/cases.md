@@ -76,10 +76,3 @@ Choose the cheapest level where the behaviour is actually observable:
 - A mock at the wrong level tests nothing. Mocking the database and asserting
   "save was called" checks the test's own wiring; the interesting failures are
   in the query and the schema
-
-## Before calling the cases chosen
-
-- The silent-failure case is written first
-- Every fixed bug in this area has a regression case
-- Each case was seen to fail for its stated reason
-- The behaviours deliberately left uncovered are named in the report

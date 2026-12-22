@@ -355,9 +355,13 @@ def v4_playbook_orphans():
     _flat("V4", "playbooks")
 
 
+def _page_dirs(parent: Path) -> list[Path]:
+    return sorted(p for p in parent.glob("*") if p.is_dir() and any(p.rglob("*.md")))
+
+
 def _flat(rule: str, kind: str) -> None:
     for d in SKILL_DIRS:
-        for sub in sorted(p for p in (d / kind).glob("*") if p.is_dir()):
+        for sub in _page_dirs(d / kind):
             fail(rule, f"{d.name}/{kind}/{sub.name}/ is a directory; {kind} pages sit directly "
                        f"in {kind}/, where the rules read them")
 
@@ -383,7 +387,7 @@ def _repo_markdown_lines() -> int:
 
 
 def v6_budgets():
-    for sub in sorted(p for p in (SKILLS_ROOT / SHARED).glob("*") if p.is_dir()):
+    for sub in _page_dirs(SKILLS_ROOT / SHARED):
         fail("V6", f"{SHARED}/{sub.name}/ is a directory; shared pages sit directly "
                    f"in {SHARED}/, where the rules read them")
     shared = _shared_pages()
@@ -706,11 +710,8 @@ OWN_DIRS = {Path(__file__).resolve().parent.name, "coding-registry"}
 def v24_rendered_tables():
     routing = read(SKILLS_ROOT / ROUTING_FILE)
     readme = read(ROOT / "README.md")
-    routing_rows = leading_code(routing)
     readme_rows = leading_code(readme, linked=True)
     for name in SKILLS:
-        if ("row", name) not in routing_rows:
-            fail("V24", f"{ROUTING_FILE} does not list {name}")
         if ("row", name) not in readme_rows:
             fail("V24", f"README.md does not list {name}")
     for doc, text in ((SKILLS_ROOT / ROUTING_FILE, routing), (ROOT / "README.md", readme)):

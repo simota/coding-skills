@@ -66,8 +66,5 @@ a refactoring candidate.
 
 ## Before starting the refactor itself
 
-- The net exists and was seen to be green
 - The net was seen to fail at least once: break something deliberately and
   confirm it trips. A net that cannot fail is not a net
-- The branches about to change are covered, not just the file
-- Where evidence is `inspected` only, the reason is written down

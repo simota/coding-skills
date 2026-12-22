@@ -381,6 +381,17 @@ class ValidatorBoundaries(unittest.TestCase):
         self.assertEqual(validate.read(path), "")
         self.assertTrue(any(f.startswith("V27:") for f in validate.FAILURES))
 
+    def test_a_directory_the_host_drops_is_not_a_page_directory(self):
+        for parent, rule in ((self.shared, validate.v6_budgets), (self.skill / "playbooks", validate.v4_playbook_orphans)):
+            with self.subTest(parent=parent.name):
+                (parent / ".claude" / ".cc-writes").mkdir(parents=True)
+                validate.FAILURES.clear()
+                rule()
+                self.assertFalse([f for f in validate.FAILURES if "is a directory" in f])
+                (parent / ".claude" / "note.md").write_text("x\n", encoding="utf-8")
+                rule()
+                self.assertTrue([f for f in validate.FAILURES if "is a directory" in f])
+
     def test_frontmatter_name_must_match_the_directory(self):
         for name_line in ("", "name: coding-other\n"):
             with self.subTest(name_line=name_line):
@@ -684,7 +695,7 @@ class ValidatorBoundaries(unittest.TestCase):
         row = f"| Skill | Owns |\n|---|---|\n| `{name}` | tests |\n"
         linked = f"| Skill | Owns |\n|---|---|\n| [`{name}`]({name}/SKILL.md) | tests |\n"
         prose = f"Hand it to `{name}` when the tests are thin.\n"
-        for routing, readme in ((prose, linked), (row, prose),
+        for routing, readme in ((row, prose),
                                 (row, f"| Skill | Owns |\n|---|---|\n| `other` | x |\n\n"
                                       f"See [`{name}`]({name}/SKILL.md).\n")):
             with self.subTest(routing=routing, readme=readme):
@@ -692,8 +703,9 @@ class ValidatorBoundaries(unittest.TestCase):
                 self.listings(routing, readme)
                 self.assert_fails(validate.v24_rendered_tables, "V24")
         validate.FAILURES.clear()
-        self.listings(row, linked)
-        self.assert_passes(validate.v24_rendered_tables)
+        for routing in (row, prose):
+            self.listings(routing, linked)
+            self.assert_passes(validate.v24_rendered_tables)
 
     def test_a_directory_the_set_owns_is_not_a_missing_skill(self):
         name = self.skill.name

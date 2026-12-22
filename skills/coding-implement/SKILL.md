@@ -26,19 +26,15 @@ adjacent work is defined in `registry/capabilities.yaml`.
   produces a second bug on top of the first
 - Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
 <!-- deliver:sizing -->
-- Size it before the first write. `T0`: one skill owns it, reversible, under
-  three files, acceptance in one sentence: act and report in a sentence or
-  two, the evidence still required. Otherwise settle the brief first (`T1`), or route it
-  when two or more skills own parts of it (`T2`) (`_coding/SIZING.md`)
-- Ask before executing only when the deliverable's shape or its acceptance is
-  not determined, a word carries no achievement condition ("improve", "clean
-  up"), a term has two meanings, or the work is expensive to undo: one question,
-  with the default taken if nobody answers. Reading to find out is not executing
+- Size it before the first write. `T0`: one skill owns it, reversible, under three
+  files, acceptance in one sentence: act, and report in a sentence or two. Else
+  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+- Ask first only when reading leaves the deliverable or its acceptance open, or the
+  work is expensive to undo: one question, with the default taken if nobody answers
 <!-- /deliver:sizing -->
 <!-- deliver:predict -->
-- Before running a check, write what it will show (a named test, an exit code,
-  a value at a path); after it, `hit`, `miss` or `void`. Two misses in a row in
-  one area: stop editing and read (`_coding/PREDICTION.md`)
+- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
 <!-- /deliver:predict -->
 
 ## Decide first
@@ -48,7 +44,6 @@ adjacent work is defined in `registry/capabilities.yaml`.
 
 | Situation | How to proceed |
 |---|---|
-| A similar implementation exists | Read it fully, then match its shape. Do not introduce a second idiom |
 | No precedent anywhere | Get the thinnest end-to-end path running first, then widen |
 | The change spans more than about three files | Split it into steps that each leave the tree green |
 | The code meets something you do not control: network, filesystem, another service, user input | [boundaries](playbooks/boundaries.md) |
@@ -76,14 +71,9 @@ adjacent work is defined in `registry/capabilities.yaml`.
   `--no-verify` to make a failure disappear. The failure is the information
 - Never: leave commented-out code, a stray debug print, or a `TODO`, `FIXME` or
   `#TODO(agent):` note. What is unfinished is a residual in `open`
-- Never: write a comment. Nine in ten excuse the code: a name that does not say
-  what, a workaround not fixed, a case not handled. Fix that and nothing is left
-  to say: a what becomes a name; a caution a type, a test, or a lint rule. What stays:
-  a cited outside constraint, a directive a tool reads, a licence or provenance header,
-  a test's oracle identifier (`_coding/CONTRACT.md`)
-- Never: leave a page saying what the code now says (a plan step just built, a
-  note on this behaviour). Delete the copy; the why goes in the commit. Documentation the
-  host publishes to its users is updated instead (`_coding/CONTRACT.md`)
+- Never: write a comment, except a cited outside constraint, a directive a tool reads, a
+  licence or provenance header, or a test's oracle identifier. What it would say becomes
+  a name, a type, a test or a lint rule, and what it would excuse is fixed (`_coding/CONTRACT.md`)
 
 ## Verify with
 
@@ -91,23 +81,14 @@ Confirm by running it: the test, the build, the request, the program (evidence:
 `executed`). Reading the diff back is `inspected` and supports completion only
 where nothing can be run, with the reason stated.
 
-- **Achievement requires every axis the brief agreed.** Judged on one oracle,
-  there is always an axis that can be declared satisfied
 <!-- deliver:report -->
-- Grade every claim: `executed` (it was run) supports completion;
-  `inspected` (read back) only where nothing could be run and the entry says
-  why; `asserted` never does. The unit is the file written to: each carries
-  a grade or sits in the residuals as `UNVERIFIED`, and a file in neither is how
-  an unverified change leaves
-- `status`: `DONE` (every criterion met, every file evidenced, where code
-  changed the full suite green or delegated to a required CI check, zero `UNVERIFIED`,
-  `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
-- Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`, in the
-  handoff's `open` (a `T0`: in its report) only, never a `TODO` or `fix later` note in the tree.
-  What this run writes holds no page saying what the code says: a built plan, its sheet, a
-  restated behaviour is deleted, the why goes in the commit. Never omit the sweep: no note
-  or hedge ("probably", "for now", 「暫定」) in this run's diff, files written against files
-  evidenced (`swept, 0 notes; 7 changed / 7 evidenced`); else not `DONE` (`_coding/CONTRACT.md`)
+- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+  file the run left. Fix each or report it as a residual, and report its last line
+- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+  and no page is written to say what the code says (`_coding/CONTRACT.md`)
 <!-- /deliver:report -->
 
 ## Done when
@@ -115,11 +96,8 @@ where nothing can be run, with the reason stated.
 Every acceptance criterion is met, the change has been observed working rather
 than reasoned about, and the sweep balances.
 <!-- deliver:surface -->
-- Start with one line: what will be done and what is excluded. Mid-run, say what
-  the reader must act on, what changed the course, and each prediction with its
-  outcome. A question names the decision it unblocks and the default if unanswered
-- The first line of the end is the status and what changed; then the sweep line,
-  one line per residual a human must decide, and what is next. Link the
-  deliverable, never paste it; go deeper into the one thing asked, never wider,
-  unless something would break or rests on a false premise (`_coding/REPORT.md`)
+- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+  reader must act on, a change of course, and each prediction with its outcome
+- Close with status and what changed, the sweep line, one line per residual a human must
+  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
 <!-- /deliver:surface -->

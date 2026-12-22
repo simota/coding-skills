@@ -6,26 +6,8 @@ A request with an obvious owner calls that skill directly. This is the fallback 
 **Boundaries are defined in `registry/capabilities.yaml`, not here and not in
 any skill's description.** Each entry carries what a skill does, what it does
 not (`not:`, with where that work goes instead), and the words that select it.
-Writing an exclusion into a description makes every skill added rewrite its
-neighbours; keeping it in one file makes an addition cost O(1). The table below
-is a reading of that file, not a second copy of it.
 
 ## Ownership
-
-| Skill | Owns | Writes code? |
-|---|---|---|
-| `coding-explore` | Where things are, how a path works, what a change would touch | No |
-| `coding-plan` | The shape before code exists: interfaces, data model, build order | No |
-| `coding-plan-review` | A written plan drawn in every view and attacked for design flaws before it is built | No |
-| `coding-implement` | Producing working code: features, endpoints, screens, logic | Yes |
-| `coding-debug` | Why something is broken: reproduced, root-caused, then fixed | Yes |
-| `coding-refactor` | Changing structure while behaviour stays identical | Yes |
-| `coding-test` | Test cases, coverage of behaviour, flaky repair, suite repair once the cause is known | Yes |
-| `coding-review` | Finding defects in a change before it lands | No |
-| `coding-ship` | Commit granularity, history shape, PR, changelog, release | History and release notes only |
-| `coding-toolbox` | The scripts a run wrote, kept in the host's `.agents/toolbox/` for the next agent to find, reuse and prune | Helper scripts only |
-| `coding-setup` | The host's ground for agents: its rules, feature map, verify script and gates, audited, laid and proved | Rules, scripts and CI only |
-| `coding-garden` | The tree's state before work starts, each finding routed to the skill that takes it | No |
 
 Who may write a test: `registry/capabilities.yaml` assigns checks of the
 current change to its writing skill, including retained regression cases and

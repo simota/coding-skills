@@ -69,10 +69,3 @@ These never fit in one step, whatever the plan says:
 
 Skipping a step here is not a shortcut; it is an outage with a delay on it.
 Each step is separately deployable and separately revertible.
-
-## Before calling the sequence planned
-
-- Step 1 produces something that runs today
-- Every step leaves the tree green
-- The irreversible steps are identified and placed as late as they can go
-- The step that would most likely reveal the plan is wrong is near the front

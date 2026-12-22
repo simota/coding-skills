@@ -40,29 +40,9 @@
 | [`coding-registry/slop.yaml`](coding-registry/slop.yaml) | The classes of slop, each with the check that decides it; rendered into review, read by implement |
 | [`coding-registry/delivered/`](coding-registry/delivered) | The blocks copied verbatim into each `SKILL.md` that owes them |
 
-## Reference pages
-
-| Reference | Answers |
-|---|---|
-| [`coding-explore/reference/history.md`](skills/coding-explore/reference/history.md) | `-S` vs `-G`, the `..`/`...` inversion between `log` and `diff`, blame that stops lying, finding deleted code |
-| [`coding-review/reference/diff-scoping.md`](skills/coding-review/reference/diff-scoping.md) | Getting the whole change set, and the commands that silently return a subset |
-| [`coding-review/reference/diagram-forms.md`](skills/coding-review/reference/diagram-forms.md) | The copy-paste ASCII form for each finding a reader would otherwise reassemble |
-| [`coding-review/reference/machine-authored.md`](skills/coding-review/reference/machine-authored.md) | The defect classes that concentrate in generated code, each with a runnable check |
-| [`coding-ship/reference/recovery.md`](skills/coding-ship/reference/recovery.md) | What git can undo, what nothing can, and the one command that makes the difference |
-| [`coding-setup/reference/templates.md`](skills/coding-setup/reference/templates.md) | A starting shape for the agent rules, the feature map, the verify script, the CI workflow, the pull request template and CODEOWNERS |
-| [`coding-test/reference/oracles.md`](skills/coding-test/reference/oracles.md) | Where an expected value may come from, and the shapes that assert nothing |
-
 ## Commands
 
 ```sh
 python3 -m pip install -r coding-tools/requirements.txt
-make check
-make drift
-make route
-make render
-make hooks
-make link
-make link CLAUDE_DIR=/path/to/project/.claude/skills
-make unlink
-make status
+make help
 ```

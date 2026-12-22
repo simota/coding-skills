@@ -100,9 +100,3 @@ Short, mechanical, non-negotiable:
 Settle 0, then 1, then cover 2 to 5 in any order. Stop and report early if pass 0
 finds a shape problem, or if pass 1 finds a defect that will change the whole
 approach, since the rest of the review will be rewritten anyway.
-
-## Before reporting
-
-- Every pass ran over every changed file, or the report says which did not
-- Each finding was re-checked against the source with the surrounding lines read
-- Findings are ordered by consequence, and the report says plainly if there are none
