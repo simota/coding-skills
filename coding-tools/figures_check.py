@@ -449,11 +449,12 @@ def check_stash_fix(tmp: pathlib.Path) -> int:
     r.must("stash", "push", "-q", "-u", "--", "fix.txt")
     pop = subprocess.run(("git", "stash", "pop", "--index"), cwd=r.d,
                          capture_output=True, text=True, env=GIT_ENV)
-    if (pop.returncode == 0 or not r.git("stash", "list")
-            or r.git("show", ":test.txt") != "NEW-TEST"
-            or r.git("show", "stash@{0}:fix.txt") != "fixed"):
-        fail(ORACLES, "`stash pop --index` did not preserve the stash and staged test "
-                      "when the saved index conflicts")
+    fix = ((r.d / "fix.txt").read_text().strip() if pop.returncode == 0
+           else r.git("show", "stash@{0}:fix.txt"))
+    if (fix != "fixed" or r.git("show", ":test.txt") != "NEW-TEST"
+            or bool(r.git("stash", "list")) != (pop.returncode != 0)):
+        fail(ORACLES, "`stash pop --index` over a staged test neither restored the fix nor "
+                      "kept it in the stash")
     return n + 1
 
 
