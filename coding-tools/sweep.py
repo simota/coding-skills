@@ -5,6 +5,7 @@ import argparse
 import os
 import pathlib
 import re
+import stat
 import subprocess
 import sys
 
@@ -66,10 +67,24 @@ def added(root: pathlib.Path, base: str, path: str) -> set[int]:
 
 def contents(root: pathlib.Path, path: str) -> str:
     target = root / path
-    if target.is_symlink() or not target.is_file():
+    try:
+        mode = target.lstat().st_mode
+    except (FileNotFoundError, NotADirectoryError):
+        return ""
+    if not stat.S_ISREG(mode):
         return ""
     raw = target.read_bytes()
     return "" if b"\0" in raw[:8192] else raw.decode("utf-8", "replace")
+
+
+def readable(root: pathlib.Path, paths: set[str]) -> tuple[dict[str, str], dict[str, str]]:
+    texts, unread = {}, {}
+    for path in paths:
+        try:
+            texts[path] = contents(root, path)
+        except OSError as error:
+            unread[path] = error.strerror
+    return texts, unread
 
 
 def prose(path: str, text: str) -> list[tuple[int, str]]:
@@ -95,8 +110,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="The completion sweep: every residual note or hedge this run added to a comment or a page, "
                     "and every file it wrote that carries no evidence.",
-        epilog="Exit 0: swept clean. Exit 1: a note, a hedge or an unevidenced file is listed. Exit 2: nothing was "
-               "swept (stderr says why). A quoted or backticked word is a mention, not a hedge.")
+        epilog="Exit 0: swept clean. Exit 1: a note, a hedge, an unevidenced file or a file that could not be "
+               "read is listed. Exit 2: nothing was swept (stderr says why). A quoted or backticked word is a "
+               "mention, not a hedge.")
     ap.add_argument("--base", default="HEAD", help="the commit the run started on (default HEAD)")
     ap.add_argument("--evidenced", nargs="*", default=[], metavar="PATH",
                     help="files a check that ran reached, relative to the repository root")
@@ -107,9 +123,10 @@ def main(argv: list[str] | None = None) -> int:
         base = git(root, "rev-parse", "--verify", "--end-of-options", f"{args.base}^{{tree}}").decode().strip()
         tracked, untracked = written(root, base)
         skipped = {os.path.normpath(p) for p in args.not_mine}
-        lines = {p: added(root, base, p) for p in tracked if p not in skipped}
-        lines |= {p: None for p in untracked if p not in skipped}
-        notes = [(path, number, word) for path in sorted(lines) for number, text in prose(path, contents(root, path))
+        texts, unread = readable(root, {*tracked, *untracked} - skipped)
+        lines = {p: added(root, base, p) for p in tracked if p in texts}
+        lines |= {p: None for p in untracked if p in texts}
+        notes = [(path, number, word) for path in sorted(lines) for number, text in prose(path, texts[path])
                  if (lines[path] is None or number in lines[path]) and (word := noted(text))]
     except (OSError, Unswept) as error:
         print(f"sweep: not run: {error}", file=sys.stderr)
@@ -120,10 +137,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{path}:{number}: {word}")
     for path in bare:
         print(f"{path}: no evidence")
-    for path in sorted(evidenced - set(lines)):
+    for path in sorted(unread):
+        print(f"{path}: not read: {unread[path]}")
+    for path in sorted(evidenced - set(lines) - set(unread)):
         print(f"{path}: named as evidenced, not written since the base")
-    print(f"swept, {len(notes)} notes; {len(lines)} changed / {len(lines) - len(bare)} evidenced")
-    return 1 if notes or bare else 0
+    extent = f"swept in part, {len(unread)} not read; in the rest" if unread else "swept"
+    print(f"{extent}, {len(notes)} notes; {len(lines)} changed / {len(lines) - len(bare)} evidenced")
+    return 1 if notes or bare or unread else 0
 
 
 if __name__ == "__main__":

@@ -66,6 +66,7 @@ reads only what this run added, and ends in the line the report carries:
 
 **A non-zero exit is not `DONE`.** A note it lists is removed, and what it said, if it was a
 residual, goes in `open`; a file it lists without evidence is checked, or goes in `open` as `UNVERIFIED`.
+A file it lists as not read goes in `open` as `UNVERIFIED`, or in `--not-mine` if it was already so at the start.
 
 ## Comments and documents — the codebase is the only documentation
 
