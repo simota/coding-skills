@@ -806,7 +806,15 @@ class Round4(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertNotIn("INJECTED", r.stdout)
 
-    @unittest.skipUnless(pathlib.Path("/proc/self/stat").exists(), "reads /proc")
+    def running(self, pid: int) -> bool:
+        try:
+            os.kill(pid, 0)
+            return pathlib.Path(f"/proc/{pid}/stat").read_text().split()[2] != "Z"
+        except ProcessLookupError:
+            return False
+        except FileNotFoundError:
+            return not pathlib.Path("/proc/self/stat").exists()
+
     def test_a_timeout_stops_what_the_engine_started(self):
         with tempfile.TemporaryDirectory() as tmp:
             pidfile = pathlib.Path(tmp) / "pid"
@@ -816,11 +824,11 @@ class Round4(unittest.TestCase):
             with mock.patch.object(engine, "TIMEOUT", 2), \
                     self.assertRaisesRegex(engine.EngineError, "did not answer"):
                 engine._spawn("x", [sys.executable, "-c", child])
-            try:
-                state = pathlib.Path(f"/proc/{pidfile.read_text()}/stat").read_text().split()[2]
-            except (FileNotFoundError, ProcessLookupError):
-                state = "gone"
-            self.assertIn(state, ("gone", "Z"), "the engine's own child outlived the timeout")
+            pid = int(pidfile.read_text())
+            deadline = time.monotonic() + 10
+            while self.running(pid) and time.monotonic() < deadline:
+                time.sleep(0.02)
+            self.assertFalse(self.running(pid), "the engine's own child outlived the timeout")
 
     def test_a_timeout_returns_when_something_outside_the_group_holds_the_pipe(self):
         child = ("import os, time\n"
