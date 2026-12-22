@@ -3,7 +3,7 @@ prefix: coding-
 shared_dir: _coding
 
 skills_dir: skills
-platform_dirs: [.git, .github, .claude, skills]
+platform_dirs: [.git, .github, .claude, .verify, skills]
 
 limits:
   skill_md_lines: 156

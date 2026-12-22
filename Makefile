@@ -5,8 +5,9 @@ override AGY_DIR := $(if $(filter undefined,$(origin AGY_DIR)),$(value HOME)/.ge
 override FORCE := $(value FORCE)
 override CLAIMS := $(value CLAIMS)
 override RUNNING := $(value RUNNING)
+override ONLY := $(value ONLY)
 
-export REPO CLAUDE_DIR CODEX_DIR AGY_DIR FORCE CLAIMS RUNNING
+export REPO CLAUDE_DIR CODEX_DIR AGY_DIR FORCE CLAIMS RUNNING ONLY
 
 HOST_DIRS  := "$$CLAUDE_DIR" "$$CODEX_DIR" "$$AGY_DIR"
 
@@ -15,7 +16,8 @@ HOST_DIRS  := "$$CLAUDE_DIR" "$$CODEX_DIR" "$$AGY_DIR"
 .PHONY: help check deps lint validate test figures drift engines refute route render hooks link unlink status
 
 help:
-	@echo "make check     deps + lint + validate + test + figures + render drift (what CI runs)"
+	@echo "make check     every check side by side, each outcome recorded in .verify/result.json (what CI runs)"
+	@echo "make check ONLY=\"validate drift\"   those checks alone, reported as PARTIAL"
 	@echo "make deps      fail unless each pinned package is installed at its pinned version"
 	@echo "make lint      ruff over the tools, with the rules in coding-tools/ruff.toml"
 	@echo "make validate  static rules over the corpus"
@@ -31,7 +33,8 @@ help:
 	@echo "make unlink    remove those symlinks (FORCE=1: dangling ones too)"
 	@echo "make status    show what is linked"
 
-check: deps lint validate test figures drift
+check:
+	@python3 coding-tools/check.py $$ONLY
 
 deps:
 	@python3 coding-tools/pins.py

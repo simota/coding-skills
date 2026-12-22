@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import concurrent.futures
+import os
 import re
 import shutil
 import subprocess
@@ -21,7 +23,7 @@ def run(root: Path) -> subprocess.CompletedProcess[str]:
 
 def copy_repository(root: Path, destination: Path) -> None:
     temporary = destination.parent.resolve()
-    usual = shutil.ignore_patterns(".git", "__pycache__")
+    usual = shutil.ignore_patterns(".git", "__pycache__", ".verify")
 
     def ignore(directory, names):
         skipped = set(usual(directory, names))
@@ -585,6 +587,19 @@ def _(r): sub(r / f"{S}coding-test/playbooks/cases.md", "## ",
               "status: DONE  # DONE | PARTIAL; class: BLOCKED | WONTFIX\n\n## ")
 
 
+def silence(rule: str, mutate) -> str:
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "repo"
+        copy_repository(ROOT, copy)
+        mutate(copy)
+        result = run(copy)
+    out = result.stdout + result.stderr
+    if result.returncode != 1 or "Traceback (most recent call last):" in out or validate.CRASHED in out \
+            or not re.search(rf"^\s*{rule.split('-')[0]}: ", out, re.M):
+        return f"  {rule} did not report a clean validation failure (exit {result.returncode})\n{out}"
+    return ""
+
+
 def main() -> int:
     first = run(ROOT)
     baseline = first.stdout + first.stderr
@@ -592,20 +607,11 @@ def main() -> int:
         print("the working tree is already failing; fix that first:\n" + baseline)
         return 1
 
-    bad: list[str] = []
-    for rule, mutate in CASES.items():
-        with tempfile.TemporaryDirectory() as tmp:
-            copy = Path(tmp) / "repo"
-            copy_repository(ROOT, copy)
-            mutate(copy)
-            result = run(copy)
-            out = result.stdout + result.stderr
-            expect = rule.split("-")[0]
-            if result.returncode != 1 or "Traceback (most recent call last):" in out \
-                    or validate.CRASHED in out \
-                    or not re.search(rf"^\s*{expect}: ", out, re.M):
-                bad.append(rule)
-                print(f"  {rule} did not report a clean validation failure (exit {result.returncode})\n{out}")
+    with concurrent.futures.ThreadPoolExecutor(max(2, min(4, (os.cpu_count() or 2) // 2))) as pool:
+        silent = dict(zip(CASES, pool.map(silence, CASES, CASES.values())))
+    bad = [rule for rule, said in silent.items() if said]
+    for rule in bad:
+        print(silent[rule])
 
     print(f"{len(CASES)} rules exercised, {len(bad)} silent")
     if bad:
