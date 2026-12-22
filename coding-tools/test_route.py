@@ -72,7 +72,7 @@ class Lay(unittest.TestCase):
                 self.assertFalse((project / ".claude" / "skills" / name).is_symlink())
             for entry in (project / ".claude").rglob("*"):
                 if entry.is_symlink():
-                    self.assertTrue(entry.resolve(strict=True).is_relative_to(project))
+                    self.assertTrue(entry.resolve(strict=True).is_relative_to(project.resolve()))
             self.assertFalse((project / ".claude" / "coding-registry" / "fixtures.yaml").exists())
             history = subprocess.run(["git", "-C", str(project), "rev-list", "--all", "--count"],
                                      capture_output=True, text=True, check=True).stdout.strip()
@@ -80,6 +80,15 @@ class Lay(unittest.TestCase):
             status = subprocess.run(["git", "-C", str(project), "status", "--porcelain"],
                                     capture_output=True, text=True, check=True).stdout
             self.assertEqual(status, "")
+
+    def test_a_project_reached_through_a_symlink_is_laid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            real = pathlib.Path(tmp) / "real"
+            real.mkdir()
+            alias = pathlib.Path(tmp) / "alias"
+            alias.symlink_to(real)
+            route.lay(alias, route.SKILLS)
+            self.assertTrue((real / ".claude" / "skills" / "coding-debug" / "refute.py").exists())
 
 
 class Rule(unittest.TestCase):
@@ -170,10 +179,10 @@ class Process(unittest.TestCase):
         self.addCleanup(self.env.stop)
 
     def test_timeout_retains_partial_logs(self):
-        self.stub.write_text("#!/bin/sh\nprintf 'partial\\n'\nprintf 'diagnostic\\n' >&2\nsleep 5\n")
+        self.stub.write_text("#!/bin/sh\nprintf 'partial\\n'\nprintf 'diagnostic\\n' >&2\nsleep 30\n")
         self.stub.chmod(0o755)
         records = self.root / "records"
-        result = route.ask(self.root, "task", None, 0.05, records)
+        result = route.ask(self.root, "task", None, 3, records)
         self.assertFalse(result["runtime_valid"])
         self.assertTrue(result["timed_out"])
         self.assertEqual((records / "stdout.jsonl").read_bytes(), b"partial\n")

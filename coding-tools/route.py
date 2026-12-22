@@ -76,6 +76,7 @@ def verdict(expect: str, picks: list[str]) -> bool:
 
 
 def lay(project: pathlib.Path, skills: pathlib.Path) -> None:
+    project = project.resolve()
     for name, text in PROJECT.items():
         path = project / name
         path.parent.mkdir(parents=True, exist_ok=True)
