@@ -381,6 +381,17 @@ class ValidatorBoundaries(unittest.TestCase):
         self.assertEqual(validate.read(path), "")
         self.assertTrue(any(f.startswith("V27:") for f in validate.FAILURES))
 
+    def test_a_directory_the_host_drops_is_not_a_page_directory(self):
+        for parent, rule in ((self.shared, validate.v6_budgets), (self.skill / "playbooks", validate.v4_playbook_orphans)):
+            with self.subTest(parent=parent.name):
+                (parent / ".claude" / ".cc-writes").mkdir(parents=True)
+                validate.FAILURES.clear()
+                rule()
+                self.assertFalse([f for f in validate.FAILURES if "is a directory" in f])
+                (parent / ".claude" / "note.md").write_text("x\n", encoding="utf-8")
+                rule()
+                self.assertTrue([f for f in validate.FAILURES if "is a directory" in f])
+
     def test_frontmatter_name_must_match_the_directory(self):
         for name_line in ("", "name: coding-other\n"):
             with self.subTest(name_line=name_line):
