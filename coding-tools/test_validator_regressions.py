@@ -695,7 +695,7 @@ class ValidatorBoundaries(unittest.TestCase):
         row = f"| Skill | Owns |\n|---|---|\n| `{name}` | tests |\n"
         linked = f"| Skill | Owns |\n|---|---|\n| [`{name}`]({name}/SKILL.md) | tests |\n"
         prose = f"Hand it to `{name}` when the tests are thin.\n"
-        for routing, readme in ((prose, linked), (row, prose),
+        for routing, readme in ((row, prose),
                                 (row, f"| Skill | Owns |\n|---|---|\n| `other` | x |\n\n"
                                       f"See [`{name}`]({name}/SKILL.md).\n")):
             with self.subTest(routing=routing, readme=readme):
@@ -703,8 +703,9 @@ class ValidatorBoundaries(unittest.TestCase):
                 self.listings(routing, readme)
                 self.assert_fails(validate.v24_rendered_tables, "V24")
         validate.FAILURES.clear()
-        self.listings(row, linked)
-        self.assert_passes(validate.v24_rendered_tables)
+        for routing in (row, prose):
+            self.listings(routing, linked)
+            self.assert_passes(validate.v24_rendered_tables)
 
     def test_a_directory_the_set_owns_is_not_a_missing_skill(self):
         name = self.skill.name

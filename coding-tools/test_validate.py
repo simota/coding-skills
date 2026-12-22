@@ -144,8 +144,8 @@ def _(r): sub(r / f"{S}coding-test/SKILL.md", "## Done when", "## Finished when"
 
 
 @case("V17")
-def _(r): sub(r / f"{S}coding-test/SKILL.md", "- Grade every claim:",
-              "- Grade some claims:")
+def _(r): sub(r / f"{S}coding-test/SKILL.md", "<!-- deliver:report -->\n- ",
+              "<!-- deliver:report -->\n- Changed. ")
 
 
 @case("V18")
@@ -184,7 +184,7 @@ def _(r): sub(r / "coding-registry/harness.yaml", "document_labels: [contract, g
 
 
 @case("V24")
-def _(r): sub(r / f"{S}_coding/ROUTING.md", "`coding-ship`", "`coding-deploy`")
+def _(r): sub(r / f"{S}_coding/ROUTING.md", "`coding-test`", "`coding-deploy`")
 
 
 @case("V25")

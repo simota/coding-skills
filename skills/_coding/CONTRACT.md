@@ -58,19 +58,14 @@ Absorbing an `OUT-OF-SCOPE` problem is how a two-file change becomes a twenty-fi
 
 ## The completion sweep — never omitted
 
-Before reporting, run both halves and state both results:
+Run the skill's `sweep.py` (`--help`) with `--base` at the commit the run started on
+(after a rebase or merge onto a moved base: the commit the move made), `--not-mine` for
+what was dirty at the start, and `--evidenced` for each file a check that ran reached. It
+reads only what this run added, and ends in the line the report carries:
+`swept, 0 notes; 7 changed / 7 evidenced`.
 
-1. Noise introduced by this run. Scan what changed since it began:
-   `git diff <the commit it started on>` (across a rebase or merge onto a moved base: up to the move, then from the commit the move made, plus what resolving its conflicts wrote) and the untracked files, less what was
-   dirty at the start. Never the whole tree: what the base brought is not this run's. Every
-   residual note (§ Residuals) and every hedge (§ Comments and documents) there is removed
-   before the report; its content, if it was a residual, goes in `open`
-2. Coverage: diff the files actually written against the files carrying
-   evidence
-
-Report it in one line: `swept, 0 notes; 7 changed / 7 evidenced`. **While the diff
-holds a note or a hedge, or the two file sets differ, the status is not `DONE`**:
-a file written with no evidence is an unverified change leaving.
+**A non-zero exit is not `DONE`.** A note it lists is removed, and what it said, if it was a
+residual, goes in `open`; a file it lists without evidence is checked, or goes in `open` as `UNVERIFIED`.
 
 ## Comments and documents — the codebase is the only documentation
 
@@ -82,10 +77,9 @@ name; a caution (must be sorted, never null) into a type that cannot hold the
 bad value, a test that fails when it is ignored, or a lint rule. A workaround is
 fixed, or it is a residual in `open` and the tree says nothing about it.
 
-**What stays is stated, never hedged**: no "probably", "maybe", "should work", "for now", "fix
-later", "temporary", "just in case", 「たぶん」, 「おそらく」, 「とりあえず」, 「一旦」, 「暫定」, 「後で」, 「様子見」, 「念のため」. A
-sentence that needs one is a claim nobody checked: check it and state the result, or delete it and
-record it in `open` as `UNVERIFIED`. A stated possibility or an open-ended list is not one.
+**What stays is stated, never hedged.** A sentence that needs a "probably" or a "for now" is a
+claim nobody checked: check it and state the result, or delete it and record it in `open` as
+`UNVERIFIED`. A stated possibility or an open-ended list is not one.
 
 **The codebase is the only documentation.** Names, types, tests, the commands
 that run them and the commit history say what the system does and why; no page

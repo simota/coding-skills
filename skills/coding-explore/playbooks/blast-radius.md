@@ -53,11 +53,3 @@ The run is `PARTIAL` when the question cannot be answered without one of them.
    crossing a boundary is not a code change alone. It needs an order: write the
    new path, migrate, then remove the old one. Say so, and let the human decide,
    rather than estimating it as a number of files
-
-## Before reporting
-
-- Both sweeps ran, and the horizontal one is stated even when it found
-  nothing
-- The count distinguishes confirmed call sites from name matches
-- Every layer grep cannot reach was considered, and the present ones are listed
-- The classification comes with the one thing that would most likely be missed

@@ -55,10 +55,3 @@ The end state is a case that:
 - Names the expected behaviour in its assertion, not just the current one
 
 Keep it with the fix; the fix is not verifiable without it.
-
-## Before moving on to diagnosis
-
-- The failure is triggered on demand and twice in a row
-- The failing output is quoted, not summarised
-- The environment facts that mattered are written down
-- The reproduction is small enough to run repeatedly without cost

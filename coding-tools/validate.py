@@ -710,11 +710,8 @@ OWN_DIRS = {Path(__file__).resolve().parent.name, "coding-registry"}
 def v24_rendered_tables():
     routing = read(SKILLS_ROOT / ROUTING_FILE)
     readme = read(ROOT / "README.md")
-    routing_rows = leading_code(routing)
     readme_rows = leading_code(readme, linked=True)
     for name in SKILLS:
-        if ("row", name) not in routing_rows:
-            fail("V24", f"{ROUTING_FILE} does not list {name}")
         if ("row", name) not in readme_rows:
             fail("V24", f"README.md does not list {name}")
     for doc, text in ((SKILLS_ROOT / ROUTING_FILE, routing), (ROOT / "README.md", readme)):

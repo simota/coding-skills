@@ -47,10 +47,3 @@ Any of these means a name search will under-report, and the report must say so:
 For each of these that applies, either find the registry and enumerate it, or
 name the hole in the report's coverage boundary. The run is `PARTIAL` if the
 answer depends on what is behind it.
-
-## Before reporting
-
-- Every claim has a `file:line`
-- Every "called from" was read, not just matched
-- The dynamic-dispatch list above was checked, and any hits declared
-- The directories you never searched are named

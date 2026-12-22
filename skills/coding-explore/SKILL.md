@@ -23,14 +23,11 @@ is. It produces understanding, never a diff.
   settle the brief, then order the passes
 - Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
 <!-- deliver:sizing -->
-- Size it before the first write. `T0`: one skill owns it, reversible, under
-  three files, acceptance in one sentence: act and report in a sentence or
-  two, the evidence still required. Otherwise settle the brief first (`T1`), or route it
-  when two or more skills own parts of it (`T2`) (`_coding/SIZING.md`)
-- Ask before executing only when the deliverable's shape or its acceptance is
-  not determined, a word carries no achievement condition ("improve", "clean
-  up"), a term has two meanings, or the work is expensive to undo: one question,
-  with the default taken if nobody answers. Reading to find out is not executing
+- Size it before the first write. `T0`: one skill owns it, reversible, under three
+  files, acceptance in one sentence: act, and report in a sentence or two. Else
+  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+- Ask first only when reading leaves the deliverable or its acceptance open, or the
+  work is expensive to undo: one question, with the default taken if nobody answers
 <!-- /deliver:sizing -->
 
 ## Decide first
@@ -74,25 +71,14 @@ runtime behaviour is `executed`: the test, the script, or the program was run.
 
 - This skill holds no `Edit`/`Write`, so residuals go in the handoff's `open`
   with the `file:line` each concerns, never as a write
-- **`DONE` here**: the question answered, every claim anchored to a path,
-  confidence stated, unexamined areas named
-- Writing nothing, the sweep reads `0 changed / 0 evidenced`; the `file:line`s
-  the answer cites are its anchors, each `inspected` (read-only) or `executed` where run
 <!-- deliver:report -->
-- Grade every claim: `executed` (it was run) supports completion;
-  `inspected` (read back) only where nothing could be run and the entry says
-  why; `asserted` never does. The unit is the file written to: each carries
-  a grade or sits in the residuals as `UNVERIFIED`, and a file in neither is how
-  an unverified change leaves
-- `status`: `DONE` (every criterion met, every file evidenced, where code
-  changed the full suite green or delegated to a required CI check, zero `UNVERIFIED`,
-  `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
-- Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`, in the
-  handoff's `open` (a `T0`: in its report) only, never a `TODO` or `fix later` note in the tree.
-  What this run writes holds no page saying what the code says: a built plan, its sheet, a
-  restated behaviour is deleted, the why goes in the commit. Never omit the sweep: no note
-  or hedge ("probably", "for now", 「暫定」) in this run's diff, files written against files
-  evidenced (`swept, 0 notes; 7 changed / 7 evidenced`); else not `DONE` (`_coding/CONTRACT.md`)
+- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+  file the run left. Fix each or report it as a residual, and report its last line
+- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+  and no page is written to say what the code says (`_coding/CONTRACT.md`)
 <!-- /deliver:report -->
 
 ## Done when
@@ -101,11 +87,8 @@ The one-sentence question has an answer anchored to specific lines, the
 confidence in it is stated, and the parts of the codebase that were not looked
 at are named.
 <!-- deliver:surface -->
-- Start with one line: what will be done and what is excluded. Mid-run, say what
-  the reader must act on, what changed the course, and each prediction with its
-  outcome. A question names the decision it unblocks and the default if unanswered
-- The first line of the end is the status and what changed; then the sweep line,
-  one line per residual a human must decide, and what is next. Link the
-  deliverable, never paste it; go deeper into the one thing asked, never wider,
-  unless something would break or rests on a false premise (`_coding/REPORT.md`)
+- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+  reader must act on, a change of course, and each prediction with its outcome
+- Close with status and what changed, the sweep line, one line per residual a human must
+  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
 <!-- /deliver:surface -->

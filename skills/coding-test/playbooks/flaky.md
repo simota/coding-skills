@@ -57,11 +57,3 @@ test" destroys it.
 4. Anything unfixable in this run is quarantined, with an `UNVERIFIED` entry in
    `open` naming what is no longer covered, and it counts as
    `PARTIAL`. A skipped test is not a passing test
-
-## Before calling a flake fixed
-
-- The flake was reproduced deliberately, not just observed
-- The cause is stated as a mechanism, not "timing"
-- The fix removes the nondeterminism rather than tolerating it
-- It ran many times (100+, or the suite's convention) without failing
-- No sleep was lengthened, no retry added, nothing skipped

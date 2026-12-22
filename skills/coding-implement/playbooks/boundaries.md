@@ -81,11 +81,3 @@ opened. That is not re-validation; it is the only check that knows the context.
 - Log identifiers, not payloads. A payload log is a data breach on a slow timer
 - Anything leaving the machine (a request, an upload, a publish) is a
   permission question first and a code question second
-
-## Before calling a boundary done
-
-- The real contract was read or the real call was made once
-- Timeout, retry, and idempotency were each decided, and the decisions are visible in the code
-- Failures are caught narrowly, and what the caller sees is deliberate
-- Validation happens at the entrance once; every query, command, path and markup sink defends itself regardless
-- The failure path was actually exercised: unplugged, timed out, or fed a malformed response

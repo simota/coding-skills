@@ -23,19 +23,15 @@ removes it, with the failing case that proves the diagnosis.
   spanning modules, is not
 - Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
 <!-- deliver:sizing -->
-- Size it before the first write. `T0`: one skill owns it, reversible, under
-  three files, acceptance in one sentence: act and report in a sentence or
-  two, the evidence still required. Otherwise settle the brief first (`T1`), or route it
-  when two or more skills own parts of it (`T2`) (`_coding/SIZING.md`)
-- Ask before executing only when the deliverable's shape or its acceptance is
-  not determined, a word carries no achievement condition ("improve", "clean
-  up"), a term has two meanings, or the work is expensive to undo: one question,
-  with the default taken if nobody answers. Reading to find out is not executing
+- Size it before the first write. `T0`: one skill owns it, reversible, under three
+  files, acceptance in one sentence: act, and report in a sentence or two. Else
+  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+- Ask first only when reading leaves the deliverable or its acceptance open, or the
+  work is expensive to undo: one question, with the default taken if nobody answers
 <!-- /deliver:sizing -->
 <!-- deliver:predict -->
-- Before running a check, write what it will show (a named test, an exit code,
-  a value at a path); after it, `hit`, `miss` or `void`. Two misses in a row in
-  one area: stop editing and read (`_coding/PREDICTION.md`)
+- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
 <!-- /deliver:predict -->
 
 ## Decide first
@@ -60,12 +56,6 @@ removes it, with the failing case that proves the diagnosis.
 
 - Always: prove the cause before fixing: the mechanism from input to wrong
   output, stated in one sentence and demonstrated
-- Always: change one thing at a time, and observe after each change
-- Always: after the fix, confirm the original reproduction now passes and
-  that it failed before the fix. A fix never seen to change a failing result is
-  a guess with better formatting
-- Always: check whether the same cause exists elsewhere in the codebase. The
-  copied pattern is the reason a fix does not take
 - Never: fix a symptom you cannot explain. A change that makes the failure
   disappear without a mechanism has moved it, not removed it
 - Never: change a test to match broken behaviour, delete a failing assertion, or
@@ -83,26 +73,17 @@ The reproduction is the oracle: it failed before, it passes after, and both were
 observed in the same session (evidence: `executed`). Anything else about the
 cause is a hypothesis.
 
-- **`DONE` here**: cause proved, fix verified, the same cause searched for
-  elsewhere, damage already done named, sweep balances
 - **State the blast radius of the cause**: everywhere else this pattern occurs,
   and whether data already written is affected. A bug that corrupted data is not
   fixed when the code is fixed
 <!-- deliver:report -->
-- Grade every claim: `executed` (it was run) supports completion;
-  `inspected` (read back) only where nothing could be run and the entry says
-  why; `asserted` never does. The unit is the file written to: each carries
-  a grade or sits in the residuals as `UNVERIFIED`, and a file in neither is how
-  an unverified change leaves
-- `status`: `DONE` (every criterion met, every file evidenced, where code
-  changed the full suite green or delegated to a required CI check, zero `UNVERIFIED`,
-  `BLOCKED` or `DEFERRED` residuals) / `PARTIAL` / `BLOCKED` (say what was tried)
-- Every residual is `BLOCKED` / `OUT-OF-SCOPE` / `DEFERRED` / `UNVERIFIED`, in the
-  handoff's `open` (a `T0`: in its report) only, never a `TODO` or `fix later` note in the tree.
-  What this run writes holds no page saying what the code says: a built plan, its sheet, a
-  restated behaviour is deleted, the why goes in the commit. Never omit the sweep: no note
-  or hedge ("probably", "for now", 「暫定」) in this run's diff, files written against files
-  evidenced (`swept, 0 notes; 7 changed / 7 evidenced`); else not `DONE` (`_coding/CONTRACT.md`)
+- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+  file the run left. Fix each or report it as a residual, and report its last line
+- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+  and no page is written to say what the code says (`_coding/CONTRACT.md`)
 <!-- /deliver:report -->
 
 ## Done when
@@ -111,11 +92,8 @@ The mechanism is stated in one sentence, the reproduction that failed now
 passes, the same cause elsewhere has been searched for, and any damage already
 done is named.
 <!-- deliver:surface -->
-- Start with one line: what will be done and what is excluded. Mid-run, say what
-  the reader must act on, what changed the course, and each prediction with its
-  outcome. A question names the decision it unblocks and the default if unanswered
-- The first line of the end is the status and what changed; then the sweep line,
-  one line per residual a human must decide, and what is next. Link the
-  deliverable, never paste it; go deeper into the one thing asked, never wider,
-  unless something would break or rests on a false premise (`_coding/REPORT.md`)
+- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+  reader must act on, a change of course, and each prediction with its outcome
+- Close with status and what changed, the sweep line, one line per residual a human must
+  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
 <!-- /deliver:surface -->

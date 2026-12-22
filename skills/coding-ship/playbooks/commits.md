@@ -106,11 +106,3 @@ to wonder.
   and been running long enough to trust
 - A change that is risky to revert goes on its own, not bundled with an
   unrelated safe change
-
-## Before pushing anything
-
-- Each commit was checked out, built, and passed
-- The diff was read hunk by hunk: no debug prints, no commented code, no stray files
-- No secrets, tokens, `.env`, internal hostnames, or personal data
-- Messages say why, in the repo's convention
-- Permission to push was given. Finishing the work is not permission to publish it
