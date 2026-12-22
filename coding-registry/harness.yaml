@@ -53,6 +53,7 @@ refutation:
 
 linked_tools:
   refute.py: all
+  sweep.py: all
   toolbox.py: [coding-toolbox]
 
 finding_visuals:

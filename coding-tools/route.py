@@ -93,7 +93,7 @@ def lay(project: pathlib.Path, skills: pathlib.Path) -> None:
                 shutil.copytree(item, destination, symlinks=True,
                                 ignore=shutil.ignore_patterns(".git", "__pycache__", "fixtures.yaml"))
         runtime = installed.parent / "coding-tools"
-        for name in ("refute.py", "engine.py", "toolbox.py"):
+        for name in ("refute.py", "engine.py", "toolbox.py", "sweep.py"):
             if (source / "coding-tools" / name).is_file():
                 runtime.mkdir(exist_ok=True)
                 shutil.copy2(source / "coding-tools" / name, runtime / name)

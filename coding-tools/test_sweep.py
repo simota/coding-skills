@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+TOOL = pathlib.Path(__file__).resolve().parent / "sweep.py"
+
+
+class Sweep(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name)
+        self.git("init", "-q")
+        self.write("app.py", "x = 1\n# TODO: already here\n")
+        self.commit("base")
+        self.base = self.git("rev-parse", "HEAD").strip()
+
+    def git(self, *args: str) -> str:
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+                              cwd=self.root, check=True, capture_output=True, text=True).stdout
+
+    def write(self, name: str, text: str) -> None:
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def commit(self, message: str) -> None:
+        self.git("add", "-A")
+        self.git("commit", "-qm", message)
+
+    def sweep(self, *args: str, cwd: str = ".") -> tuple[int, list[str], str]:
+        done = subprocess.run([sys.executable, str(TOOL), *args], cwd=self.root / cwd, capture_output=True, text=True)
+        return done.returncode, done.stdout.splitlines(), done.stderr
+
+    def test_an_evidenced_change_with_no_note_is_clean(self):
+        self.write("app.py", "x = 2\n# TODO: already here\n")
+        self.assertEqual(self.sweep("--evidenced", "app.py"), (0, ["swept, 0 notes; 1 changed / 1 evidenced"], ""))
+
+    def test_a_file_without_evidence_fails_and_is_named(self):
+        self.write("app.py", "x = 2\n# TODO: already here\n")
+        self.write("new file.py", "y = 1\n")
+        code, out, _ = self.sweep("--evidenced", "app.py")
+        self.assertEqual((code, out), (1, ["new file.py: no evidence", "swept, 0 notes; 2 changed / 1 evidenced"]))
+
+    def test_added_notes_and_hedges_are_found_where_they_stand(self):
+        self.write("app.py", "x = 1\n# TODO: already here\ny = 2  # FIXME later\n")
+        self.write("docs.md", "Fine.\nこれは暫定対応\n")
+        code, out, _ = self.sweep("--evidenced", "app.py", "docs.md")
+        self.assertEqual(code, 1)
+        self.assertEqual(out[:2], ["app.py:3: FIXME", "docs.md:2: 暫定"])
+
+    def test_a_mention_and_a_code_identifier_are_not_notes(self):
+        self.write("app.py", 'x = 1\n# TODO: already here\nmaybe = "TODO"\n# rejects `TODO` and "for now"\n')
+        self.assertEqual(self.sweep("--evidenced", "app.py")[0], 0)
+
+    def test_a_note_already_committed_by_the_run_is_found_from_its_base(self):
+        self.write("app.py", "x = 1\n# TODO: already here\n// HACK around it\n")
+        self.commit("work")
+        self.assertEqual(self.sweep()[1], ["swept, 0 notes; 0 changed / 0 evidenced"])
+        self.assertEqual(self.sweep("--base", self.base)[1][0], "app.py:3: HACK")
+
+    def test_work_dirty_at_the_start_is_left_out(self):
+        self.write("theirs.py", "# TODO: theirs\n")
+        self.assertEqual(self.sweep("--not-mine", "theirs.py"), (0, ["swept, 0 notes; 0 changed / 0 evidenced"], ""))
+
+    def test_paths_are_the_repository_root_from_any_directory(self):
+        self.write("sub/a.py", "a = 1\n")
+        self.assertEqual(self.sweep("--evidenced", "sub/a.py", cwd="sub")[0], 0)
+
+    def test_an_unknown_base_is_not_a_clean_sweep(self):
+        code, out, err = self.sweep("--base", "nosuch")
+        self.assertEqual((code, out), (2, []))
+        self.assertIn("not run", err)
+
+    def test_evidence_for_a_file_never_written_is_reported(self):
+        self.assertEqual(self.sweep("--evidenced", "ghost.py")[1][0],
+                         "ghost.py: named as evidenced, not written since the base")
+
+
+if __name__ == "__main__":
+    unittest.main()

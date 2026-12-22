@@ -88,7 +88,7 @@ class Lay(unittest.TestCase):
             alias = pathlib.Path(tmp) / "alias"
             alias.symlink_to(real)
             route.lay(alias, route.SKILLS)
-            self.assertTrue((real / ".claude" / "skills" / "coding-debug" / "refute.py").exists())
+            self.assertTrue((real / ".claude" / "skills" / "coding-debug" / "sweep.py").exists())
 
 
 class Rule(unittest.TestCase):
