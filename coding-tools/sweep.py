@@ -13,8 +13,22 @@ HEDGES = re.compile(r"(?i)\b(probably|maybe|perhaps|hopefully|should work|for no
                     r"temporary|temporarily)\b|たぶん|おそらく|とりあえず|一旦|暫定|後で|様子見|念のため")
 QUOTED = re.compile(r'`[^`]*`|"[^"]*"|“[^”]*”|「[^」]*」')
 PAGE = re.compile(r"\.(md|mdx|rst|adoc|txt)$", re.I)
-COMMENT = re.compile(r"(?:^|\s)(#|//|/\*|\*|--|<!--|;)(?=[\s!:A-Z]|$).*")
-HUNK = re.compile(rb"^@@ -\S+ \+(\d+)")
+STRING = r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'"""
+DOCSTRING = r'''"""(?:\\.|[^\\])*?"""|''' + r"""'''(?:\\.|[^\\])*?'''"""
+BLOCK = r"/\*.*?(?:\*/|\Z)"
+MARKUP = r"<!--.*?(?:-->|\Z)"
+SYNTAX = (
+    (r"\.pyi?", DOCSTRING + "|" + STRING, r"#[^\n]*"),
+    (r"\.(?:[cm]?[jt]sx?|go)", STRING + r"|`(?:\\.|[^`\\])*`", rf"//[^\n]*|{BLOCK}"),
+    (r"\.(?:c|h|cc|cpp|cxx|hh|hpp|m|mm|java|kts?|cs|rs|swift|scala|dart|php|proto|scss|less)", STRING,
+     rf"//[^\n]*|{BLOCK}"),
+    (r"\.css", STRING, BLOCK),
+    (r"\.(?:html?|xml|svg)", r"(?!)", MARKUP),
+    (r"\.(?:vue|svelte)", STRING, rf"(?<!:)//[^\n]*|{BLOCK}|{MARKUP}"),
+    (r"\.(?:sql|lua|hs)", STRING, rf"--[^\n]*|{BLOCK}"),
+    (r"", STRING, r"(?<!\S)#[^\n]*|^[ \t]*(?://|--|;)[^\n]*"),
+)
+HUNK = re.compile(rb"^@@ -\S+ \+(\d+)(?:,(\d+))?")
 
 
 class Unswept(RuntimeError):
@@ -38,36 +52,40 @@ def written(root: pathlib.Path, base: str) -> tuple[list[str], list[str]]:
     return tracked, untracked
 
 
-def added(root: pathlib.Path, base: str, path: str) -> list[tuple[int, str]]:
-    out, number = [], 0
+def added(root: pathlib.Path, base: str, path: str) -> set[int]:
+    found: set[int] = set()
     raw = git(root, "diff", "-U0", "--no-color", "--no-ext-diff", "--no-renames", base, "--", f":(top,literal){path}")
     for line in raw.split(b"\n"):
         hunk = HUNK.match(line)
         if hunk:
-            number = int(hunk.group(1))
-        elif number and line.startswith(b"+"):
-            out.append((number, line[1:].decode("utf-8", "replace")))
-            number += 1
+            start, count = int(hunk.group(1)), int(hunk.group(2) or 1)
+            found.update(range(start, start + count))
+    return found
+
+
+def contents(root: pathlib.Path, path: str) -> str:
+    target = root / path
+    if target.is_symlink() or not target.is_file():
+        return ""
+    raw = target.read_bytes()
+    return "" if b"\0" in raw[:8192] else raw.decode("utf-8", "replace")
+
+
+def prose(path: str, text: str) -> list[tuple[int, str]]:
+    if PAGE.search(path):
+        return list(enumerate(text.split("\n"), 1))
+    suffix = pathlib.PurePath(path).suffix.lower()
+    strings, comments = next((s, c) for pattern, s, c in SYNTAX if not pattern or re.fullmatch(pattern, suffix))
+    out = []
+    for match in re.finditer(rf"(?P<comment>{comments})|{strings}", text, re.S | re.M):
+        if match.group("comment"):
+            first = text.count("\n", 0, match.start()) + 1
+            out += enumerate(match.group("comment").split("\n"), first)
     return out
 
 
-def whole(root: pathlib.Path, path: str) -> list[tuple[int, str]]:
-    target = root / path
-    if target.is_symlink() or not target.is_file():
-        return []
-    raw = target.read_bytes()
-    if b"\0" in raw[:8192]:
-        return []
-    return list(enumerate(raw.decode("utf-8", "replace").splitlines(), 1))
-
-
-def noted(path: str, line: str) -> str | None:
+def noted(line: str) -> str | None:
     text = QUOTED.sub("", line)
-    if not PAGE.search(path):
-        comment = COMMENT.search(text)
-        if not comment:
-            return None
-        text = comment.group(0)
     found = NOTES.search(text) or HEDGES.search(text)
     return found.group(0) if found else None
 
@@ -89,12 +107,12 @@ def main(argv: list[str] | None = None) -> int:
         tracked, untracked = written(root, base)
         skipped = {os.path.normpath(p) for p in args.not_mine}
         lines = {p: added(root, base, p) for p in tracked if p not in skipped}
-        lines |= {p: whole(root, p) for p in untracked if p not in skipped}
+        lines |= {p: None for p in untracked if p not in skipped}
+        notes = [(path, number, word) for path in sorted(lines) for number, text in prose(path, contents(root, path))
+                 if (lines[path] is None or number in lines[path]) and (word := noted(text))]
     except (OSError, Unswept) as error:
         print(f"sweep: not run: {error}", file=sys.stderr)
         return 2
-    notes = [(path, number, word) for path in sorted(lines) for number, text in lines[path]
-             if (word := noted(path, text))]
     evidenced = {os.path.normpath(p) for p in args.evidenced}
     bare = sorted(set(lines) - evidenced)
     for path, number, word in notes:

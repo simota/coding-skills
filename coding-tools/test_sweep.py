@@ -58,8 +58,33 @@ class Sweep(unittest.TestCase):
         self.write("app.py", 'x = 1\n# TODO: already here\nmaybe = "TODO"\n# rejects `TODO` and "for now"\n')
         self.assertEqual(self.sweep("--evidenced", "app.py")[0], 0)
 
+    def found(self, name: str, text: str) -> list[str]:
+        self.write(name, text)
+        return [line for line in self.sweep("--evidenced", name)[1] if line.startswith(f"{name}:")]
+
+    def test_an_operator_or_a_string_is_not_a_comment(self):
+        for name, text in (("m.py", "value = 2 * temporary\n"), ("d.py", "value = a // temporary\n"),
+                           ("s.py", 'url = """\n# TODO\n"""\n'), ("m.c", "int v = 2 * temporary;\n"),
+                           ("d.js", "n -- temporary;\nu = 'http: // TODO';\n"),
+                           ("p.css", "a { --temporary: 1; }\n"), ("q.sh", "echo 'a # TODO'\necho $# TODO\n")):
+            with self.subTest(name=name):
+                self.assertEqual(self.found(name, text), [])
+
+    def test_a_note_is_found_in_each_comment_syntax(self):
+        for name, text, line in (("b.c", "/*\nTODO: validate\n*/\n", 2), ("t.ts", "f(); // FIXME\n", 1),
+                                 ("n.py", "x=1#TODO\n", 1), ("y.yaml", "a: don't  # TODO\n", 1),
+                                 ("q.sql", "select 1; -- HACK\n", 1), ("p.html", "<p>\n<!--\nTODO\n-->\n", 3),
+                                 ("Makefile", "all: # TODO\n", 1), ("k.unknown", "# TODO\n", 1)):
+            with self.subTest(name=name):
+                self.assertEqual([hit.split(": ")[0] for hit in self.found(name, text)], [f"{name}:{line}"])
+
+    def test_a_note_added_inside_a_comment_that_was_already_there_is_found(self):
+        self.write("old.c", "/*\nabout\n*/\nint a;\n")
+        self.commit("block")
+        self.assertEqual(self.found("old.c", "/*\nabout\nTODO: validate\n*/\nint a;\n"), ["old.c:3: TODO"])
+
     def test_a_note_already_committed_by_the_run_is_found_from_its_base(self):
-        self.write("app.py", "x = 1\n# TODO: already here\n// HACK around it\n")
+        self.write("app.py", "x = 1\n# TODO: already here\n# HACK around it\n")
         self.commit("work")
         self.assertEqual(self.sweep()[1], ["swept, 0 notes; 0 changed / 0 evidenced"])
         self.assertEqual(self.sweep("--base", self.base)[1][0], "app.py:3: HACK")
