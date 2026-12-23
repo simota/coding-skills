@@ -55,6 +55,12 @@ Red wins: a box on a breaking path is red, and its label keeps the `?` or new.
 - Under each drawing: the flaws whose marks are on it, one sentence each,
   then the sources. A picture separated from its claim is a puzzle
 - A wide drawing scrolls in its own frame. The page never scrolls sideways
+- Draw every view to the template's finish, the last as carefully as the first:
+  equal box sizes per row, even gutters, arrows that meet box edges, labels
+  clear of lines, the breaking path the first thing seen. A box is sized to its
+  label; a Japanese character is about twice as wide as a Latin one
+- A screen design is a wireframe with the real labels, fields and content at
+  real length, one frame per state, not a row of empty boxes
 
 ## Counts are computed
 
@@ -74,5 +80,8 @@ A finished preflight of a broken plan is `DONE`, and not cleared.
 
 - Every flag links to a card, and every card names the views it is seen in
 - Every count on the page was counted from the page
-- It was opened and looked at in both themes, or the report says it was not
-  and the file's grade is `inspected`
+- It was rendered and looked at view by view, in both themes, wide and at phone
+  width. Every overlap, clipped label, stray arrow and crowded drawing was
+  redrawn, the least readable view was drawn once more, and the page was looked
+  at again. Where nothing can render it, the report says so and the file's
+  grade is `inspected`
