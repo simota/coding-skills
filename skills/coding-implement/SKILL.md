@@ -47,6 +47,7 @@ adjacent work is defined in `registry/capabilities.yaml`.
 | No precedent anywhere | Get the thinnest end-to-end path running first, then widen |
 | The change spans more than about three files | Split it into steps that each leave the tree green |
 | The code meets something you do not control: network, filesystem, another service, user input | [boundaries](playbooks/boundaries.md) |
+| The change draws something a person sees: a screen, a component, a chart, an email | [screens](playbooks/screens.md) |
 | Tempted to add a dependency | Check the standard library and current dependencies first. Weigh install, upgrade, audit, and supply chain against the lines saved |
 | Nothing runs end to end yet, progress feels fast and unverifiable, or a diff is about to be handed off | [traps](playbooks/traps.md) |
 | The change would also tidy something nearby | Do not. Behaviour change and cleanup in one diff is unreviewable. Mark it and hand it to `coding-refactor` |
