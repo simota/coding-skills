@@ -97,6 +97,13 @@ class Box(unittest.TestCase):
         self.assertIn("missing " + ", ".join(toolbox.FIELDS), err)
         self.assertNotIn("INDEX.md", err)
 
+    def test_a_field_holding_only_spaces_is_missing(self):
+        self.add(text=source(**{name: " " for name in HEADER}))
+        code, _, err = self.run_tool("check")
+        self.assertEqual(code, 1)
+        for name in HEADER:
+            self.assertIn(name, err)
+
     def test_a_header_is_read_under_any_comment_prefix(self):
         for prefix in ("# ", "// ", "-- ", " * ", ""):
             with self.subTest(prefix=prefix):

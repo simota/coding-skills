@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import contextlib
+import io
+import os
 import pathlib
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
+
+import sweep
 
 TOOL = pathlib.Path(__file__).resolve().parent / "sweep.py"
 
@@ -105,6 +111,59 @@ class Sweep(unittest.TestCase):
     def test_evidence_for_a_file_never_written_is_reported(self):
         self.assertEqual(self.sweep("--evidenced", "ghost.py")[1][0],
                          "ghost.py: named as evidenced, not written since the base")
+
+    def deny(self, name: str) -> None:
+        path = self.root / name
+        path.chmod(0)
+        self.addCleanup(path.chmod, 0o600)
+
+    @unittest.skipIf(os.geteuid() == 0, "root reads a file of any mode")
+    def test_an_unreadable_file_is_named_and_the_rest_is_still_swept(self):
+        self.write("app.py", "x = 1\n# TODO: already here\n# HACK\n")
+        self.write("bare.py", "y = 1\n")
+        self.write("secret.json", "{}\n")
+        self.deny("secret.json")
+        self.assertEqual(self.sweep("--evidenced", "app.py", "secret.json"), (1, [
+            "app.py:3: HACK", "bare.py: no evidence", "secret.json: not read: Permission denied",
+            "swept in part, 1 not read; in the rest, 1 notes; 2 changed / 1 evidenced"], ""))
+
+    @unittest.skipIf(os.geteuid() == 0, "root reads a file of any mode")
+    def test_an_unreadable_tracked_file_is_not_clean_unless_it_is_not_mine(self):
+        self.write("app.py", "x = 2\n")
+        self.deny("app.py")
+        self.assertEqual(self.sweep("--evidenced", "app.py"), (1, [
+            "app.py: not read: Permission denied",
+            "swept in part, 1 not read; in the rest, 0 notes; 0 changed / 0 evidenced"], ""))
+        self.assertEqual(self.sweep("--not-mine", "app.py"), (0, ["swept, 0 notes; 0 changed / 0 evidenced"], ""))
+
+    def test_a_file_whose_metadata_is_denied_is_not_read(self):
+        self.write("new.py", "y = 1\n")
+        self.write("secret.json", "{}\n")
+        lstat = pathlib.Path.lstat
+
+        def denied(path):
+            if path.name == "secret.json":
+                raise PermissionError(1, "Operation not permitted", str(path))
+            return lstat(path)
+
+        out = io.StringIO()
+        with (mock.patch.object(pathlib.Path, "lstat", denied), mock.patch.object(pathlib.Path, "cwd", lambda: self.root),
+              contextlib.redirect_stdout(out)):
+            code = sweep.main(["--evidenced", "new.py", "secret.json"])
+        self.assertEqual((code, out.getvalue().splitlines()), (1, [
+            "secret.json: not read: Operation not permitted",
+            "swept in part, 1 not read; in the rest, 0 notes; 1 changed / 1 evidenced"]))
+
+    def test_a_deleted_file_and_one_whose_directory_became_a_file_are_read_as_empty(self):
+        self.write("gone.py", "a = 1\n")
+        self.write("dir/a.py", "a = 1\n")
+        self.commit("more")
+        (self.root / "gone.py").unlink()
+        (self.root / "dir/a.py").unlink()
+        (self.root / "dir").rmdir()
+        self.write("dir", "plain\n")
+        self.assertEqual(self.sweep("--evidenced", "gone.py", "dir", "dir/a.py"),
+                         (0, ["swept, 0 notes; 3 changed / 3 evidenced"], ""))
 
 
 if __name__ == "__main__":

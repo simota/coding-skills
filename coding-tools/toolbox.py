@@ -13,7 +13,7 @@ HEAD_LINES = 40
 MAX_TOOLS = 20
 DEFAULT_DIR = ".agents/toolbox"
 
-FIELD_RE = re.compile(rf"^\W*({'|'.join(FIELDS)}):\s*(.+?)\s*$")
+FIELD_RE = re.compile(rf"^\W*({'|'.join(FIELDS)}):\s*(\S.*?)\s*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\b")
 
 PINNED = (
