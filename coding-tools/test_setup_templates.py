@@ -35,7 +35,7 @@ def step(page: str, heading: str, number: int) -> str:
 
 
 def git(repo: Path, *args: str) -> str:
-    return subprocess.run(["git", "-C", str(repo), *args], check=True, text=True,
+    return subprocess.run(["git", "-C", str(repo), "-c", "commit.gpgsign=false", *args], check=True, text=True,
                           capture_output=True).stdout
 
 

@@ -24,9 +24,12 @@ failures: list[str] = []
 
 GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 GIT_ENV.update(XDG_CONFIG_HOME=os.devnull,
-               GIT_CONFIG_COUNT="2",
+               GIT_CONFIG_COUNT="5",
                GIT_CONFIG_KEY_0="core.excludesFile", GIT_CONFIG_VALUE_0=os.devnull,
-               GIT_CONFIG_KEY_1="core.attributesFile", GIT_CONFIG_VALUE_1=os.devnull)
+               GIT_CONFIG_KEY_1="core.attributesFile", GIT_CONFIG_VALUE_1=os.devnull,
+               GIT_CONFIG_KEY_2="user.email", GIT_CONFIG_VALUE_2="check@example.invalid",
+               GIT_CONFIG_KEY_3="user.name", GIT_CONFIG_VALUE_3="check",
+               GIT_CONFIG_KEY_4="commit.gpgsign", GIT_CONFIG_VALUE_4="false")
 GIT_ENV.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                GIT_TERMINAL_PROMPT="0", LC_ALL="C")
 
@@ -39,9 +42,6 @@ class Repo:
     def __init__(self, d: pathlib.Path):
         self.d = d
         self.must("init", "-q")
-        self.must("config", "user.email", "check@example.invalid")
-        self.must("config", "user.name", "check")
-        self.must("config", "commit.gpgsign", "false")
 
     def git(self, *args: str) -> str:
         r = subprocess.run(("git", *args), cwd=self.d, capture_output=True, text=True,
@@ -259,7 +259,7 @@ RECOVERY_SENTENCES = (
 STAGED = "PRECIOUS-STAGED-WORK"
 
 
-def check_recovery(tmp: pathlib.Path) -> int:
+def check_recovery_page(found: list[str]) -> None:
     states(RECOVERY, "reset --hard", "restore .", "fsck --lost-found", "stash -u",
            "checkout -f", "gc --prune=now", "branch -D",
            "a plain `pop` brings staged edits to tracked files back unstaged",
@@ -279,6 +279,26 @@ def check_recovery(tmp: pathlib.Path) -> int:
     for sentence in RECOVERY_SENTENCES:
         if prose and sentence not in prose:
             fail(RECOVERY, f"no longer says, whole, {sentence!r} — the check re-runs it")
+    printed = {}
+    block = fenced(RECOVERY, "$ git fsck --lost-found")
+    for prompt, line in zip(block, block[1:]):
+        for command in ("$ git fsck --lost-found", "$ git cat-file -p"):
+            if prompt.startswith(command):
+                printed[command] = (prompt.split("#", 1)[0].split()[-1],
+                                    line.split("#", 1)[0].strip())
+    _, dangling = printed.get("$ git fsck --lost-found", ("", ""))
+    asked, content = printed.get("$ git cat-file -p", ("", ""))
+    sha = dangling.removeprefix("dangling blob ").removesuffix("...")
+    if not (dangling.startswith("dangling blob ") and len(sha) >= 4
+            and any(b.startswith(sha) for b in found)):
+        fail(RECOVERY, f"the transcript's fsck line {dangling!r} is not the blob fsck "
+                       f"found ({', '.join(found) or 'none'})")
+    if asked != sha or content != STAGED:
+        fail(RECOVERY, f"the transcript asks cat-file for {asked!r} and prints {content!r}; "
+                       f"the run recovered {STAGED!r} from {sha!r}")
+
+
+def check_recovery(tmp: pathlib.Path) -> int:
     n = 0
     r = Repo(tmp / "reset")
     r.write("f.txt", "v1\n"); r.commit("c1")
@@ -308,23 +328,7 @@ def check_recovery(tmp: pathlib.Path) -> int:
     if not found:
         fail(RECOVERY, "a staged blob was not reachable via fsck; "
                        "the page's cheapest-insurance claim rests on it")
-    printed = {}
-    block = fenced(RECOVERY, "$ git fsck --lost-found")
-    for prompt, line in zip(block, block[1:]):
-        for command in ("$ git fsck --lost-found", "$ git cat-file -p"):
-            if prompt.startswith(command):
-                printed[command] = (prompt.split("#", 1)[0].split()[-1],
-                                    line.split("#", 1)[0].strip())
-    _, dangling = printed.get("$ git fsck --lost-found", ("", ""))
-    asked, content = printed.get("$ git cat-file -p", ("", ""))
-    sha = dangling.removeprefix("dangling blob ").removesuffix("...")
-    if not (dangling.startswith("dangling blob ") and len(sha) >= 4
-            and any(b.startswith(sha) for b in found)):
-        fail(RECOVERY, f"the transcript's fsck line {dangling!r} is not the blob fsck "
-                       f"found ({', '.join(found) or 'none'})")
-    if asked != sha or content != STAGED:
-        fail(RECOVERY, f"the transcript asks cat-file for {asked!r} and prints {content!r}; "
-                       f"the run recovered {STAGED!r} from {sha!r}")
+    check_recovery_page(found)
     n += 1
 
     r4 = Repo(tmp / "untracked")

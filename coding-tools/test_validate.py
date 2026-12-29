@@ -2,12 +2,17 @@
 from __future__ import annotations
 
 import concurrent.futures
+import contextlib
+import io
+import multiprocessing
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
+import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +24,25 @@ import validate  # noqa: E402
 def run(root: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run([sys.executable, str(root / "coding-tools" / "validate.py")],
                           capture_output=True, text=True)
+
+
+def replay(root: Path, name: str = "__main__") -> subprocess.CompletedProcess[str]:
+    script, out, err, path = str(root / "coding-tools" / "validate.py"), io.StringIO(), io.StringIO(), sys.path[:]
+    code = 0
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            runpy.run_path(script, run_name=name)
+    except SystemExit as stop:
+        code = stop.code or 0
+        if not isinstance(code, int):
+            err.write(f"{code}\n")
+            code = 1
+    except Exception:
+        traceback.print_exc(file=err)
+        code = 1
+    finally:
+        sys.path[:] = path
+    return subprocess.CompletedProcess([script], code, out.getvalue(), err.getvalue())
 
 
 def copy_repository(root: Path, destination: Path) -> None:
@@ -592,12 +616,16 @@ def silence(rule: str, mutate) -> str:
         copy = Path(tmp) / "repo"
         copy_repository(ROOT, copy)
         mutate(copy)
-        result = run(copy)
+        result = replay(copy)
     out = result.stdout + result.stderr
     if result.returncode != 1 or "Traceback (most recent call last):" in out or validate.CRASHED in out \
             or not re.search(rf"^\s*{rule.split('-')[0]}: ", out, re.M):
         return f"  {rule} did not report a clean validation failure (exit {result.returncode})\n{out}"
     return ""
+
+
+def exercise(rule: str) -> str:
+    return silence(rule, CASES[rule])
 
 
 def main() -> int:
@@ -606,9 +634,14 @@ def main() -> int:
     if first.returncode != 0:
         print("the working tree is already failing; fix that first:\n" + baseline)
         return 1
+    again = replay(ROOT)
+    if (again.returncode, again.stdout, again.stderr) != (first.returncode, first.stdout, first.stderr):
+        print("a replayed run does not say what the process says:\n" + again.stdout + again.stderr)
+        return 1
 
-    with concurrent.futures.ThreadPoolExecutor(max(2, min(4, (os.cpu_count() or 2) // 2))) as pool:
-        silent = dict(zip(CASES, pool.map(silence, CASES, CASES.values())))
+    jobs = max(2, min(4, (os.cpu_count() or 2) // 2))
+    with concurrent.futures.ProcessPoolExecutor(jobs, multiprocessing.get_context("fork")) as pool:
+        silent = dict(zip(CASES, pool.map(exercise, CASES)))
     bad = [rule for rule, said in silent.items() if said]
     for rule in bad:
         print(silent[rule])

@@ -28,9 +28,8 @@ class RegistryLoading(unittest.TestCase):
         return self.root / "coding-registry" / name
 
     def run_validator(self, *, importing: bool = False) -> subprocess.CompletedProcess[str]:
-        arguments = ["-c", "import validate"] if importing else ["validate.py"]
-        return subprocess.run([sys.executable, *arguments], cwd=self.root / "coding-tools",
-                              capture_output=True, text=True)
+        import test_validate
+        return test_validate.replay(self.root, "validate" if importing else "__main__")
 
     def assert_load_failure(self, name: str, detail: str = "") -> None:
         for importing in (False, True):
@@ -42,6 +41,24 @@ class RegistryLoading(unittest.TestCase):
                 self.assertRegex(result.stderr, rf"^V0: coding-registry/{name}(?::| )")
                 self.assertIn(detail, result.stderr)
                 self.assertNotIn("green", result.stdout)
+
+    def test_a_replayed_run_ends_and_speaks_as_the_process_does(self):
+        def broken_limit():
+            harness = self.registry("harness.yaml")
+            harness.write_text(harness.read_text(encoding="utf-8").replace("  skills_max: 12\n", "  skills_max: 1\n", 1),
+                               encoding="utf-8")
+
+        for state, change in (("a rule fires", broken_limit),
+                              ("the registry does not load", self.registry("routes.yaml").unlink)):
+            change()
+            for importing, arguments in ((False, ["validate.py"]), (True, ["-c", "import validate"])):
+                with self.subTest(state=state, importing=importing):
+                    real = subprocess.run([sys.executable, *arguments], cwd=self.root / "coding-tools",
+                                          capture_output=True, text=True)
+                    replayed = self.run_validator(importing=importing)
+                    self.assertEqual((replayed.returncode, replayed.stdout, replayed.stderr),
+                                     (real.returncode, real.stdout, real.stderr))
+                    self.assertEqual(real.returncode, 0 if importing and state == "a rule fires" else 1)
 
     def test_duplicate_keys_in_every_registry_have_controlled_diagnostics(self):
         additions = {
