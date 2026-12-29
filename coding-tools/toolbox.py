@@ -7,6 +7,10 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
+from sweep import SECRETS  # noqa: E402
+
 FIELDS = ("Purpose", "Use when", "Run", "Proves", "Side effects", "Verified")
 EFFECTS = ("read-only", "scratch", "mutates")
 HEAD_LINES = 40
@@ -19,11 +23,6 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\b")
 PINNED = (
     (re.compile(r"(?<![\w.$}])/(?:Users|home)/[\w.-]+"), "an absolute home path"),
     (re.compile(r"\b[0-9a-f]{40}\b"), "a full commit hash"),
-)
-SECRETS = (
-    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "a private key"),
-    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "an AWS access key id"),
-    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"), "a GitHub token"),
 )
 
 PREAMBLE = """# Toolbox

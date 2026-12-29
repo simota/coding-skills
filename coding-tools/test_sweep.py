@@ -108,6 +108,40 @@ class Sweep(unittest.TestCase):
         self.assertEqual(self.sweep()[1], ["swept, 0 notes; 0 changed / 0 evidenced"])
         self.assertEqual(self.sweep("--base", self.base)[1][0], "app.py:3: HACK")
 
+    def test_a_debugger_call_and_a_silenced_test_are_found_in_code_only(self):
+        for name, text, word in (("a.py", "x = 1\nbreakpoint()\n", "breakpoint()"), ("p.py", "import pdb; pdb.set_trace()\n", "pdb.set_trace()"),
+                                 ("s.py", "@unittest.skip('slow')\ndef t(): pass\n", "@unittest.skip"),
+                                 ("m.py", "@pytest.mark.skip\n", "@pytest.mark.skip"), ("d.ts", "f();\n  debugger;\n", "debugger"),
+                                 ("o.test.js", "it.only('a', f)\n", "it.only"), ("x.test.js", "xit('a', f)\n", "xit"),
+                                 ("r.rb", "binding.pry\n", "binding.pry"), ("l.rs", "dbg!(x);\n", "dbg!"), ("l_test.go", "t.Skip()\n", "t.Skip"),
+                                 ("c.md", "a\n<<<<<<< HEAD\n", "conflict marker")):
+            with self.subTest(name=name):
+                self.assertEqual([line.split(": ", 1)[1] for line in self.found(name, text)], [word])
+        for name, text in (("a.py", "s = 'breakpoint()'\n"), ("c.py", "@unittest.skipIf(x, 'y')\ndef t(): pass\n"),
+                           ("e.py", "@pytest.mark.skipif(x)\n"), ("d.ts", "const debuggers = 1;\n"), ("f.js", "model.fit(x)\n"),
+                           ("t.md", "a\n=======\nbreakpoint()\n")):
+            with self.subTest(name=name):
+                self.assertEqual(self.found(name, text), [])
+
+    def test_a_credential_is_found_even_in_a_string(self):
+        self.assertEqual(self.found("k.py", "k = 'AKIA" + "A" * 16 + "'\n"), ["k.py:1: holds an AWS access key id"])
+
+    def test_a_comment_owes_a_citation_or_a_tool(self):
+        self.write("app.py", "x = 1\n# TODO: already here\n# explains x\n")
+        self.assertEqual(self.sweep("--notes-only")[0], 0)
+        self.assertEqual(self.sweep("--notes-only", "--no-comments"),
+                         (1, ["app.py:3: comment without a cited constraint or a directive", "swept, 1 notes; 1 changed"], ""))
+        for kept in ("#!/usr/bin/env python3", "import a  # noqa: F401", "# upstream issue #123: seconds", "# RFC 9110 orders these",
+                     "# https://example.invalid/spec", "# SPDX-License-Identifier: MIT", "x = 1  # type: ignore[attr-defined]", "# ABC-12: ships free",
+                     "s = '# text'"):
+            with self.subTest(kept=kept):
+                self.write("app.py", kept + "\n")
+                self.assertEqual(self.sweep("--notes-only", "--no-comments")[0], 0)
+
+    def test_a_gate_that_ran_the_checks_asks_for_no_evidence(self):
+        self.write("new.py", "y = 1\n")
+        self.assertEqual(self.sweep("--notes-only"), (0, ["swept, 0 notes; 1 changed"], ""))
+
     def test_work_dirty_at_the_start_is_left_out(self):
         self.write("theirs.py", "# TODO: theirs\n")
         self.assertEqual(self.sweep("--not-mine", "theirs.py"), (0, ["swept, 0 notes; 0 changed / 0 evidenced"], ""))
