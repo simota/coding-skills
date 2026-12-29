@@ -50,79 +50,12 @@ class InstallCommands(Fixture):
         shutil.copy2(ROOT / "Makefile", self.repo / "Makefile")
         (self.repo / "coding-tools/githooks").mkdir(parents=True)
         shutil.copy2(HOOK, self.repo / "coding-tools/githooks/pre-commit")
-        self.skill = self.repo / "skills/coding-example"
-        self.skill.mkdir(parents=True)
-        (self.skill / "SKILL.md").write_text("fixture\n", encoding="utf-8")
-        self.host = self.base / "host"
-        self.host.mkdir()
-        self.skills = self.host / "skills"
 
     def make(self, target, *args, env=None):
         return subprocess.run(
-            ["make", "-s", "--no-print-directory", target,
-             "CLAUDE_DIR=" + str(self.skills),
-             "CODEX_DIR=" + str(self.base / "absent-codex/skills"),
-             "AGY_DIR=" + str(self.base / "absent-agy/skills"), *args],
+            ["make", "-s", "--no-print-directory", target, *args],
             cwd=self.repo, env=self.env if env is None else env,
             capture_output=True, text=True)
-
-    def fail_command(self, command):
-        directory = self.base / "bin"
-        directory.mkdir(exist_ok=True)
-        executable = directory / command
-        executable.write_text("#!/bin/sh\nexit 23\n", encoding="utf-8")
-        executable.chmod(0o755)
-        return {**self.env, "PATH": str(directory) + os.pathsep + self.env["PATH"]}
-
-    def test_link_reports_a_directory_creation_failure(self):
-        self.skills.write_text("a file already occupies this path\n", encoding="utf-8")
-        result = self.make("link")
-        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertNotIn("  link coding-example", result.stdout)
-        self.assertTrue(self.skills.is_file())
-
-    def test_link_reports_a_symlink_creation_failure(self):
-        result = self.make("link", env=self.fail_command("ln"))
-        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertNotIn("  link coding-example", result.stdout)
-        self.assertFalse((self.skills / "coding-example").exists())
-
-    def test_unlink_reports_a_removal_failure(self):
-        self.skills.mkdir()
-        target = self.skills / "coding-example"
-        target.symlink_to(self.skill, target_is_directory=True)
-        result = self.make("unlink", env=self.fail_command("rm"))
-        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertNotIn("  unlink coding-example", result.stdout)
-        self.assertTrue(target.is_symlink())
-
-    def test_repository_and_host_paths_are_data_not_shell_code(self):
-        new_repo = self.base / 'repo `touch repo_marker` "quoted"'
-        self.repo.rename(new_repo)
-        self.repo = new_repo
-        self.skill = self.repo / "skills/coding-example"
-        self.host = self.base / 'host `touch host_marker` "quoted"'
-        self.host.mkdir()
-        self.skills = self.host / "skills"
-        for target in ("link", "status", "unlink"):
-            with self.subTest(target=target):
-                result = self.make(target)
-                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertFalse((self.repo / "repo_marker").exists())
-                self.assertFalse((self.repo / "host_marker").exists())
-                if target == "link":
-                    self.assertEqual((self.skills / "coding-example").resolve(), self.skill)
-                if target == "unlink":
-                    self.assertFalse((self.skills / "coding-example").is_symlink())
-
-    def test_a_host_path_is_not_expanded_as_a_make_expression(self):
-        self.host = self.base / "host $(shell touch make_marker)"
-        self.host.mkdir()
-        self.skills = self.host / "skills"
-        result = self.make("link")
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertFalse((self.repo / "make_marker").exists())
-        self.assertEqual((self.skills / "coding-example").resolve(), self.skill)
 
     def test_refute_preserves_a_claims_path_without_evaluating_it(self):
         (self.repo / "coding-tools/refute.py").write_text(
@@ -134,43 +67,6 @@ class InstallCommands(Fixture):
         self.assertFalse((self.repo / "claims_marker").exists())
         self.assertFalse((self.repo / "shell_marker").exists())
 
-    def test_link_and_unlink_preserve_foreign_paths_even_when_forced(self):
-        self.skills.mkdir()
-        target = self.skills / "coding-example"
-        foreign = self.base / "foreign-skill"
-        foreign.mkdir()
-        (foreign / "keep").write_text("keep\n", encoding="utf-8")
-        target.symlink_to(foreign, target_is_directory=True)
-        for command in ("link", "unlink"):
-            result = self.make(command, "FORCE=1")
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertEqual(target.resolve(), foreign)
-            self.assertEqual((foreign / "keep").read_text(), "keep\n")
-        target.unlink()
-        target.mkdir()
-        for command in ("link", "unlink"):
-            result = self.make(command, "FORCE=1")
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertTrue(target.is_dir())
-            self.assertFalse(target.is_symlink())
-
-    def test_dangling_links_require_force_to_replace_or_remove(self):
-        self.skills.mkdir()
-        target = self.skills / "coding-example"
-        missing = self.base / "missing"
-        target.symlink_to(missing)
-        for command in ("link", "unlink"):
-            result = self.make(command)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertEqual(target.readlink(), missing)
-        result = self.make("link", "FORCE=1")
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(target.resolve(), self.skill)
-        target.unlink()
-        target.symlink_to(missing)
-        result = self.make("unlink", "FORCE=1")
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertFalse(target.is_symlink())
 
     def test_hooks_reject_a_shared_directory_reached_through_a_symlink(self):
         shared = self.base / "shared-hooks"
@@ -256,8 +152,7 @@ assert (root / "tracked.txt").read_text() == "good\\n"
     def setUp(self):
         super().setUp()
         (self.repo / "coding-tools").mkdir()
-        (self.repo / "coding-tools/validate.py").write_text(self.VALIDATOR, encoding="utf-8")
-        (self.repo / "coding-tools/figures_check.py").write_text("pass\n", encoding="utf-8")
+        (self.repo / "coding-tools/pins.py").write_text(self.VALIDATOR, encoding="utf-8")
         (self.repo / "tracked.txt").write_text("good\n", encoding="utf-8")
         self.git("add", ".")
 
@@ -309,7 +204,7 @@ assert (root / "tracked.txt").read_text() == "good\\n"
         executable = self.repo / "run"
         executable.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
         executable.chmod(0o755)
-        validator = self.repo / "coding-tools/validate.py"
+        validator = self.repo / "coding-tools/pins.py"
         validator.write_text(self.VALIDATOR + f'''import os
 assert (root / "alias").is_symlink()
 assert os.readlink(root / "alias") == "tracked.txt"
@@ -324,11 +219,11 @@ assert os.access(root / "run", os.X_OK)
         self.commit()
         commit = self.git("rev-parse", "HEAD")
         self.git("update-index", "--add", "--cacheinfo", "160000," + commit + ",module")
-        validator = self.repo / "coding-tools/validate.py"
+        validator = self.repo / "coding-tools/pins.py"
         validator.write_text(self.VALIDATOR + '''assert (root / "module").is_dir()
 assert list((root / "module").iterdir()) == []
 ''', encoding="utf-8")
-        self.git("add", "coding-tools/validate.py")
+        self.git("add", "coding-tools/pins.py")
         result = self.run_hook()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -348,11 +243,11 @@ assert list((root / "module").iterdir()) == []
         self.assertFalse((self.repo / "tracked.txt").exists())
 
     def test_intent_to_add_is_not_in_the_commit(self):
-        validator = self.repo / "coding-tools/validate.py"
+        validator = self.repo / "coding-tools/pins.py"
         validator.write_text(self.VALIDATOR.replace(
             'assert (root', 'assert not (root / "intent.txt").exists()\nassert (root'),
             encoding="utf-8")
-        self.git("add", "coding-tools/validate.py")
+        self.git("add", "coding-tools/pins.py")
         (self.repo / "intent.txt").write_text("not staged\n", encoding="utf-8")
         self.git("add", "-N", "intent.txt")
         before = self.git("ls-files", "-v", "--stage")
@@ -362,14 +257,14 @@ assert list((root / "module").iterdir()) == []
         self.assertEqual((self.repo / "intent.txt").read_text(), "not staged\n")
 
     def test_a_temporary_directory_inside_the_repo_cannot_rediscover_its_git_dir(self):
-        validator = self.repo / "coding-tools/validate.py"
+        validator = self.repo / "coding-tools/pins.py"
         validator.write_text('''import pathlib
 import subprocess
 root = pathlib.Path(__file__).resolve().parent.parent
 result = subprocess.run(["git", "rev-parse", "--git-dir"], cwd=root, capture_output=True)
 assert result.returncode != 0, "the snapshot discovered the original repository"
 ''', encoding="utf-8")
-        self.git("add", "coding-tools/validate.py")
+        self.git("add", "coding-tools/pins.py")
         scratch = self.repo / "scratch"
         scratch.mkdir()
         result = self.run_hook({**self.env, "TMPDIR": str(scratch)})
@@ -383,13 +278,13 @@ assert result.returncode != 0, "the snapshot discovered the original repository"
         self.assertEqual(list(colon.iterdir()), [])
 
     def test_an_alternate_index_is_honoured_and_repository_environment_is_cleared(self):
-        validator = self.repo / "coding-tools/validate.py"
+        validator = self.repo / "coding-tools/pins.py"
         validator.write_text(self.VALIDATOR + '''import os
 assert "GIT_DIR" not in os.environ
 assert "GIT_INDEX_FILE" not in os.environ
 assert "GIT_OBJECT_DIRECTORY" not in os.environ
 ''', encoding="utf-8")
-        self.git("add", "coding-tools/validate.py")
+        self.git("add", "coding-tools/pins.py")
         alternate = self.base / "alternate-index"
         shutil.copy2(self.repo / ".git/index", alternate)
         (self.repo / "tracked.txt").write_text("bad\n", encoding="utf-8")
@@ -404,13 +299,13 @@ assert "GIT_OBJECT_DIRECTORY" not in os.environ
 
     def test_removing_the_validator_does_not_disable_the_gate(self):
         self.commit()
-        self.git("rm", "coding-tools/validate.py")
+        self.git("rm", "coding-tools/pins.py")
         result = self.run_hook()
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("removes coding-tools/validate.py", result.stderr)
+        self.assertIn("removes coding-tools/pins.py", result.stderr)
 
     def test_an_unrelated_repository_has_nothing_to_check(self):
-        self.git("rm", "--cached", "coding-tools/validate.py")
+        self.git("rm", "--cached", "coding-tools/pins.py")
         result = self.run_hook()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(list(self.scratch.iterdir()), [])
