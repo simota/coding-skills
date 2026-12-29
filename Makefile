@@ -1,39 +1,28 @@
-override REPO := $(CURDIR)
-override CLAUDE_DIR := $(if $(filter undefined,$(origin CLAUDE_DIR)),$(value HOME)/.claude/skills,$(value CLAUDE_DIR))
-override CODEX_DIR := $(if $(filter undefined,$(origin CODEX_DIR)),$(value HOME)/.codex/skills,$(value CODEX_DIR))
-override AGY_DIR := $(if $(filter undefined,$(origin AGY_DIR)),$(value HOME)/.gemini/antigravity-cli/skills,$(value AGY_DIR))
 override FORCE := $(value FORCE)
 override CLAIMS := $(value CLAIMS)
 override RUNNING := $(value RUNNING)
 override ONLY := $(value ONLY)
+override PROJECT := $(value PROJECT)
 override BASE := $(value BASE)
 
-export REPO CLAUDE_DIR CODEX_DIR AGY_DIR FORCE CLAIMS RUNNING ONLY BASE
-
-HOST_DIRS  := "$$CLAUDE_DIR" "$$CODEX_DIR" "$$AGY_DIR"
+export FORCE CLAIMS RUNNING ONLY PROJECT BASE
 
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help check deps lint validate test figures drift engines refute route bench render hooks link unlink status
+.PHONY: help check deps lint test change engines refute bench hooks guard
 
 help:
 	@echo "make check     every check side by side, each outcome recorded in .verify/result.json (what CI runs)"
-	@echo "make check ONLY=\"validate drift\"   those checks alone, reported as PARTIAL"
+	@echo "make check ONLY=\"lint change\"   those checks alone, reported as PARTIAL"
 	@echo "make deps      fail unless each pinned package is installed at its pinned version"
 	@echo "make lint      ruff over the tools, with the rules in coding-tools/ruff.toml"
-	@echo "make validate  static rules over the corpus"
-	@echo "make test      prove every rule still fires, and test the tools"
-	@echo "make figures   re-run the git behaviour the reference layer states"
+	@echo "make test      test the tools"
 	@echo "make refute CLAIMS=claims.json RUNNING=claude   put each claim to the engines that did not make it"
-	@echo "make route     put every routing fixture to a real Claude Code run, bare and laid by setup; costs API usage"
 	@echo "make bench BASE=<commit>   time the sweep of a commit against this tree's, and compare what they say"
 	@echo "make engines   ask each checker engine for one object; reports what is unreachable"
-	@echo "make drift     check the delivered blocks are current; writes nothing"
-	@echo "make render    write the delivered blocks back into every SKILL.md"
+	@echo "make change    sweep what this branch adds: notes, hedges, debug calls, skipped tests, credentials, comments"
 	@echo "make hooks     install the pre-commit hook (FORCE=1 over a shared or foreign one)"
-	@echo "make link      symlink the skills into claude / codex / agy"
-	@echo "make unlink    remove those symlinks (FORCE=1: dangling ones too)"
-	@echo "make status    show what is linked"
+	@echo "make guard PROJECT=/path   hold that checkout's Claude Code sessions to the guard and the sweep"
 
 check:
 	@python3 coding-tools/check.py $$ONLY
@@ -45,18 +34,11 @@ lint:
 	@python3 -m ruff --version >/dev/null 2>&1 || { echo "lint: ruff is not installed; run python3 -m pip install -r coding-tools/requirements.txt"; exit 1; }
 	@python3 -m ruff check --no-cache --quiet coding-tools
 
-validate:
-	@python3 coding-tools/validate.py
-
 test:
-	@python3 coding-tools/test_validate.py
 	@python3 -m unittest discover -s coding-tools -p 'test_*.py'
 
-drift:
-	@python3 coding-tools/render.py --check
-
-figures:
-	@python3 coding-tools/figures_check.py
+change:
+	@python3 coding-tools/check.py change
 
 engines:
 	@python3 coding-tools/engine.py --selftest
@@ -66,15 +48,9 @@ refute:
 		echo "usage: make refute CLAIMS=claims.json RUNNING=claude|codex|agy"; exit 2; }
 	@python3 coding-tools/refute.py --running "$$RUNNING" "$$CLAIMS"
 
-route:
-	@python3 coding-tools/route.py && python3 coding-tools/route.py --laid
-
 bench:
 	@test -n "$$BASE" || { echo "usage: make bench BASE=<commit>"; exit 2; }
 	@python3 coding-tools/bench_sweep.py "$$BASE"
-
-render:
-	@python3 coding-tools/render.py
 
 hooks:
 	@hooks=$$(git rev-parse --path-format=absolute --git-path hooks) && \
@@ -95,54 +71,6 @@ hooks:
 	mkdir -p "$$hooks" && rm -f "$$hooks/pre-commit" && cp coding-tools/githooks/pre-commit "$$hooks/pre-commit" && \
 	chmod +x "$$hooks/pre-commit" && echo "pre-commit installed in $$hooks"
 
-link:
-	@set -e; for dir in $(HOST_DIRS); do \
-		if [ ! -d "$$(dirname "$$dir")" ]; then echo "skip $$dir (host not installed here)"; continue; fi; \
-		mkdir -p "$$dir"; \
-		echo "$$dir"; \
-		for skill in skills/coding-*/SKILL.md; do \
-			[ -f "$$skill" ] || continue; path=$${skill%/SKILL.md}; \
-			name=$${path##*/}; target="$$dir/$$name"; want="$$REPO/$$path"; \
-			if [ -L "$$target" ] && [ ! -e "$$target" ] && [ "$$FORCE" = 1 ]; then \
-				old=$$(readlink "$$target"); ln -sfn "$$want" "$$target"; echo "  relink $$name (was dangling: $$old)"; \
-			elif [ -L "$$target" ] && [ ! -e "$$target" ]; then \
-				echo "  skip $$name (dangling link to $$(readlink "$$target"); FORCE=1 replaces it)"; \
-			elif [ -L "$$target" ] && [ "$$(readlink "$$target")" != "$$want" ]; then \
-				echo "  skip $$name (links to $$(readlink "$$target"), not this repo)"; \
-			elif [ -e "$$target" ] && [ ! -L "$$target" ]; then \
-				echo "  skip $$name (a real path is already there)"; \
-			else \
-				ln -sfn "$$want" "$$target"; echo "  link $$name"; \
-			fi; \
-		done; \
-	done
-
-unlink:
-	@set -e; for dir in $(HOST_DIRS); do \
-		[ -d "$$dir" ] || continue; \
-		echo "$$dir"; \
-		for skill in skills/coding-*/SKILL.md; do \
-			[ -f "$$skill" ] || continue; path=$${skill%/SKILL.md}; \
-			name=$${path##*/}; target="$$dir/$$name"; \
-			if [ -L "$$target" ] && { [ "$$(readlink "$$target")" = "$$REPO/$$path" ] || \
-					{ [ ! -e "$$target" ] && [ "$$FORCE" = 1 ]; }; }; then \
-				rm "$$target"; echo "  unlink $$name"; \
-			elif [ -L "$$target" ]; then echo "  keep $$name (links elsewhere)"; fi; \
-		done; \
-	done
-
-status:
-	@for dir in $(HOST_DIRS); do \
-		echo "$$dir"; \
-		for skill in skills/coding-*/SKILL.md; do \
-			[ -f "$$skill" ] || continue; path=$${skill%/SKILL.md}; \
-			name=$${path##*/}; target="$$dir/$$name"; \
-			if [ -L "$$target" ] && [ ! -e "$$target" ]; then \
-				echo "  dangling $$name -> $$(readlink "$$target") (FORCE=1 make link replaces it)"; \
-			elif [ -L "$$target" ] && [ "$$(readlink "$$target")" = "$$REPO/$$path" ]; then \
-				echo "  linked   $$name"; \
-			elif [ -L "$$target" ]; then echo "  foreign  $$name -> $$(readlink "$$target")"; \
-			elif [ -e "$$target" ]; then echo "  occupied $$name (a real path)"; \
-			else echo "  unlinked $$name"; fi; \
-		done; \
-	done
+guard:
+	@test -n "$$PROJECT" || { echo "usage: make guard PROJECT=/path/to/checkout"; exit 2; }
+	@python3 coding-tools/session.py install "$$PROJECT"

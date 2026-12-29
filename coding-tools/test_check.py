@@ -94,7 +94,7 @@ class Check(unittest.TestCase):
     def test_every_test_module_of_the_set_is_a_check(self):
         with mock.patch.object(check, "TOOLS", Path(__file__).resolve().parent):
             modules = {p.stem for p in check.TOOLS.glob("test_*.py")} - {"test_validate"}
-            self.assertLessEqual(modules | {"rules", "lint", "validate", "drift", "figures"}, set(check.checks()))
+            self.assertLessEqual(modules | {"lint", "change"}, set(check.checks()))
 
 
 if __name__ == "__main__":

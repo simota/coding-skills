@@ -31,6 +31,26 @@ SYNTAX = (
     (r"\.(?:sql|lua|hs)", STRING, rf"--[^\n]*|{BLOCK}"),
     (r"", STRING, r"(?<!\S)#[^\n]*|^[ \t]*(?://|--|;)[^\n]*"),
 )
+LEFTOVERS = tuple((re.compile(suffix), re.compile(pattern, re.M)) for suffix, pattern in (
+    (r"\.pyi?", r"\bbreakpoint\(\)|\b(?:i?pdb|pudb)\.set_trace\(\)"),
+    (r"\.pyi?", r"@(?:pytest\.mark|unittest)\.skip\b|\bself\.skipTest\("),
+    (r"\.(?:[cm]?[jt]sx?|vue|svelte)", r"^[ \t]*debugger\b"),
+    (r"\.(?:[cm]?[jt]sx?)", r"\b(?:describe|it|test)\.(?:only|skip)\(|(?<![\w.$])(?:fdescribe|fit|xdescribe|xit)\("),
+    (r"\.rb", r"\bbinding\.(?:pry|irb)\b|\bbyebug\b"),
+    (r"\.rs", r"\bdbg!\(|#\[ignore\b"),
+    (r"\.go", r"\b[tb]\.Skip(?:f|Now)?\("),
+    (r"\.(?:java|kts?)", r"@(?:Disabled|Ignore)\b"),
+))
+CONFLICT = re.compile(r"^(?:<{7}|>{7}) \S")
+SECRETS = (
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "a private key"),
+    (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "an AWS access key id"),
+    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"), "a GitHub token"),
+)
+GROUNDED = re.compile(
+    r"https?://|(?<!\w)#\d+\b|\b[A-Z][A-Z0-9]+-\d+\b|\bRFC ?\d+\b|\bSPDX-|\bcopyright\b|\blicen[cs]ed?\b|"
+    r"\b(?:noqa|nosec|pragma|pylint|mypy|pyright|ruff|isort|fmt|yapf|eslint|prettier|biome|istanbul|c8|nolint|"
+    r"shellcheck|coding)\b\s*[:=-]|\bnoqa\b|\btype: *ignore\b|@ts-|^//go:|^// ?\+build\b|^/// *<", re.I)
 HUNK = re.compile(rb"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 ESCAPE = re.compile(rb'\\([0-7]{3}|[abtnvfr"\\])')
 ESCAPED = {b"a": b"\a", b"b": b"\b", b"t": b"\t", b"n": b"\n", b"v": b"\v", b"f": b"\f", b"r": b"\r",
@@ -108,17 +128,52 @@ def readable(root: pathlib.Path, paths: set[str]) -> tuple[dict[str, str], dict[
     return texts, unread
 
 
+def tokens(path: str, text: str) -> list[re.Match]:
+    suffix = pathlib.PurePath(path).suffix.lower()
+    strings, comments = next((s, c) for pattern, s, c in SYNTAX if not pattern or re.fullmatch(pattern, suffix))
+    return list(re.finditer(rf"(?P<comment>{comments})|{strings}", text, re.S | re.M))
+
+
 def prose(path: str, text: str) -> list[tuple[int, str]]:
     if PAGE.search(path):
         return list(enumerate(text.split("\n"), 1))
-    suffix = pathlib.PurePath(path).suffix.lower()
-    strings, comments = next((s, c) for pattern, s, c in SYNTAX if not pattern or re.fullmatch(pattern, suffix))
     out, line, counted = [], 1, 0
-    for match in re.finditer(rf"(?P<comment>{comments})|{strings}", text, re.S | re.M):
+    for match in tokens(path, text):
         if match.group("comment"):
             line += text.count("\n", counted, match.start())
             counted = match.start()
             out += enumerate(match.group("comment").split("\n"), line)
+    return out
+
+
+def leftovers(path: str, text: str) -> list[tuple[int, str]]:
+    out = [(number, f"holds {what}") for number, line in enumerate(text.split("\n"), 1)
+           for pattern, what in SECRETS if pattern.search(line)]
+    out += [(number, "conflict marker") for number, line in enumerate(text.split("\n"), 1) if CONFLICT.match(line)]
+    if PAGE.search(path):
+        return out
+    suffix = pathlib.PurePath(path).suffix.lower()
+    patterns = [pattern for language, pattern in LEFTOVERS if language.fullmatch(suffix)]
+    if patterns:
+        code = list(text)
+        for match in tokens(path, text):
+            code[match.start():match.end()] = ["\n" if c == "\n" else " " for c in match.group(0)]
+        bare = "".join(code)
+        out += [(bare.count("\n", 0, hit.start()) + 1, hit.group(0).strip().rstrip("("))
+                for pattern in patterns for hit in pattern.finditer(bare)]
+    return out
+
+
+def ungrounded(path: str, text: str) -> list[tuple[int, str]]:
+    if PAGE.search(path):
+        return []
+    out = []
+    for match in tokens(path, text):
+        said = match.group("comment")
+        if said and re.search(r"\w", said) and not (match.start() == 0 and said.startswith("#!")) \
+                and not GROUNDED.search(said):
+            first = text.count("\n", 0, match.start()) + 1
+            out += [(first + i, "comment without a cited constraint or a directive") for i in range(said.count("\n") + 1)]
     return out
 
 
@@ -130,8 +185,9 @@ def noted(line: str) -> str | None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        description="The completion sweep: every residual note or hedge this run added to a comment or a page, "
-                    "and every file it wrote that carries no evidence.",
+        description="The completion sweep: every residual note or hedge this run added to a comment or a page, every "
+                    "debugger call, skipped or focused test, conflict marker or credential it added, and every file "
+                    "it wrote that carries no evidence.",
         epilog="Exit 0: swept clean. Exit 1: a note, a hedge, an unevidenced file or a file that could not be "
                "read is listed. Exit 2: nothing was swept (stderr says why). A quoted or backticked word is a "
                "mention, not a hedge. A file that was dirty before the run belongs in --not-mine.")
@@ -139,6 +195,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--evidenced", nargs="*", default=[], metavar="PATH",
                     help="files a check that ran reached, relative to the repository root")
     ap.add_argument("--not-mine", nargs="*", default=[], metavar="PATH", help="files already dirty when the run started")
+    ap.add_argument("--notes-only", action="store_true", help="do not ask for evidence: for a gate that ran the checks itself")
+    ap.add_argument("--no-comments", action="store_true",
+                    help="also list each added comment that cites nothing outside the code and directs no tool")
     args = ap.parse_args(argv)
     try:
         root = pathlib.Path(os.fsdecode(git(pathlib.Path.cwd(), "rev-parse", "--show-toplevel").rstrip(b"\n")))
@@ -149,13 +208,18 @@ def main(argv: list[str] | None = None) -> int:
         hunks = added(root, base, [p for p in tracked if p not in texts]) if texts.keys() & set(tracked) else {}
         lines = {p: hunks.get(p, set()) for p in tracked if p in texts}
         lines |= {p: None for p in untracked if p in texts}
-        notes = [(path, number, word) for path in sorted(lines) for number, text in prose(path, texts[path])
-                 if (lines[path] is None or number in lines[path]) and (word := noted(text))]
+        notes = []
+        for path in sorted(lines):
+            found = [(number, word) for number, text in prose(path, texts[path]) if (word := noted(text))]
+            found += leftovers(path, texts[path])
+            found += ungrounded(path, texts[path]) if args.no_comments else []
+            notes += [(path, number, word) for number, word in sorted(set(found))
+                      if lines[path] is None or number in lines[path]]
     except (OSError, Unswept) as error:
         print(f"sweep: not run: {error}", file=sys.stderr)
         return 2
     evidenced = {os.path.normpath(p) for p in args.evidenced}
-    bare = sorted(set(lines) - evidenced)
+    bare = [] if args.notes_only else sorted(set(lines) - evidenced)
     for path, number, word in notes:
         print(f"{path}:{number}: {word}")
     for path in bare:
@@ -166,7 +230,8 @@ def main(argv: list[str] | None = None) -> int:
     for path in sorted(evidenced - set(lines) - set(unread)):
         print(f"{path}: named as evidenced, not written since the base")
     extent = f"swept in part, {len(unread)} not read; in the rest" if unread else "swept"
-    print(f"{extent}, {len(notes)} notes; {len(lines)} changed / {len(lines) - len(bare)} evidenced")
+    count = f"{len(lines)} changed" + ("" if args.notes_only else f" / {len(lines) - len(bare)} evidenced")
+    print(f"{extent}, {len(notes)} notes; {count}")
     return 1 if notes or bare or unread else 0
 
 
