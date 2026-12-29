@@ -1,5 +1,5 @@
-- Do a small reversible ask directly. Only when, after reading, the deliverable is still
-  open or a mistake is expensive to undo, ask one question with its default
-  (`_coding/SIZING.md`). What the request allows is not asked again
-- Owner unclear: `_coding/ROUTING.md`. Goods conflict: `_coding/VALUES.md`. Another skill
-  takes over: `_coding/HANDOFF.md`
+- Size it before the first write. `T0`: one skill owns it, reversible, under three
+  files, acceptance in one sentence: act, and report in a sentence or two. Else
+  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+- Ask first only when reading leaves the deliverable or its acceptance open, or the
+  work is expensive to undo: one question, with the default taken if nobody answers

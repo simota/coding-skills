@@ -163,9 +163,10 @@ def _(r):
 
 @case("V21")
 def _(r): sub(r / f"{S}coding-test/SKILL.md",
-              """Each new test was seen red, then green (evidence: `executed`): predict the failing
-assert, break the code on purpose, run, restore. Never seen red is `inspected`.""",
-              "Each new test was seen red, then green: predict the failing assert.")
+              """A test is proved by watching it fail and then pass (evidence: `executed`).
+Both halves are required — a test that was never seen red is `inspected` at
+best, and the entry says why it could not be made to fail.""",
+              "A test is proved by watching it fail and then pass.")
 
 
 @case("V22")

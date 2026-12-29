@@ -63,8 +63,7 @@ fi
 cat .verify/scope.log
 
 notes='\b(TODO|FIXME|XXX|HACK)\b'
-hedges='\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|temporary (fix|hack|workaround|solution|measure|patch)|temporarily (disabled?|skip(ped)?|bypass(ed)?|ignored?|commented))\b'
-hedges+='|たぶん|おそらく|とりあえず|暫定|様子見|念のため|一旦(これ|この|仮|無視|無効|保留|スキップ)|(後|あと)で(直|対応|修正|実装|追加|削除|消|やる|考え)'
+hedges='\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|temporary|temporarily)\b|たぶん|おそらく|とりあえず|一旦|暫定|後で|様子見|念のため'
 comment='^[[:space:]]*(#|//|/\*|\*|--|<!--|;)|[[:space:]](#|//)[[:space:]]'
 pages='\.(md|mdx|rst|adoc)$'
 index='^((README|AGENTS|CLAUDE|REVIEW)\.md|docs/feature-map\.md|docs/plans/.*|\.github/.*|\.agents/.*|LICENSE.*)$'

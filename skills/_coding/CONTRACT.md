@@ -56,13 +56,13 @@ made. The residual lives in `open` and the report only.
 
 Absorbing an `OUT-OF-SCOPE` problem is how a two-file change becomes a twenty-file one.
 
-## The completion sweep
+## The completion sweep — never omitted
 
-Run the skill's `sweep.py` (`--help`), chained onto the last test command, with `--base` at the commit the run started on
+Run the skill's `sweep.py` (`--help`) with `--base` at the commit the run started on
 (after a rebase or merge onto a moved base: the commit the move made), `--not-mine` for
 what was dirty at the start, and `--evidenced` for each file a check that ran reached. It
-reads only what this run added, and ends in the line a handoff carries:
-`swept, 0 notes; 7 changed / 7 evidenced`. A run that wrote nothing has nothing to sweep.
+reads only what this run added, and ends in the line the report carries:
+`swept, 0 notes; 7 changed / 7 evidenced`.
 
 **A non-zero exit is not `DONE`.** A note it lists is removed, and what it said, if it was a
 residual, goes in `open`; a file it lists without evidence is checked, or goes in `open` as `UNVERIFIED`.

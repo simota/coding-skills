@@ -7,71 +7,98 @@ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 
 ## Owns
 
-Turning a settled shape into code that runs: new or changed behaviour, its wiring,
-and the checks that prove it.
+Turning a settled shape into code that runs: new behaviour, changed behaviour,
+and the wiring between them, with checks that prove the change. Ownership of
+adjacent work is defined in `registry/capabilities.yaml`.
 
 ## Before starting
 
-- Find where the codebase already does this and follow its shape, whatever you
-  would have chosen. **An unsafe precedent (an injection, a missing authorisation
-  check, a swallowed error, a race) is not copied**: fix the flaw in the copy and
-  report the original
-- A defect in code that already ran is `coding-debug`'s
+- **Find where this is already done.** One precedent in the codebase outranks
+  any general best practice. Follow its shape, including choices you would have
+  made differently. **The exception is a precedent that is unsafe or wrong**:
+  an injection, a missing authorisation check, a swallowed error, a race. Copy
+  the shape, fix the flaw in the copy, and report that the original carries it
+  (`_coding/VALUES.md` §4)
+- **A defect in code that already ran is `coding-debug`'s**, even when the cause
+  looks obvious (`registry/capabilities.yaml`). In code this run is writing, a
+  defect whose cause does not fit in one sentence is a stop too. Hand it to
+  `coding-debug` with the reproduction: implementing against a guessed cause
+  produces a second bug on top of the first
+- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
 <!-- deliver:sizing -->
-- Do a small reversible ask directly. Only when, after reading, the deliverable is still
-  open or a mistake is expensive to undo, ask one question with its default
-  (`_coding/SIZING.md`). What the request allows is not asked again
-- Owner unclear: `_coding/ROUTING.md`. Goods conflict: `_coding/VALUES.md`. Another skill
-  takes over: `_coding/HANDOFF.md`
+- Size it before the first write. `T0`: one skill owns it, reversible, under three
+  files, acceptance in one sentence: act, and report in a sentence or two. Else
+  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+- Ask first only when reading leaves the deliverable or its acceptance open, or the
+  work is expensive to undo: one question, with the default taken if nobody answers
 <!-- /deliver:sizing -->
 <!-- deliver:predict -->
-- Before the check that decides, write what it will show. Two misses in a row: stop
-  editing and read (`_coding/PREDICTION.md`)
+- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
 <!-- /deliver:predict -->
 
 ## Decide first
 
+- Here the tie usually goes to `_coding/VALUES.md` §4, the existing shape over the better shape,
+  with its carve-out: a precedent that is unsafe or wrong is not copied
+
 | Situation | How to proceed |
 |---|---|
-| No precedent, or nothing runs end to end yet | The thinnest end-to-end path first, then widen ([traps](playbooks/traps.md)) |
-| The code meets a network, a filesystem, another service or user input | [boundaries](playbooks/boundaries.md): what happens on each failure is decided, then written |
-| A person will see it: a screen, a chart, an email | [screens](playbooks/screens.md) |
-| Tempted to add a dependency | The standard library and current dependencies first |
-| A test fails and changing the test is the quick fix | Establish which is wrong. Bending the test deletes the evidence |
-| Something nearby wants tidying | Leave it, and say so. Behaviour change and cleanup never share a diff |
-| About to run it | Predict the observable: a status code, a value, a line. Where none can be written, the spec has a hole |
-| A claim is expensive to get wrong, and the human lets the code it cites leave the machine | [refute](refute.py) (`--help`) asks the other engines to break it |
+| No precedent anywhere | Get the thinnest end-to-end path running first, then widen |
+| The change spans more than about three files | Split it into steps that each leave the tree green |
+| The code meets something you do not control: network, filesystem, another service, user input | [boundaries](playbooks/boundaries.md) |
+| The change draws something a person sees: a screen, a component, a chart, an email | [screens](playbooks/screens.md) |
+| Tempted to add a dependency | Check the standard library and current dependencies first. Weigh install, upgrade, audit, and supply chain against the lines saved |
+| Nothing runs end to end yet, progress feels fast and unverifiable, or a diff is about to be handed off | [traps](playbooks/traps.md) |
+| The change would also tidy something nearby | Do not. Behaviour change and cleanup in one diff is unreviewable. Mark it and hand it to `coding-refactor` |
+| A test fails and the quickest fix is to change the test | Establish which is wrong first. Changing the test to match the code deletes the only evidence you had |
+| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+| About to run it for the first time | Predict the observable: the status code, the value written, the line logged. Where the prediction cannot be written, the spec has a hole, and it is cheaper to find it here |
 
 ## Always / Never
 
-- Always: get permission for what is irreversible, leaves the machine, or touches
-  secrets
-- Always: the host's written rules (its lint, its docs check, CONTRIBUTING) win
-  over this page
-- Never: guard against states that cannot occur. Validate where data arrives from
-  outside, once
-- Never: swallow an error, silence a warning, widen a type to `any`, or pass
-  `--no-verify`
-- Never: leave a debug print, commented-out code, a `TODO`, or a comment, except a
-  cited outside constraint, a directive a tool reads, a licence or provenance
-  header, or a test's oracle identifier. A name, a type or a test says it instead
+- Always: get permission first for anything irreversible, anything that leaves
+  the machine (push, deploy, send, publish), and anything touching secrets or
+  credentials
+- Always: match the surrounding naming, error handling, and level of abstraction
+- Always: build the means of checking the change alongside the change. A change
+  with no way to run it gets split into one that can be run
+- Always: handle the failure routes you decided to handle, and leave the ones
+  you decided not to as a deliberate, stated choice
+- Never: guard against states that cannot occur. Trust internal callers and
+  framework guarantees; validation belongs where data actually arrives from
+  outside (a user, a network, another system)
+- Never: swallow an exception, silence a warning, widen a type to `any`, or pass
+  `--no-verify` to make a failure disappear. The failure is the information
+- Never: leave commented-out code, a stray debug print, or a `TODO`, `FIXME` or
+  `#TODO(agent):` note. What is unfinished is a residual in `open`
+- Never: write a comment, except a cited outside constraint, a directive a tool reads, a
+  licence or provenance header, or a test's oracle identifier. What it would say becomes
+  a name, a type, a test or a lint rule, and what it would excuse is fixed (`_coding/CONTRACT.md`)
 
 ## Verify with
 
-Run it: the test, the request, the program, with the failure paths too (evidence:
-`executed`). Reading the diff back is `inspected`, and only where nothing can run.
+Confirm by running it: the test, the build, the request, the program (evidence:
+`executed`). Reading the diff back is `inspected` and supports completion only
+where nothing can be run, with the reason stated.
+
 <!-- deliver:report -->
-- Files written: end the last test command with `; python3 <this skill's directory>/sweep.py
-  --base <starting commit> --not-mine <paths dirty at the start> --evidenced <paths the
-  tests reached>`, and fix what it lists
-- It is done when every criterion was seen to hold and, where code changed, the full suite
-  or the required CI check is green. Else say what is missing (`_coding/CONTRACT.md`)
+- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+  file the run left. Fix each or report it as a residual, and report its last line
+- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+  and no page is written to say what the code says (`_coding/CONTRACT.md`)
 <!-- /deliver:report -->
 
 ## Done when
 
-Every criterion the request and the host's rules state was seen to hold.
+Every acceptance criterion is met, the change has been observed working rather
+than reasoned about, and the sweep balances.
 <!-- deliver:surface -->
-- Report in the reader's language and words: the result, what was checked, what they must
-  decide. Grades, tiers, status words, the sweep and skill names stay out (`_coding/REPORT.md`)
+- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+  reader must act on, a change of course, and each prediction with its outcome
+- Close with status and what changed, the sweep line, one line per residual a human must
+  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
 <!-- /deliver:surface -->

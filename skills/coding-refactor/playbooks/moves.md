@@ -65,17 +65,6 @@ for versions no longer running.
 - Rename with the tool, not by hand. A regex rename catches a substring in an
   unrelated identifier, and the resulting bug looks nothing like a rename
 
-## Moving code out of a module
-
-The old path is an interface: importers, `patch("old.path.NAME")`, a value assigned
-from outside (`old.TAX = ...`), a logger or a pickled class named after the module.
-
-- Re-export every public name from the old module, including those no test imports
-- Leave a value others assign to where they assign it, and pass it in at the call.
-  Read through a re-exported copy, the assignment has no effect and nothing fails
-- Keep the logger's name, and `__module__` where instances are pickled
-- Remove the old path only when the request says callers move too
-
 ## Sequencing a larger restructuring
 
 1. Add the new structure alongside the old one; nothing uses it

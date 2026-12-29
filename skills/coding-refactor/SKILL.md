@@ -7,69 +7,97 @@ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
 
 ## Owns
 
-Changing how code is organised with behaviour identical: extract, rename,
-deduplicate, delete the unused, move, or one mechanical substitution.
+Changing how code is organised without changing what it does: extracting,
+inlining, renaming, deduplicating, deleting the unused, moving things to where
+they belong, and applying one mechanical substitution across a codebase.
+Observable behaviour before and after must be identical, including error
+messages, ordering, and timing that anything depends on.
 
 ## Before starting
 
-- Name the difficulty this removes. "Cleaner" is churn
-- Run the tests that cover the code, and see what they do not reach
-- **List what others reach by the current location**: grep for importers of each
-  name, `module.NAME = `, `patch(`, dotted strings, logger and pickled names. Every
-  one still works after the move, from the old path, including a value others
-  replace at run time
+- **Name the specific difficulty this removes.** "Cleaner" is not a goal;
+  "this function is edited on every feature and nobody can tell which branch
+  applies" is. A refactor with no named difficulty is churn with a merge conflict
+- **Find the safety net before touching anything.** Which tests cover this? Run
+  them and confirm green *now*. If nothing covers it, that is the first piece of
+  work, not an afterthought ([safety-net](playbooks/safety-net.md))
+- **Confirm the code is correct.** Refactoring around a bug bakes it in and
+  hides where it lives. A defect found first goes to `coding-debug`
+- **Here `T0`** is a local rename; a module split is not
+- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
 <!-- deliver:sizing -->
-- Do a small reversible ask directly. Only when, after reading, the deliverable is still
-  open or a mistake is expensive to undo, ask one question with its default
-  (`_coding/SIZING.md`). What the request allows is not asked again
-- Owner unclear: `_coding/ROUTING.md`. Goods conflict: `_coding/VALUES.md`. Another skill
-  takes over: `_coding/HANDOFF.md`
+- Size it before the first write. `T0`: one skill owns it, reversible, under three
+  files, acceptance in one sentence: act, and report in a sentence or two. Else
+  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+- Ask first only when reading leaves the deliverable or its acceptance open, or the
+  work is expensive to undo: one question, with the default taken if nobody answers
 <!-- /deliver:sizing -->
 <!-- deliver:predict -->
-- Before the check that decides, write what it will show. Two misses in a row: stop
-  editing and read (`_coding/PREDICTION.md`)
+- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
 <!-- /deliver:predict -->
 
 ## Decide first
 
+- Here the tie usually goes to `_coding/VALUES.md` §4 the existing shape over the better shape:
+  two idioms cost every future reader more than one mediocre idiom
+
 | Situation | How to proceed |
 |---|---|
-| No test reaches what will move | Pin current behaviour first, edge cases and error messages included. Hard to call at all: [safety-net](playbooks/safety-net.md) |
-| Choosing the move | The smallest that removes the difficulty. A rename of stored names, or a restructuring in steps: [moves](playbooks/moves.md) |
-| Code moves to another module | Re-export every public name from the old one. A constant others assign to stays where they assign it and is read from there at call time: a re-exported copy ignores the patch |
-| Behaviour should change too, or a defect turns up | Not in this diff. Report it, or do it after |
-| It keeps growing | Stop at a green point where no caller is half-moved |
-| Blocks look alike | Merge them only if they change for the same reason |
-| Code looks unused | Prove it: grep, dynamic lookups, history. Then delete it |
-| A claim is expensive to get wrong, and the human lets the code it cites leave the machine | [refute](refute.py) (`--help`) asks the other engines to break it |
+| Choosing what move to make | [moves](playbooks/moves.md). Pick the smallest one that removes the named difficulty |
+| Nothing covers the code | [safety-net](playbooks/safety-net.md). Characterise current behaviour first, then refactor |
+| A behaviour change is also wanted | Refactor first, verify, commit. Then change behaviour separately. Never in one diff |
+| The refactor keeps growing | Stop at the next green point where every caller is wholly on the old structure or the new ([moves](playbooks/moves.md) § Sequencing a larger restructuring), commit, and record the rest as `DEFERRED`. A caller left half-moved is worse than either end state |
+| Duplication found in three places | Check whether they are the same thing or three things that currently look alike. Wrong abstraction costs more than duplication |
+| Code appears unused | Prove it: grep, dynamic dispatch check, then history. Then delete it. Do not comment it out |
+| The tests break during the refactor | Distinguish changed behaviour from broken imports or names. Revert behaviour changes; update only mechanical test references for the latter |
+| Someone else is working in these files | Coordinate or defer. A large refactor across an active branch is a merge conflict with a delay on it |
+| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+| About to run the safety net | Predict that it stays green and that nothing else moves. A refactor whose honest prediction includes a changed output is not a refactor |
 
 ## Always / Never
 
-- Always: one move at a time, tests after each
-- Always: leave no comment in the code a move touches, and add none: it becomes a
-  name or a test. A cited outside constraint, like all `_coding/CONTRACT.md` never
-  trims, is left alone
-- Never: change a return value or its type, an exception, a message, a log name or
-  an order
+- Always: take one move at a time, running the tests after each
+- Always: keep the tree green at every commit
+- Always: leave no comment in the code a move touches, and add none. A what
+  becomes the block's name: extract, rename, delete. A caution becomes a test
+  that fails when it is ignored; a type or lint rule narrowing what callers may
+  pass is `coding-implement`'s. An excuse is deleted, and the workaround under it
+  marked `OUT-OF-SCOPE`. A cited outside constraint, like all `_coding/CONTRACT.md` never trims, is left alone
+- Always: get permission before anything irreversible, anything that leaves the
+  machine, and anything touching secrets or credentials
+- Never: change behaviour. Not the return value in an edge case, not an error
+  message, not the log format, not the iteration order, not the exception type.
+  If any of those must change, this is `coding-implement`'s work
+- Never: introduce an abstraction for a second caller that does not exist
 
 ## Verify with
 
-The same checks pass before and after in one session, and the prediction is that no
-output moves (evidence: `executed`). For numeric or formatted output, compare old
-and new over many generated inputs.
+Behaviour preservation is proved by the same tests passing before and after,
+run in the same session (evidence: `executed`). Where nothing can be run and a
+mechanical transformation is uniform, a diff review is `inspected` evidence and
+the entry says why nothing could be run.
+
+- **Report what shrank.** Lines removed, branches removed, call sites
+  consolidated, dependencies dropped. A refactor that only moves code around and
+  removes nothing should say so, and justify itself on the named difficulty alone
 <!-- deliver:report -->
-- Files written: end the last test command with `; python3 <this skill's directory>/sweep.py
-  --base <starting commit> --not-mine <paths dirty at the start> --evidenced <paths the
-  tests reached>`, and fix what it lists
-- It is done when every criterion was seen to hold and, where code changed, the full suite
-  or the required CI check is green. Else say what is missing (`_coding/CONTRACT.md`)
+- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+  file the run left. Fix each or report it as a residual, and report its last line
+- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+  and no page is written to say what the code says (`_coding/CONTRACT.md`)
 <!-- /deliver:report -->
 
 ## Done when
 
-The difficulty is gone, every old entry point still works, and nothing a caller can
-observe changed.
+The named difficulty is gone. The same cases and assertions pass, the diff contains
+no behaviour change, and every commit in the sequence is independently green.
 <!-- deliver:surface -->
-- Report in the reader's language and words: the result, what was checked, what they must
-  decide. Grades, tiers, status words, the sweep and skill names stay out (`_coding/REPORT.md`)
+- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+  reader must act on, a change of course, and each prediction with its outcome
+- Close with status and what changed, the sweep line, one line per residual a human must
+  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
 <!-- /deliver:surface -->

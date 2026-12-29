@@ -1,8 +1,8 @@
 <!-- coding:contract -->
 # HANDOFF — passing work between coding skills
 
-A run whose work another skill or a later session takes over returns one. A person
-reads the report instead. It is the single place the facts live, and it is the
+Every `T1` and `T2` run returns one, whether the next reader is another skill, a
+person, or a later session. It is the single place the facts live, and it is the
 **record, not the report**: what a person reads is a bounded view over it
 (`_coding/REPORT.md`), never this object rendered field by field.
 
