@@ -28,7 +28,8 @@ class Check(unittest.TestCase):
         (self.root / "coding-tools" / "pins.py").write_text("", encoding="utf-8")
         (self.root / ".gitignore").write_text(".verify/\n", encoding="utf-8")
         for args in (["init", "-q"], ["add", "-A"],
-                     ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "base"]):
+                     ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+                      "commit", "-qm", "base"]):
             subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True)
         for name, value in (("ROOT", self.root), ("TOOLS", self.root / "coding-tools"),
                             ("RECORD", self.root / ".verify")):

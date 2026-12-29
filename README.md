@@ -18,5 +18,5 @@ python3 -m pip install -r coding-tools/requirements.txt
 make help
 ```
 
-The twelve `coding-*` skills this repository held are at commit `7755da3`.
+The twelve `coding-*` skills this repository held are at commit `4771260`.
 Links that `make link` made to them are removed with `make unlink`, run on that commit.

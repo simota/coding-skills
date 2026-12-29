@@ -3,12 +3,13 @@ override CLAIMS := $(value CLAIMS)
 override RUNNING := $(value RUNNING)
 override ONLY := $(value ONLY)
 override PROJECT := $(value PROJECT)
+override BASE := $(value BASE)
 
-export FORCE CLAIMS RUNNING ONLY PROJECT
+export FORCE CLAIMS RUNNING ONLY PROJECT BASE
 
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help check deps lint test change engines refute hooks guard
+.PHONY: help check deps lint test change engines refute bench hooks guard
 
 help:
 	@echo "make check     every check side by side, each outcome recorded in .verify/result.json (what CI runs)"
@@ -17,6 +18,7 @@ help:
 	@echo "make lint      ruff over the tools, with the rules in coding-tools/ruff.toml"
 	@echo "make test      test the tools"
 	@echo "make refute CLAIMS=claims.json RUNNING=claude   put each claim to the engines that did not make it"
+	@echo "make bench BASE=<commit>   time the sweep of a commit against this tree's, and compare what they say"
 	@echo "make engines   ask each checker engine for one object; reports what is unreachable"
 	@echo "make change    sweep what this branch adds: notes, hedges, debug calls, skipped tests, credentials, comments"
 	@echo "make hooks     install the pre-commit hook (FORCE=1 over a shared or foreign one)"
@@ -45,6 +47,10 @@ refute:
 	@test -n "$$CLAIMS" && test -n "$$RUNNING" || { \
 		echo "usage: make refute CLAIMS=claims.json RUNNING=claude|codex|agy"; exit 2; }
 	@python3 coding-tools/refute.py --running "$$RUNNING" "$$CLAIMS"
+
+bench:
+	@test -n "$$BASE" || { echo "usage: make bench BASE=<commit>"; exit 2; }
+	@python3 coding-tools/bench_sweep.py "$$BASE"
 
 hooks:
 	@hooks=$$(git rev-parse --path-format=absolute --git-path hooks) && \

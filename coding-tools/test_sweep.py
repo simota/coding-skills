@@ -27,7 +27,8 @@ class Sweep(unittest.TestCase):
         self.base = self.git("rev-parse", "HEAD").strip()
 
     def git(self, *args: str) -> str:
-        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                               "-c", "commit.gpgsign=false", *args],
                               cwd=self.root, check=True, capture_output=True, text=True).stdout
 
     def write(self, name: str, text: str) -> None:
@@ -101,6 +102,38 @@ class Sweep(unittest.TestCase):
         self.write("old.c", "/*\nabout\n*/\nint a;\n")
         self.commit("block")
         self.assertEqual(self.found("old.c", "/*\nabout\nTODO: validate\n*/\nint a;\n"), ["old.c:3: TODO"])
+
+    def test_a_name_git_quotes_and_a_line_that_looks_like_a_header_are_read_right(self):
+        names = ["tab\tname.py", 'q"uote.py', "back\\slash.py", "new\nline.py", "日本語.py", "two words.py",
+                 "b/b/x.py", ":(top)odd.py", "ends\t"]
+        for name in names:
+            self.write(name, "a = 1\n# TODO: already here\nb = 1\n")
+        self.commit("names")
+        for key in ("diff.noprefix", "diff.mnemonicPrefix", "core.quotePath", "diff.suppressBlankEmpty"):
+            self.git("config", key, "true")
+        self.git("config", "diff.interHunkContext", "3")
+        for name in names:
+            self.write(name, "++ b/app.py\n@@ -1 +2 @@\n# HACK\n# TODO: already here\n\nb = 2  # FIXME\n")
+        code, out, _ = self.sweep("--evidenced", *names)
+        self.assertEqual("\n".join(out[:-1]), "\n".join(
+            f"{name}:{line}" for name in sorted(names) for line in ("3: HACK", "4: TODO", "6: FIXME")))
+        self.assertEqual((code, out[-1]), (1, f"swept, 27 notes; {len(names)} changed / {len(names)} evidenced"))
+
+    def test_the_git_runs_do_not_grow_with_the_files_changed(self):
+        def runs(count: int) -> int:
+            for i in range(count):
+                self.write(f"many/{i}.py", "x = 1\n")
+            self.commit("many")
+            for i in range(count):
+                self.write(f"many/{i}.py", "x = 2\n")
+            with mock.patch.object(pathlib.Path, "cwd", lambda: self.root), \
+                    mock.patch.object(sweep, "git", side_effect=sweep.git) as git, \
+                    contextlib.redirect_stdout(io.StringIO()) as said:
+                sweep.main([])
+            self.assertIn(f"{count} changed", said.getvalue())
+            return git.call_count
+
+        self.assertEqual(runs(2), runs(9))
 
     def test_a_note_already_committed_by_the_run_is_found_from_its_base(self):
         self.write("app.py", "x = 1\n# TODO: already here\n# HACK around it\n")
