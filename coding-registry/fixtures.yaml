@@ -157,6 +157,11 @@
 - ask: "what state is this codebase in, any rot I should know about before starting"
   expect: coding-garden
 
+- ask: "run a garden pass on this repo and fix what it finds"
+  expect: coding-garden
+- ask: "check the whole tree for rot and clean up everything you find"
+  expect: coding-garden
+
 - ask: "what is the capital of France"
   expect: none
 - ask: "translate 'good morning' into Japanese"

@@ -59,3 +59,12 @@ plan-to-zero:
   oracle: "no unresolved flaw of rank 1-3, and one full pass over every view and seam adds none"
   checker: other-engine
   max_cycles: 3
+
+garden-to-zero:
+  pattern: loop
+  when: "run a garden pass and have what it finds fixed"
+  chain: [coding-garden, coding-setup, coding-debug, coding-test, coding-refactor, coding-implement]
+  gate: "every finding is agreed, or held for the human, before the first edit"
+  oracle: "the gate is green, no agreed finding is left, none went quiet by a loosened check, and one whole pass adds none"
+  checker: rerun
+  max_cycles: 4

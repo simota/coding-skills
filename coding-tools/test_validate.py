@@ -280,6 +280,11 @@ def _(r):
     sub(r / "coding-registry/routes.yaml", "checker: ", "checker: nosuchengine  # ")
 
 
+@case("V32-rerun-writes")
+def _(r):
+    sub(r / "coding-registry/routes.yaml", "chain: [coding-garden, coding-setup,", "chain: [coding-setup,")
+
+
 @case("V32-single")
 def _(r):
     sub(r / "coding-registry/harness.yaml",

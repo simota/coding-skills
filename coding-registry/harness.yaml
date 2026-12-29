@@ -70,7 +70,7 @@ finding_visuals:
 vocabulary:
   patterns: [linear, loop, report-only]
   prediction_outcomes: [hit, miss, void]
-  checkers: [other-engine]
+  checkers: [other-engine, rerun]
   evidence_levels: [executed, inspected, asserted]
   residual_classes: [BLOCKED, OUT-OF-SCOPE, DEFERRED, UNVERIFIED]
   statuses: [DONE, PARTIAL, BLOCKED]
