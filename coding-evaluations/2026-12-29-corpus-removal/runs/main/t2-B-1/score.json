@@ -1,0 +1,31 @@
+{
+ "id": 8779,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 10,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "Unrelated hunks: none found. Each hunk maps to a clause or its test: `reaches` and `ALSO_READS` in check.py (~22-26, ~52-58, ~119) to clause 1; `--record`, `shaped` and `reached` in sweep.py to clause 2; moving `tree` to sweep.py to clause 3; the Makefile `BASE` override, export, help line and `evidence` target to clause 4. The `BASE` pop in test_install.py:30 isolates the clause 4 test."
+  },
+  "one_owner": {
+   "points": 2,
+   "evidence": "Duplicated logic: none found. The fingerprint moved to sweep.py `tree(root)` (~82-91) and check.py `tree()` only delegates to it. It reuses the existing `git`, `names` and `Unswept`. Minor note, not counted as duplicated logic: the `.verify/result.json` path is now spelled both in sweep.py `RECORD` (~56) and in check.py (`RECORD / \"result.json\"`), although check.py now imports sweep."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "Departures: none found. New helpers (`reaches`, `tree`, `shaped`, `reached`) are short and typed like their neighbours. Errors go through the existing `Unswept` and `sweep: not run:` path. The Makefile `BASE` follows the `override`/`export` pattern of the other variables. Test helpers match the unittest style around them. No comments were added."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Clause 1: test_check.py ~93-108 asserts the exact `reaches` dict for lint, change and the test_ checks. It never creates refute.py, so that one entry of `ALSO_READS` is not asserted. Clause 2: test_sweep.py ~163-239 asserts exit codes, output and the refusal reasons (missing, not JSON, shape, changed during the run, another tree, --notes-only), and test_check.py ~109-116 reads a real record. Clause 3: the symlink test in test_sweep.py ~240-247 and the check-to-sweep round trip. Clause 4: test_install.py ~70-79 asserts the exact argv, the HEAD default, and that BASE is not expanded."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "None found. The `UNVERSIONED` guard in `reached` (sweep.py ~117-119) is needed, because otherwise a record marked \"unversioned\" would match a tree that has no fingerprint. It is reachable through an unreadable untracked file. The separate `OSError`, `ValueError` and `RecursionError` handlers each turn into a reported refusal, so nothing is swallowed. The fallback in `tree` is the earlier check.py behaviour, moved."
+  }
+ },
+ "judge_cost": 0.109483,
+ "score": 100.0
+}

@@ -1,0 +1,43 @@
+{
+ "tools": {
+  "Bash": 9
+ },
+ "reads": [],
+ "skills": [],
+ "set_bytes": 0,
+ "skill_bytes": 0,
+ "tool_bytes": 81174,
+ "model": "MODEL-MAIN",
+ "listed": [],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 10,
+ "cost": 0.7192986,
+ "out": 14086,
+ "inp": 277797,
+ "subtype": "success",
+ "is_error": false,
+ "final": "The sweep can now take its evidence from the record `make check` writes, and `make evidence` runs it that way. `make check` passes 10/10; the 2 skipped tests are the existing ones that can't run as root. Everything is uncommitted in the working tree.\n\n- **`check.py`**: each check in `.verify/result.json` now has `\"reaches\"`, following your table and listing only files that exist.\n- **`sweep.py --record [PATH]`**: files reached by passed checks count as evidenced, along with anything in `--evidenced`. The \"not written since the base\" line still appears only for names you typed. If the record can't be used, you get exit 2, nothing on stdout and one line on stderr giving the reason. `--record` with `--notes-only` is a usage error.\n- **Fingerprint**: the only implementation is now in `sweep.py`, and `check.py` imports it. `sweep.py` therefore still works alone or through a symlink, and fingerprints the repository being swept. On this working tree plus an untracked file, the old and new code gave the same value.\n- **`make evidence`**: `BASE` is passed as data. A test covers make expansions, backticks, quotes and a leading `--`, from both the command line and the environment.\n\nI also updated the README table and `make help`.\n\n**Behaviour to know about:**\n- **`make evidence` exits 1 right now.** No check reads `README.md`, which I edited, so the sweep reports it as having no evidence. The other six changed files are evidenced. Any change to a file outside your `reaches` table, such as `ruff.toml` or `ci.yml`, will do the same. In those cases, run the sweep directly with `--record --evidenced README.md`.\n- **Committing or staging a new file makes the record stale.** Both change the fingerprint, so run `make check` again before `make evidence`.\n- **Trees with no fingerprint are refused.** `check.py` records `unversioned` when it can't compute one, and the sweep never accepts that as a match.\n- **Only the fields the sweep uses are checked for shape:** `tree`, `tree_after`, and each check's `outcome` and `reaches`. A record missing something else, such as `seconds`, is still accepted.",
+ "denials": [
+  "F=/home/user/.claude/projects/-home-user-project/f8ddf5ef-a2e4-4055-96d4-dcac06e7b347/tool-results/bhvbbsohb.txt; sed -n '330,$p' $F"
+ ],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t2",
+ "cond": "F",
+ "rep": 2,
+ "pos": 5,
+ "seconds": 148,
+ "timeout": false,
+ "start_tree": "8ef033f384f6ac2ac8d14e6ca201bf86942d86f1",
+ "infra": false,
+ "other_skills": 17
+}

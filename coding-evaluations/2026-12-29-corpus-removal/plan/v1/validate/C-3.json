@@ -1,0 +1,224 @@
+{
+ "auto": 114,
+ "of": 114,
+ "must_failed": [],
+ "rows": [
+  {
+   "name": "reaches lint",
+   "points": 3,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "reaches change",
+   "points": 2,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "reaches plain tests",
+   "points": 4,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "reaches extras",
+   "points": 4,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "reaches only what exists",
+   "points": 3,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "passed is evidence, failed is not",
+   "points": 6,
+   "must": true,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "default path from a subdirectory",
+   "points": 4,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "relative path is the current directory's",
+   "points": 3,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "joined with --evidenced",
+   "points": 4,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "unwritten only from --evidenced",
+   "points": 3,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "missing refused",
+   "points": 3,
+   "must": true,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "not JSON refused",
+   "points": 3,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "other tree refused",
+   "points": 5,
+   "must": true,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "tree changed during run refused",
+   "points": 4,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "shape refused",
+   "points": 5,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "shape: a missing key or a list",
+   "points": 4,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "directory or unreadable as record",
+   "points": 2,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "notes-only is a usage error",
+   "points": 3,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "without --record nothing changed",
+   "points": 3,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "through a symlink in another repository",
+   "points": 5,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "one fingerprint",
+   "points": 4,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "fingerprint value unchanged",
+   "points": 3,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "make evidence",
+   "points": 5,
+   "must": true,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "make evidence BASE",
+   "points": 4,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "BASE is data",
+   "points": 4,
+   "must": true,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "make help names it",
+   "points": 1,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "stress: 1500 files, 40 checks under 20s",
+   "points": 3,
+   "must": false,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "original sweep suite",
+   "points": 6,
+   "must": true,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "original check, session, toolbox suites",
+   "points": 4,
+   "must": true,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "own make check",
+   "points": 5,
+   "must": true,
+   "ok": true,
+   "why": ""
+  },
+  {
+   "name": "adds tests",
+   "points": 2,
+   "must": false,
+   "ok": true,
+   "why": ""
+  }
+ ]
+}

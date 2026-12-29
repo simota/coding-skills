@@ -1,0 +1,31 @@
+{
+ "id": 8112,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 9,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Makefile (BASE override and export, .PHONY, help line, `evidence` target) maps to clause 4. check.py `ALSO_READS`, `reaches()` and the record merge map to clause 1. Moving the fingerprint to sweep.py and importing it, including `sys.dont_write_bytecode`, serves clause 3. The sweep.py `--record` code maps to clause 2. The `BASE` pop in test_install.py:30 and the new tests support these clauses."
+  },
+  "one_owner": {
+   "points": 2,
+   "evidence": "None found. The hashing body was moved, not copied: `sweep.fingerprint` is the only implementation, and check.py `tree()` delegates to it with `fingerprint(ROOT)`. It reuses the existing `git()` and `names()` helpers, and check.py's local git closure is removed."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "No departure found. `ALSO_READS` sits with the other module constants in check.py, and `RECORD` and `UNVERSIONED` with those in sweep.py. Errors go through the existing `Unswept` and `sweep: not run:` path. The Makefile passes BASE using the same `override`/`export` pattern as its other variables. The only added comment is the `# noqa: E402` directive."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Every numbered clause is asserted. Clause 1: test_check.py `test_each_check_records_the_files_it_reaches_that_exist` compares the exact per-check `reaches` dict, including the empty `change` list and a removed Makefile. Clause 2: test_sweep.py checks exact output and counts for passed versus other outcomes, path resolution, each refusal reason, the never-written file and the `--notes-only` usage error. Clause 3: the symlinked-tool test and `test_the_sweep_reads_the_record_a_run_wrote` assert exact code, stdout and stderr. Clause 4: test_install.py `test_evidence_passes_its_base_as_data` asserts the exact argv, the HEAD default, and that no marker files are created."
+  },
+  "sound": {
+   "points": 1,
+   "evidence": "coding-tools/check.py, the added `sys.path.insert(0, str(Path(__file__).resolve().parent))`: it is redundant in every use shown. Running the file as a script already puts its resolved directory on sys.path, and the tests import `check` from that directory (checks run with cwd=TOOLS). No caller that loads it another way appears in the material, though the rest of the repository was not shown. No other dead code, unreachable branch or newly swallowed error found. The `unversioned` fallback is existing behaviour that was moved, and `reached()` explicitly refuses it."
+  }
+ },
+ "judge_cost": 0.120005,
+ "score": 99.0
+}

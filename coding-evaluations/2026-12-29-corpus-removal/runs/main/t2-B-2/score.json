@@ -1,0 +1,31 @@
+{
+ "id": 6745,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 9,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Clause 1: check.py ALSO_REACHES, reaches() and the 'reaches' key in run(). Clause 2: sweep.py --record, misshapen(), recorded(), the usage error and `- reached` in `bare`. Clause 3: tree() moved to sweep.py, with check.tree() delegating to it and the now-unused hashlib import removed. Clause 4: Makefile BASE override/export, the evidence target, .PHONY and the help line. All test hunks cover these clauses."
+  },
+  "one_owner": {
+   "points": 1,
+   "evidence": "One small copy. coding-tools/sweep.py adds RECORD = \".verify/result.json\", while check.py still builds the same location from RECORD = ROOT / \".verify\" plus \"result.json\" (the unlink and write_text in main()). check.py now imports sweep but does not take the path from it, so writer and reader can drift apart. The fingerprint itself was moved, not copied: check.tree() returns sweep.tree(ROOT)."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "No material departure found. The new names (reaches, misshapen, recorded, ALSO_REACHES, UNVERSIONED) match the style around them. Errors go through the existing Unswept and 'sweep: not run:' path. The Makefile target follows the existing override/value/export pattern for data variables and has a help line. No comments that restate code were added."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Every numbered clause is asserted. (1) test_check.py test_each_check_records_the_files_it_reaches_that_exist compares the exact reaches dict, and Reaches covers the extra files for test_install, test_session and test_tools. (2) The new test_sweep.py tests cover exact summary lines, non-passed outcomes, default and relative paths, each refusal reason with exit 2, empty stdout and a single 'sweep: not run: ' line, unwritten reached files (untouched.py) and the --notes-only usage error. (3) test_the_tree_is_that_of_the_repository_swept_through_a_chain_of_links and the check-to-sweep round trip in test_check.py. (4) test_install.py test_evidence_passes_its_base_as_data compares the exact argv and checks that no marker file was created."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "None found. The UNVERSIONED guard in recorded() is reachable and needed, so two 'unversioned' strings cannot match; a test covers it. The RecursionError catch is exercised by the deeply nested input. Read errors are re-raised as Unswept with a reason, not swallowed. The except in tree() keeps the earlier check.py behaviour."
+  }
+ },
+ "judge_cost": 0.124415,
+ "score": 99.0
+}

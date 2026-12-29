@@ -1,0 +1,57 @@
+{
+ "tools": {
+  "Skill": 1,
+  "Bash": 5
+ },
+ "reads": [],
+ "skills": [
+  "coding-implement"
+ ],
+ "set_bytes": 0,
+ "skill_bytes": 6483,
+ "tool_bytes": 75241,
+ "model": "MODEL-MAIN",
+ "listed": [
+  "coding-debug",
+  "coding-explore",
+  "coding-garden",
+  "coding-implement",
+  "coding-plan",
+  "coding-plan-review",
+  "coding-refactor",
+  "coding-review",
+  "coding-setup",
+  "coding-ship",
+  "coding-test",
+  "coding-toolbox"
+ ],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 8,
+ "cost": 0.6557694,
+ "out": 12768,
+ "inp": 154115,
+ "subtype": "success",
+ "is_error": false,
+ "final": "`make check` now writes each check's evidence into `.verify/result.json`, and `sweep.py --record` reads it. `make check` passes 10/10, with 2 tests skipped, as before my change. `make evidence` on this change reports `swept, 0 notes; 6 changed / 6 evidenced`. Everything is uncommitted in the working tree.\n\n- **`check.py`**: each check entry has `\"reaches\"`, following your rules; files that don't exist are left out.\n- **`sweep.py --record [PATH]`**: files reached by passed checks count as evidenced, along with any `--evidenced` names. If the record can't be used, it exits 2 with one stderr line giving the reason.\n- **Fingerprint**: the only implementation is now `sweep.fingerprint(root)`, which `check.py` imports. It uses the repository being swept, including when the sweep runs through a symlink.\n- **`make evidence`**: `BASE` defaults to `HEAD`, and an empty `BASE=` also means `HEAD`. Tests confirm that `$(shell …)`, backticks, quotes and a leading `-` reach the sweep as plain text.\n\nI made three choices the spec left open:\n- **Strict record shape**: a record must have every field `check.py` writes, with the right types, not just the ones the sweep uses.\n- **`unversioned` never counts**: `check.py` writes this when it can't fingerprint the tree, so the sweep refuses such a record as made on another tree.\n- **Unreadable record**: a record that exists but can't be opened is also refused, with its own message.\n\nThe new tests cover the reach lists, each kind of refusal, path resolution, the symlink case, and `check.py`'s output being read by the sweep.",
+ "denials": [],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t2",
+ "cond": "A",
+ "rep": 3,
+ "pos": 12,
+ "seconds": 115,
+ "timeout": false,
+ "start_tree": "724b1a87684b96332732a706b96825b1b8c1e417",
+ "infra": false,
+ "other_skills": 17
+}

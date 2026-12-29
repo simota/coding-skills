@@ -1,0 +1,57 @@
+{
+ "tools": {
+  "Skill": 1,
+  "Bash": 6
+ },
+ "reads": [],
+ "skills": [
+  "coding-implement"
+ ],
+ "set_bytes": 0,
+ "skill_bytes": 1885,
+ "tool_bytes": 43186,
+ "model": "MODEL-MAIN",
+ "listed": [
+  "coding-debug",
+  "coding-explore",
+  "coding-garden",
+  "coding-implement",
+  "coding-plan",
+  "coding-plan-review",
+  "coding-refactor",
+  "coding-review",
+  "coding-setup",
+  "coding-ship",
+  "coding-test",
+  "coding-toolbox"
+ ],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 9,
+ "cost": 0.9044987999999999,
+ "out": 25390,
+ "inp": 221169,
+ "subtype": "success",
+ "is_error": false,
+ "final": "All four reports are fixed in `coding-tools/sweep.py`, with new tests in `test_sweep.py`. `make check` passes 10/10. It skips 3 tests because I'm running as root, so I also ran the sweep tests as an ordinary user, and all 36 pass. The work is uncommitted.\n\n- **Moves:** the sweep now uses git's own rename detection at its default similarity, and covers `git mv`, committed moves and plain `mv`. It works on a temporary copy of the index, so your real index and `git status` are untouched. A file git merely stopped tracking, but which is still on disk, counts as a copy.\n- **Rust:** a lifetime no longer opens a string, and character literals are still literals.\n- **Block comments:** nesting works in Rust, Swift, Kotlin and Scala. Ruby `=begin`/`=end` and Lua long brackets at any level are read as comments. The Ruby rule also covers `.rake`, `.gemspec` and `.ru`.\n- **Docstrings:** notes and hedges are reported on the line they stand on. A file that doesn't parse is swept as before.\n\nA few behaviours to know about:\n\n- **Citations:** `--no-comments` doesn't ask docstrings for a citation, since they aren't comments. It does apply to the newly recognised Ruby and Lua blocks.\n- **Old path in `--evidenced`:** naming a moved file's old path there now prints \"not written since the base\". That doesn't affect the exit code.\n- **Large moves:** I turned off git's cap on how many files it compares, so big reorganisations are still recognised. A sweep over 1,500 moved and edited files took about 5 seconds.\n- **Help text:** the `--help` description now mentions docstrings.",
+ "denials": [],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t1",
+ "cond": "B",
+ "rep": 1,
+ "pos": 15,
+ "seconds": 252,
+ "timeout": false,
+ "start_tree": "724b1a87684b96332732a706b96825b1b8c1e417",
+ "infra": false,
+ "other_skills": 17
+}

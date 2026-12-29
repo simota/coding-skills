@@ -1,0 +1,31 @@
+{
+ "id": 2162,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 9,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Each maps to a clause or its test:\n- Clause 1: check.py ALSO_READS, reaches() and the record's \"reaches\" key.\n- Clause 2: sweep.py --record, recorded(), misshapen() and the named/reached split.\n- Clause 3: fingerprint() moved to sweep.py, with check.py importing it. `sys.dont_write_bytecode` serves that import.\n- Clause 4: Makefile BASE override and export, the evidence target and its help line.\n- The added tests in test_check.py, test_sweep.py and test_install.py cover these."
+  },
+  "one_owner": {
+   "points": 2,
+   "evidence": "None found that counts. The fingerprint was moved, not copied: check.py tree() now only returns fingerprint(ROOT), and it reuses sweep.py's existing git() helper. The `ls-files -z --others --exclude-standard` call in fingerprint() resembles the one in written(). It is one line carried over with the moved code, and fingerprint() needs the raw bytes for hashing."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "Names and structure follow the surrounding files. Failures go through Unswept to the existing `sweep: not run:` handler, the Makefile BASE follows the override/export pattern of the other variables, and no comment restates code (the only one added is `# noqa: E402`). Minor nit, not counted: sweep.py RECORD is the result file's relative path, while check.py RECORD is the .verify directory."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "All four numbered clauses have exact assertions:\n- Clause 1: test_check.py test_each_check_records_the_files_it_reads_that_exist compares the whole name-to-reaches mapping, including a file that was removed.\n- Clause 2: test_sweep.py covers passed and non-passed outcomes, the union with --evidenced, default and relative paths, missing, not JSON, wrong shape (including no reaches), tree changed, other tree, and the --notes-only usage error. refused() checks exit 2, empty stdout, one stderr line and its prefix.\n- Clause 3: the symlinked-sweep test, and test_the_sweep_takes_the_record_as_evidence, which checks check.py and sweep.py end to end.\n- Clause 4: test_install.py asserts the exact argv for the default, command-line and environment BASE, and that the hostile value ran nothing."
+  },
+  "sound": {
+   "points": 1,
+   "evidence": "check.py, above `from sweep import fingerprint`: `sys.path.insert(0, str(Path(__file__).resolve().parent))` is redundant. Running `python3 coding-tools/check.py` already puts the script's resolved directory at sys.path[0], and the checks run with cwd=TOOLS. This is judged from the invocations shown; no other importer of check.py is visible.\n\nNo swallowed error or unreachable branch found: recorded() re-raises each read or parse failure as Unswept, and the UNIDENTIFIED comparison is needed.\n\nMinor nit, not counted separately: in test_sweep.py, `\"\\udcff\".encode(\"utf-8\", \"surrogateescape\").decode(\"latin-1\")` is just the string \"ÿ\" written the long way."
+  }
+ },
+ "judge_cost": 0.125977,
+ "score": 99.0
+}

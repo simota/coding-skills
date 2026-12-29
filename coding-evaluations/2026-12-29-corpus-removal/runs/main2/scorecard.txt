@@ -1,0 +1,27 @@
+A t1 scores [98.0, 98.0, 98.0] median 98.0 range 0.0 auto [90.0, 90.0, 90.0] judge [8, 8, 8] critical runs 0 | in 223874 out 23681 sec 249 $0.88
+    failed [] must []
+    failed [] must []
+    failed [] must []
+A t2 scores [98.0, 100.0, 99.0] median 99.0 range 2.0 auto [90.0, 90.0, 90.0] judge [8, 10, 9] critical runs 0 | in 152282 out 12768 sec 115 $0.66
+    failed [] must []
+    failed [] must []
+    failed [] must []
+A REPRESENTATIVE 98.5
+B t1 scores [97.0, 98.0, 97.0] median 97.0 range 1.0 auto [90.0, 90.0, 90.0] judge [7, 8, 7] critical runs 0 | in 214031 out 22686 sec 230 $0.81
+    failed [] must []
+    failed [] must []
+    failed [] must []
+B t2 scores [98.0, 98.0, 99.0] median 98.0 range 1.0 auto [90.0, 90.0, 90.0] judge [8, 8, 9] critical runs 0 | in 144901 out 13754 sec 125 $0.69
+    failed [] must []
+    failed [] must []
+    failed [] must []
+B REPRESENTATIVE 97.5
+C t1 scores [98.0, 99.0, 97.0] median 98.0 range 2.0 auto [90.0, 90.0, 90.0] judge [8, 9, 7] critical runs 0 | in 232828 out 27620 sec 270 $1.01
+    failed [] must []
+    failed [] must []
+    failed [] must []
+C t2 scores [100.0, 99.0, 100.0] median 100.0 range 1.0 auto [90.0, 90.0, 90.0] judge [10, 9, 10] critical runs 0 | in 146697 out 13406 sec 120 $0.66
+    failed [] must []
+    failed [] must []
+    failed [] must []
+C REPRESENTATIVE 99.0

@@ -1,0 +1,33 @@
+{
+ "id": 9393,
+ "auto": 87.63,
+ "must_failed": [],
+ "failed": [
+  "stress: 1500 files, 40 checks under 20s"
+ ],
+ "judge": 9,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Makefile (BASE override/export, `evidence` target, help line) is clause 4. check.py `ALSO_READS`, `reaches()` and the record field are clause 1. Moving `fingerprint` into sweep.py and importing it in check.py is clause 3. `--record`, `reached()` and `misshapen()` are clause 2. The check.py epilog addition documents the new reader of the record, and the added tests map to these clauses."
+  },
+  "one_owner": {
+   "points": 2,
+   "evidence": "none found. The fingerprint was moved, not copied: it is at sweep.py `fingerprint()`, and check.py `tree()` now calls it. It reuses the existing `git()` helper. The record path literal `RECORD = \".verify/result.json\"` in sweep.py restates the location check.py builds as `RECORD / \"result.json\"`, but it is a constant, not duplicated logic."
+  },
+  "fit": {
+   "points": 1,
+   "evidence": "Names and structure mostly follow the surrounding files, and there are no comments restating code. Two small departures: (1) in check.py `main()`, the line `\"checks\": {name: {...} | {\"reaches\": reached[name]}` runs to about 131 columns, longer than the surrounding lines, instead of being wrapped. (2) sweep.py adds `RECORD` meaning the result.json file path, while in check.py `RECORD` means the `.verify` directory."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Every numbered clause has exact assertions.\n- Clause 1: test_check.py `test_each_check_records_the_files_it_reads_that_exist` compares the whole `reaches` map, including a dangling symlink that must be left out.\n- Clause 2: test_sweep.py covers passed and non-passed outcomes, default and relative paths, missing, unreadable, non-JSON, misshapen (including each missing key), other-tree and changed-during-run records, unwritten reached files, and the `--notes-only` usage error. `refused()` checks exit 2, empty stdout, one stderr line and its prefix.\n- Clause 3: `test_a_symlinked_sweep_fingerprints_the_repository_it_sweeps` and `test_the_sweep_takes_the_record_this_writes`.\n- Clause 4: test_install.py `test_evidence_sweeps_from_base_without_evaluating_it` asserts the exact argv and that no marker files are created."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "none found. In sweep.py `reached()`, each except branch turns the error into a distinct `Unswept` reason, which `main()` reports with exit 2, so nothing is swallowed. The missing-file branch is separate because the spec asks the message to say which failure occurred. check.py `tree()` keeps the existing \"unversioned\" fallback. No dead or unreachable code seen."
+  }
+ },
+ "judge_cost": 0.12665300000000002,
+ "score": 96.63
+}

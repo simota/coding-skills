@@ -1,0 +1,31 @@
+{
+ "id": 9733,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 9,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. check.py maps to clauses 1 and 3, sweep.py to clauses 2 and 3, the Makefile (BASE override and export, .PHONY, help line, `evidence` target) to clause 4, and the three test files cover those. The README.md rows (lines 9-10) aren't named by a clause, but they only document the behaviour of clauses 1 and 2, so I don't count them as unrelated."
+  },
+  "one_owner": {
+   "points": 1,
+   "evidence": "One small copy: the record's location is now defined twice. sweep.py adds `RECORD = pathlib.PurePath(\".verify\", \"result.json\")`, while check.py keeps `RECORD = ROOT / \".verify\"` plus the literal \"result.json\" in main(), even though check.py now imports sweep and could use `sweep.RECORD`. The fingerprint itself has a single implementation: it moved to sweep.fingerprint, reuses sweep.git, and check.tree() delegates to it."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "No significant departure found. New constants (ALSO_READ, RECORD_SHAPE, CHECK_SHAPE, UNVERSIONED), functions, Unswept error messages, the Makefile `$${BASE:-HEAD}` target and the test style follow the surrounding files, and no comments were added. Minor nit, not scored: `RECORD` names a directory in check.py but a file path in sweep.py."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "All four clauses have exact assertions.\n- Clause 1: test_check.py `test_each_check_records_the_files_it_reaches` compares the full reaches dict, and `test_a_file_that_does_not_exist_is_not_reached` covers missing files.\n- Clause 2: test_sweep.py covers passed and other outcomes, default and relative paths, unwritten reached files, each refusal reason (exit 2, empty stdout, one prefixed stderr line), a missing key including `reaches`, and the --notes-only usage error.\n- Clause 3: the symlink test, the no-fingerprint test and test_check.py `test_the_sweep_accepts_the_record_this_writes`.\n- Clause 4: test_install.py `test_evidence_passes_its_base_without_evaluating_it` asserts the exact argv with hostile, empty and unset BASE, and that no marker files appear."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "None found. The `now == UNVERSIONED` branch in reached() is needed, because otherwise two \"unversioned\" strings would compare equal. The `return UNVERSIONED` on error in fingerprint() keeps the old tree() behaviour, and the sweep turns it into a refusal. Each separate except clause in reached() produces its own message. No dead or unreachable code."
+  }
+ },
+ "judge_cost": 0.113005,
+ "score": 99.0
+}

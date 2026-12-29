@@ -1,0 +1,31 @@
+{
+ "id": 8200,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 9,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. In coding-tools/sweep.py: the `moves`/`on_disk` code, the `git()` `given`/`index` arguments and `added(source=)` serve clause 1. The `RUST` row serves clause 2. `NESTING`/`closing` and the Lua and Ruby rows serve clause 3. `docstrings` and the help-text edit serve clause 4. `Token` and `PYTHON` support those changes. The test_sweep.py additions map to the same clauses."
+  },
+  "one_owner": {
+   "points": 1,
+   "evidence": "coding-tools/sweep.py:28: `RUST` retypes the double-quoted string branch `\"(?:\\\\.|[^\"\\\\\\n])*\"` already written in `STRING` (line 23) instead of sharing it. The new `.rs` row (line 35) also repeats the C-family comment pattern `//[^\\n]*|{BLOCK}`. I count this as one small copy, all in the Rust rule. `PLAIN` is correctly factored out and shared by the Ruby and fallback rows."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "none found. New constants sit with the other regex constants, language rules stay in the `SYNTAX` table, and `Token`, `moves`, `on_disk` and `docstrings` follow the file's naming and typing style. No comments restate code. The tests use the existing `subTest`, `write`, `commit` and `found` helpers."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "All four clauses have exact-output assertions in coding-tools/test_sweep.py.\n1: `test_a_moved_file_is_judged_by_the_lines_the_run_changed` covers git mv, committed and plain moves, with and without edits, checking the counts and that git status is unchanged. The copy, rewrite, symlink and unreadable-file tests cover the edges.\n2: `test_a_rust_lifetime_opens_no_literal`.\n3: the nesting, Ruby and Lua block-comment tests.\n4: `test_a_docstring_is_prose_and_another_string_is_not`, including an async def, other strings and a file that does not parse."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "none found.\n- The early return in `moves` (sweep.py, `here.keys() >= set(tracked)`) is a shortcut that skips building a scratch index when no tracked path is gone. I do not count it as a redundant special case.\n- `if texts[p] else set()` in `main` keeps unreadable-as-text moved entries, such as symlinks and binaries, out of the blob-to-file diff.\n- The `except` in `docstrings` implements clause 4's fallback for files that do not parse.\n- The `OSError: continue` in `on_disk` only leaves the path out of the scratch index, and `readable` still reads changed paths and reports errors.\n\nThis is from reading the diff; I did not run the code."
+  }
+ },
+ "judge_cost": 0.130986,
+ "score": 99.0
+}

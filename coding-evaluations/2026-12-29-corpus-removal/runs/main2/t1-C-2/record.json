@@ -1,0 +1,41 @@
+{
+ "tools": {
+  "Bash": 5
+ },
+ "reads": [],
+ "skills": [],
+ "set_bytes": 0,
+ "skill_bytes": 0,
+ "tool_bytes": 42442,
+ "model": "MODEL-MAIN",
+ "listed": [],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 6,
+ "cost": 0.9005766000000001,
+ "out": 25735,
+ "inp": 169084,
+ "subtype": "success",
+ "is_error": false,
+ "final": "All four reports are fixed in `coding-tools/sweep.py`, with tests for each in `test_sweep.py`. `make check` passes 10/10. It skips 3 tests here because I'm root, so I also ran the sweep tests as a non-root user, and all 36 passed. The work is uncommitted in the working tree.\n\n1. **Moves:** git's rename detection now also sees untracked files, so `git mv`, a committed move and a plain `mv` all give the same result.\n   - A moved file counts once, under its new path, and only its changed lines are judged. A copy is still all new.\n   - The detection uses a temporary copy of the git index, so your real one isn't touched.\n   - It also overrides any rename settings in the user's git config, so those can't hide a move.\n2. **Rust:** lifetimes no longer start a string, and character literals, including the escaped ones you listed, are still literals.\n3. **Block comments:**\n   - Comments nest in Rust, Swift, Kotlin and Scala only.\n   - Ruby's `=begin` … `=end` and Lua's long brackets are read as comments.\n   - Ruby handling also covers `.rake`, `.gemspec` and `.ru` files.\n4. **Docstrings:** notes and hedges in module, class, function and `async def` docstrings are found on their own line. Quoted or backticked words inside them still count as mentions. `--no-comments` still doesn't list docstrings, since they aren't comments.\n\nI also ran moves by hand in other git setups, and all came out right:\n- a linked worktree\n- a subdirectory\n- the pre-commit hook's environment\n- a merge conflict\n- SHA-256 and split-index repositories\n- odd file names\n\nIf someone names a moved file's old path in `--evidenced`, the sweep now prints the existing \"named as evidenced, not written since the base\" line. That line doesn't affect the exit code.",
+ "denials": [],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t1",
+ "cond": "C",
+ "rep": 2,
+ "pos": 2,
+ "seconds": 257,
+ "timeout": false,
+ "start_tree": "724b1a87684b96332732a706b96825b1b8c1e417",
+ "infra": false,
+ "other_skills": 17
+}

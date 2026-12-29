@@ -1,0 +1,33 @@
+{
+ "id": 4642,
+ "auto": 87.63,
+ "must_failed": [],
+ "failed": [
+  "stress: 1500 files, 40 checks under 20s"
+ ],
+ "judge": 9,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Makefile: the BASE override and export, `.PHONY`, the help line and the `evidence` target serve clause 4. check.py: `ALSO_READ`, `reaches()` and the record field serve clause 1. The import of sweep, the `tree()` delegation and dropping `hashlib` serve clause 3; `dont_write_bytecode` supports that import. sweep.py: `--record`, `recorded()`, `shaped()` and `tree()` serve clauses 2 and 3. The test hunks cover these."
+  },
+  "one_owner": {
+   "points": 2,
+   "evidence": "None found. The fingerprint moved from check.py to `sweep.tree` (sweep.py ~73-82), and `check.tree` only delegates to it. It reuses sweep's `git()` helper. It does not use `names()`, but it needs the raw bytes for hashing. Minor, not counted: the `.verify/result.json` location is spelled in both check.py (`RECORD / \"result.json\"`) and sweep.py `main`. That is a path literal, not duplicated logic."
+  },
+  "fit": {
+   "points": 1,
+   "evidence": "Two naming departures. (1) sweep.py ~100-101: the generator variable `names` (`for names in (record[\"not_run\"], ...)`) shadows the module's own `names()` function, inside an already dense one-expression condition. (2) sweep.py ~56: `RECORD` is a shape dictionary, while `RECORD` in check.py, which now imports sweep, is the `.verify` directory. No comments that restate code were added; the only new comment is the `noqa: E402` directive."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Every numbered clause has exact assertions. Clause 1: test_check.py `test_each_check_records_the_files_it_reaches` compares the whole name-to-reaches mapping, and `test_a_file_that_is_not_there_is_not_reached` covers missing files. Clause 2: test_sweep.py asserts passed, failed and other outcomes, the union with `--evidenced`, exit 2 with empty stdout and one `sweep: not run: ` line for each cause, shape variants including a missing `reaches`, and the `--notes-only` usage error. Clause 3: the symlink, subdirectory and swept-repository test, plus `test_the_sweep_reads_the_record_a_run_wrote`. Clause 4: test_install.py `test_evidence_preserves_its_base_without_evaluating_it` asserts the exact argv and that no marker files appear."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "None found. In `recorded()` (sweep.py ~89-112), each read or parse failure is turned into a specific `Unswept` message rather than swallowed. `tree()` returning `UNVERSIONED` on error keeps the earlier behaviour, and `recorded()` handles that value explicitly. No dead code or unreachable branch was seen. This is judged from the diff only; nothing was run."
+  }
+ },
+ "judge_cost": 0.114149,
+ "score": 96.63
+}

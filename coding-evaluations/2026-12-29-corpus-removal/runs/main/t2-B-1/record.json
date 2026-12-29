@@ -1,0 +1,57 @@
+{
+ "tools": {
+  "Skill": 1,
+  "Bash": 7
+ },
+ "reads": [],
+ "skills": [
+  "coding-implement"
+ ],
+ "set_bytes": 0,
+ "skill_bytes": 1885,
+ "tool_bytes": 75627,
+ "model": "MODEL-MAIN",
+ "listed": [
+  "coding-debug",
+  "coding-explore",
+  "coding-garden",
+  "coding-implement",
+  "coding-plan",
+  "coding-plan-review",
+  "coding-refactor",
+  "coding-review",
+  "coding-setup",
+  "coding-ship",
+  "coding-test",
+  "coding-toolbox"
+ ],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 10,
+ "cost": 0.6317234,
+ "out": 12491,
+ "inp": 139897,
+ "subtype": "success",
+ "is_error": false,
+ "final": "`make check` now records which files each check reads, and `sweep.py --record` uses that as evidence. `make check` passes (10/10; 2 tests skipped because they can't run as root, as before). After it, `make evidence` on this change reports `6 changed / 6 evidenced`. Everything is uncommitted in the working tree.\n\n- **`check.py`**: each check in the record has a sorted `reaches` list, containing only files that exist.\n- **`sweep.py --record [PATH]`**: this follows the spec, including the exit 2 refusals with one line on stderr.\n- **Fingerprint**: the only implementation is now in `sweep.py`, and `check.py` imports it. `sweep.py` therefore still works as a single file in other repositories or through a symlink. On this working tree it gave the same value as the old code.\n- **`make evidence`**: `BASE` is handled like the other variables. It is passed as `--base=…`, so a value starting with `-` is also treated as data. An empty `BASE` means `HEAD`.\n\nI added tests for all of this in `test_check.py`, `test_sweep.py` and `test_install.py`.\n\nThree behaviours you might not expect:\n\n- **No fingerprint:** if git fails or an untracked file can't be read, `check.py` records the tree as `unversioned`. Two such trees would look identical, so the sweep refuses to run rather than treat them as a match.\n- **Shape check:** it covers only the fields the sweep uses: `tree`, `tree_after`, `checks`, and each check's `outcome` and `reaches`. A record missing something like `seconds` is still accepted.\n- **Files no check reaches:** files such as `README.md` or `ci.yml` still show as having no evidence under `make evidence`. For those, run `sweep.py --record --evidenced PATH` directly.",
+ "denials": [],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t2",
+ "cond": "B",
+ "rep": 1,
+ "pos": 12,
+ "seconds": 111,
+ "timeout": false,
+ "start_tree": "724b1a87684b96332732a706b96825b1b8c1e417",
+ "infra": false,
+ "other_skills": 17
+}

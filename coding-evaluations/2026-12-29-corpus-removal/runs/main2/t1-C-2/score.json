@@ -1,0 +1,31 @@
+{
+ "id": 7497,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 9,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "none found. Every hunk in sweep.py maps to a clause: moves (git() stdin/index, still_there, moved, added(old), main); Rust (RUST and the .rs row); block comments (RUBY_BLOCK, LUA_BLOCK, NESTING, nested_end, tokens and its three callers); docstrings (docstrings, LITERAL, DOCUMENTED, prose). The --help description adding 'a docstring' documents clause 4. All test_sweep.py hunks test these clauses."
+  },
+  "one_owner": {
+   "points": 1,
+   "evidence": "One small copy: the RUST pattern (sweep.py, new constant) retypes STRING's double-quoted alternative `\"(?:\\\\.|[^\"\\\\\\n])*\"` instead of sharing it. Lesser overlap, not counted separately: moved() reruns written()'s `diff --name-only -z --no-renames ... base` query with --diff-filter=D added. Nothing larger that the start state offers is re-implemented."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "none found. New constants sit with the SYNTAX patterns; moved, still_there, nested_end and docstrings are short typed helpers in the style of added and contents. No comments were added. Tests use the existing write/commit/sweep/found helpers. The reflowed --help line is somewhat longer than its neighbours, but lint passes under `make check`."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "All four clauses have exact-output assertions in test_sweep.py. (1) plain, git mv and committed moves, edited and unedited, plus copy, dissimilar file, evidence and not-mine under the new path. (2) test_a_rust_lifetime_is_not_a_string_and_a_character_is. (3) nesting and non-nesting languages, Ruby and Lua block tests. (4) test_a_python_docstring_is_prose_and_another_string_is_not, including async def, other strings and an unparsable file. The single assertIn in test_a_copy_is_all_new can still fail."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "none found, by reading only (nothing was run here). The `if texts[new] else set()` guard covers moved links and submodules, and still_there covers paths dropped from the index but still on disk. The parse-failure `return []` in docstrings() is the fallback clause 4 asks for. still_there catches any OSError, wider than contents(), but a tracked path that cannot be read is still reported through readable(). `p not in moves` in main() only avoids a diff that the later `lines |=` would overwrite, so it is not counted as dead code."
+  }
+ },
+ "judge_cost": 0.123719,
+ "score": 99.0
+}

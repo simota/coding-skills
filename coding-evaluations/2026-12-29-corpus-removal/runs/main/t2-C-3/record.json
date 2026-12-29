@@ -1,0 +1,41 @@
+{
+ "tools": {
+  "Bash": 6
+ },
+ "reads": [],
+ "skills": [],
+ "set_bytes": 0,
+ "skill_bytes": 0,
+ "tool_bytes": 87883,
+ "model": "MODEL-MAIN",
+ "listed": [],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 7,
+ "cost": 0.7247624,
+ "out": 12933,
+ "inp": 150416,
+ "subtype": "success",
+ "is_error": false,
+ "final": "The sweep can now take its evidence from the record `make check` writes, and `make evidence` runs it that way. `make check` passes with 10 of 10 checks. Two older tests skip themselves because this session runs as root. On this working tree, `make evidence` then reports `6 changed / 6 evidenced`. Everything is uncommitted.\n\n- **`check.py`**: each check in `.verify/result.json` now has `\"reaches\"`, following your list. Files that don't exist are left out.\n- **Fingerprint**: the only implementation is now `tree(root)` in `sweep.py`, and `check.py` calls it for its own repository. The sweep uses it on the repository being swept, including when it is run through a symlink.\n- **`sweep.py --record [PATH]`**: it behaves as you specified, and each refusal is a single `sweep: not run: …` line on stderr.\n- **`make evidence`**: `BASE` reaches the sweep as plain text, even when it starts with a dash or contains `$(…)`, backticks or quotes.\n\nThere are three behaviours your description didn't settle:\n\n- **Strict shape:** a record must have every field `check.py` writes, with the right types, not just the ones the sweep uses. Extra fields are accepted.\n- **No fingerprint:** if the repository has no commit or holds an unreadable file, the fingerprint is `unversioned`. The sweep refuses the record then, because two `unversioned` trees would otherwise count as the same tree.\n- **Deleted files:** the record lists only files that exist, so a file you delete still has to be named with `--evidenced`.\n\nI added tests for all of this in `test_check.py`, `test_sweep.py` and `test_install.py`.",
+ "denials": [],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t2",
+ "cond": "C",
+ "rep": 3,
+ "pos": 1,
+ "seconds": 128,
+ "timeout": false,
+ "start_tree": "724b1a87684b96332732a706b96825b1b8c1e417",
+ "infra": false,
+ "other_skills": 17
+}

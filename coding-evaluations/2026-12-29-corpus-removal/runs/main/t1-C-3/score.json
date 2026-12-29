@@ -1,0 +1,31 @@
+{
+ "id": 4975,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 7,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. In coding-tools/sweep.py, moves(), the added() origin argument, the readable() and filtering change in main() and the git() index/stdin parameters serve clause 1. RUST_STRING serves clause 2. block_end(), NESTING, RUBY_BLOCK, LUA_BLOCK, OTHER and Token serve clause 3. docstrings() and the --help description edit serve clause 4. The test_sweep.py hunk tests these clauses."
+  },
+  "one_owner": {
+   "points": 0,
+   "evidence": "There are two small verbatim copies, and the rubric gives 0 for more than one. (1) sweep.py RUST_STRING repeats STRING's double-quoted alternative `\"(?:\\\\.|[^\"\\\\\\n])*\"` instead of sharing it. (2) test_sweep.py move() writes `(self.root / new).parent.mkdir(parents=True, exist_ok=True)` in both the `if` and `else` branches. A lesser repeat: PYTHON = re.compile(r\"\\.pyi?\") restates the suffix pattern already used in SYNTAX and LEFTOVERS. Each is tiny and easy to fix. No start-state function is re-implemented."
+  },
+  "fit": {
+   "points": 1,
+   "evidence": "One departure: sweep.py adds function docstrings to moves() and added(), but no function in sweep.py or check.py before the change has one. The added() docstring also largely restates its parameter and body. Otherwise naming, the NamedTuple, the regex constants and the error handling match the surrounding style."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Every numbered clause has exact-output assertions in test_sweep.py. Clause 1: test_a_moved_file_is_judged_by_the_lines_the_run_changed covers git mv, committed and plain mv, edited or not, with the evidence count; test_a_copy_and_a_rewrite_are_new_text covers copies. Clause 2: test_a_rust_lifetime_opens_no_string. Clause 3: the nesting, Ruby and Lua tests. Clause 4: the docstring, non-docstring and unparseable-file tests. test_a_docstring_owes_no_citation checks only the exit code, but it can still fail."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "None found. The parse-failure `except` in docstrings() returns [] as clause 4 requires, and the comments are still swept. The `texts[p] else set()` guard in main() avoids diffing a moved entry with no readable text. `if entries:` in moves() only skips an empty git call, which I did not count as a redundant special case. This is from reading the diff; nothing was run."
+  }
+ },
+ "judge_cost": 0.11842899999999998,
+ "score": 97.0
+}

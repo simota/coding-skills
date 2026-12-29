@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+
+import yaml
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
+import engine  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+H = yaml.safe_load((ROOT / "coding-registry" / "harness.yaml").read_text(encoding="utf-8"))
+REFUTATION = H.get("refutation") or {}
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "refuted": {"type": "boolean"},
+        "reason": {"type": "string"},
+        "what_would_settle_it": {"type": "string"},
+    },
+    "required": ["refuted", "reason", "what_would_settle_it"],
+}
+
+PROMPT = """You are refuting a claim, not reviewing it. Do not suggest improvements,
+do not grade the work, and do not say what is good about it. Your only job is to
+find the reading on which this claim is false.
+
+In this domain, attack it here first:
+{lens}
+
+Treat the claim as refuted when: {refuted_when}
+
+Say refuted=true only when that condition holds, and name in `reason` what meets it.
+Otherwise say refuted=false and state in `reason` what you checked, what you found
+solid, and what you could not settle. In `what_would_settle_it`, name the one observation that would
+decide the matter either way.
+
+--- claim {cid}
+{claim}
+{extra}"""
+
+
+def ask(engine_name: str, claim: dict) -> dict:
+    extra = ""
+    if claim.get("where"):
+        extra += f"\nwhere: {claim['where']}"
+    if claim.get("evidence"):
+        extra += f"\nevidence offered: {claim['evidence']}"
+    prompt = PROMPT.format(lens=REFUTATION.get("lens", "").strip(),
+                           refuted_when=REFUTATION.get("refuted_when", "").strip(),
+                           cid=claim.get("id", "?"), claim=claim["claim"], extra=extra)
+    return engine.run(engine_name, prompt, SCHEMA)
+
+
+def load_claims(path: str) -> list[dict]:
+    try:
+        claims = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except (ValueError, RecursionError) as e:
+        raise ValueError(f"{path}: {e}") from None
+    if isinstance(claims, dict):
+        claims = [claims]
+    if not isinstance(claims, list) or not claims:
+        raise ValueError(f"{path}: expected a non-empty JSON list of claims")
+    for i, c in enumerate(claims):
+        if not (isinstance(c, dict) and isinstance(c.get("claim"), str) and c["claim"].strip()):
+            raise ValueError(f"{path}: entry {i} has no `claim` string")
+    return claims
+
+
+def refuters(running: str) -> list[str]:
+    known = (H.get("engines") or {}).get("runs_on") or []
+    if running not in known:
+        raise engine.EngineError(f"the running engine {running!r} is not one of {known}")
+    return [e for e in known if e != running]
+
+
+def verdict(votes: dict[str, dict]) -> str:
+    if not votes:
+        return "UNCHECKED"
+    said = [v.get("refuted") for v in votes.values()]
+    if not all(isinstance(s, bool) for s in said):
+        raise ValueError("a vote without a boolean `refuted` is not a vote")
+    if all(said):
+        return "REFUTED"
+    if not any(said):
+        return "STANDS"
+    return "CONTESTED"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(
+        description="Send each claim, and the code it cites, to the engines that did not make it, "
+                    "asked to break it.",
+        epilog="Exit 1: at least one claim went unchecked, or the input or --running was refused "
+               "(stderr says which). STANDS is n engines finding nothing, never proof.")
+    ap.add_argument("claims", help="JSON list of {id, claim, [evidence], [where]}")
+    ap.add_argument("--running", required=True,
+                    help="the engine running this — stated, never sniffed")
+    ap.add_argument("--json", action="store_true", help="emit the result as JSON")
+    a = ap.parse_args()
+
+    if not (REFUTATION.get("lens") and REFUTATION.get("refuted_when")):
+        print("harness.yaml declares no refutation lens; a refuter with no domain "
+              "framing is a second opinion, not an adversary", file=sys.stderr)
+        return 1
+
+    try:
+        claims = load_claims(a.claims)
+        pool = refuters(a.running)
+    except (OSError, ValueError, engine.EngineError) as e:
+        print(e, file=sys.stderr)
+        return 1
+
+    results = []
+    for claim in claims:
+        votes, silent = {}, {}
+        for name in pool:
+            try:
+                votes[name] = ask(name, claim)
+            except engine.EngineError as e:
+                silent[name] = str(e)
+        results.append({"id": claim.get("id"), "verdict": verdict(votes),
+                        "independent_readings": len(votes),
+                        "votes": votes, "unreachable": silent})
+
+    unchecked = any(r["verdict"] == "UNCHECKED" for r in results)
+    if a.json:
+        print(json.dumps(results, ensure_ascii=False, indent=2))
+        return 1 if unchecked else 0
+
+    for r in results:
+        print(f"\n[{r['verdict']}] {r['id']}   "
+              f"{r['independent_readings']} independent reading(s) of a possible {len(pool)}")
+        for name, v in r["votes"].items():
+            print(f"  {name}: refuted={v['refuted']} — {v['reason']}")
+            print(f"    would settle it: {v['what_would_settle_it']}")
+        for name, why in r["unreachable"].items():
+            print(f"  {name}: NO VERDICT — {why}")
+    kinds = [r["verdict"] for r in results]
+    print(f"\n{kinds.count('REFUTED')} refuted · {kinds.count('CONTESTED')} contested · "
+          f"{kinds.count('STANDS')} unrefuted · {kinds.count('UNCHECKED')} unchecked")
+    print("Unrefuted means nothing was found, not that nothing is there.")
+    return 1 if unchecked else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

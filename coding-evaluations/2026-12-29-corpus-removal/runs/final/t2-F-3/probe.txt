@@ -1,0 +1,4 @@
+full check 0
+stress s 0.1
+make check ok
+114 / 114 failed: []

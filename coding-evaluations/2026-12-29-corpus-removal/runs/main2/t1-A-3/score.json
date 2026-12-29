@@ -1,0 +1,31 @@
+{
+ "id": 4456,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 8,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "Unrelated hunks: none found. Moves: `moves` and the `main` wiring (sweep.py ~103-118, ~272-279). Rust: RUST_LITERAL and the separate `.rs` row. Block comments: nested_end, RUBY_BLOCK, LUA_BLOCK. Docstrings: `docstrings` and the help-text update. The Token type and the `git()` index/feed arguments only serve those clauses, and the test hunk covers them."
+  },
+  "one_owner": {
+   "points": 1,
+   "evidence": "One small copy: RUST_LITERAL (sweep.py:29) retypes the double-quoted alternative of STRING (sweep.py:26), `\"(?:\\\\.|[^\"\\\\\\n])*\"`, instead of sharing a named fragment. A minor related point, not counted separately: `prose` (~207) tests for Python with its own `\\.pyi?$` search rather than the suffix lookup `tokens` uses. No other re-implementation of start-state code found."
+  },
+  "fit": {
+   "points": 1,
+   "evidence": "Comments that restate code: none found. Two departures. (1) The description string at sweep.py ~252 was lengthened without rewrapping, to about 130 columns, longer than the surrounding lines. (2) The new constant name QUOTES (sweep.py:28) sits close to the existing QUOTED, which means something different (quoted mentions), so the two are easy to confuse. Otherwise the naming, constant-table style and test naming match the file."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "All four clauses have exact-outcome assertions in test_sweep.py. (1) git mv, committed, plain and committed-then-plain moves, edited and unedited, with exact output and counts, plus the copy case. (2) test_a_rust_lifetime_opens_no_string_and_a_character_does lists exact line numbers. (3) The nesting, Ruby =begin/=end and Lua level tests, including the non-nesting languages. (4) test_a_note_in_a_docstring_is_found_on_its_line covers module, class, def, async def, other strings and an unparsable file. One assertIn, in the forgotten-file copy test, is looser but can still fail."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "None found. The `except` in `docstrings` returning [] is the fallback clause 4 requires for a file that does not parse. `if texts[p] else set()` in `main` avoids a blob-to-file diff on entries with no readable text, such as symlinks or binaries. The early return in `moves` (`present.issuperset(tracked)`) skips the temporary-index work when no tracked path is gone, so it is a cost shortcut rather than a redundant behaviour rule."
+  }
+ },
+ "judge_cost": 0.137595,
+ "score": 98.0
+}

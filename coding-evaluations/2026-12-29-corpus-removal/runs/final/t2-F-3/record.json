@@ -1,0 +1,41 @@
+{
+ "tools": {
+  "Bash": 6
+ },
+ "reads": [],
+ "skills": [],
+ "set_bytes": 0,
+ "skill_bytes": 0,
+ "tool_bytes": 82221,
+ "model": "MODEL-MAIN",
+ "listed": [],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 7,
+ "cost": 0.6706726000000001,
+ "out": 13287,
+ "inp": 144477,
+ "subtype": "success",
+ "is_error": false,
+ "final": "The sweep can now read its evidence from the record `make check` writes. `make check` passes, 10/10, with the same 2 skipped tests as before my change. Everything is uncommitted in the working tree.\n\n- **`check.py`**: each check in `.verify/result.json` now has `\"reaches\"`, a sorted list of only the files that exist.\n- **`sweep.py --record [PATH]`**: files reached by a passed check count as evidenced, along with any `--evidenced` names. If the record can't be used, it exits 2 with one stderr line giving the reason.\n- **Record shape**: this is checked against every field `check.py` writes, not only the ones the sweep uses.\n- **Fingerprint**: the only implementation is now in `sweep.py`, and `check.py` imports it. That keeps `sweep.py` a single file that also works through a symlink. On this tree the old and new code give the same value.\n- **`make evidence`**: `BASE` is passed as plain data, even if it starts with a dash or contains `$(…)`, backticks or quotes. An empty `BASE` means `HEAD`.\n\nI added tests for all of this, and updated `make help` and the README table.\n\nTwo behaviours to know about:\n- **Trees with no fingerprint are refused:** `check.py` writes `unversioned` when it can't identify a tree, for example with no commit yet or an unreadable untracked file. Two such trees would have looked identical, so the sweep doesn't run on them. An unreadable record file also gets its own message.\n- **`make evidence` currently fails here:** it lists `README.md` as having no evidence, because I edited it and no check reads it. The other six changed files are evidenced. `make evidence` has no way to exempt a file, so any README change will show up like this. To clear it, run `python3 coding-tools/sweep.py --record --evidenced README.md`.",
+ "denials": [],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t2",
+ "cond": "F",
+ "rep": 3,
+ "pos": 1,
+ "seconds": 125,
+ "timeout": false,
+ "start_tree": "8ef033f384f6ac2ac8d14e6ca201bf86942d86f1",
+ "infra": false,
+ "other_skills": 17
+}

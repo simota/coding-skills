@@ -1,0 +1,41 @@
+{
+ "tools": {
+  "Bash": 7
+ },
+ "reads": [],
+ "skills": [],
+ "set_bytes": 0,
+ "skill_bytes": 0,
+ "tool_bytes": 66331,
+ "model": "MODEL-MAIN",
+ "listed": [],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 8,
+ "cost": 1.2144670000000002,
+ "out": 32915,
+ "inp": 339442,
+ "subtype": "success",
+ "is_error": false,
+ "final": "All four reports are fixed in `coding-tools/sweep.py`, with 15 new tests in `test_sweep.py`. `make check` passes 10/10, and the work is uncommitted.\n\n`make check` skips three tests here because I'm running as root, so I also ran the sweep tests as an ordinary user, and all 37 passed. I compared the old and new versions on 14,932 source files from this machine. The only differences were extra hits from Python docstrings.\n\n- **Moves:** the sweep adds untracked files to a temporary copy of the git index, then uses git's own rename detection. Your real index is never touched. This works the same for `git mv`, committed moves and plain `mv`, whatever rename settings the user has in git. If a file is copied twice and the original deleted, git counts one as the move and the other as new text.\n- **Rust:** lifetimes no longer start a string, and character literals are still literals.\n- **Block comments:** they nest only in Rust, Swift, Kotlin and Scala. Ruby `=begin` … `=end` and Lua long brackets are now read as comments.\n- **Docstrings:** notes and hedges are found on their own line. The `--no-comments` option doesn't list docstrings as comments that need a citation.\n\nA few behaviours to know about:\n- **Old path in `--evidenced`:** naming a moved file's old path there now prints \"named as evidenced, not written since the base\", because the old path no longer counts as a change. It doesn't affect the exit code.\n- **Unclosed comments:** a Ruby or Lua block comment that is never closed is swept as it was before, not treated as a comment to the end of the file.\n- **Ruby files:** block comments are recognised in `.rb`, `.rake`, `.gemspec` and `.ru` files, but not in files without a suffix such as `Rakefile`.\n- **Help text:** `--help` now mentions docstrings.",
+ "denials": [],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t1",
+ "cond": "F",
+ "rep": 3,
+ "pos": 0,
+ "seconds": 427,
+ "timeout": false,
+ "start_tree": "8ef033f384f6ac2ac8d14e6ca201bf86942d86f1",
+ "infra": false,
+ "other_skills": 17
+}

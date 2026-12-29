@@ -1,0 +1,31 @@
+{
+ "id": 7223,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 10,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Makefile (BASE override and export, .PHONY, help line, `evidence` target) maps to clause 4. check.py `READS`, `reaches()` and the `\"reaches\"` merge map to clause 1. Moving the fingerprint into sweep.py, with the import and `dont_write_bytecode` in check.py (about lines 14-16), maps to clause 3. sweep.py `shaped`, `reached`, `--record`, the usage error, the epilog text and `- recorded` map to clause 2. All test hunks cover these."
+  },
+  "one_owner": {
+   "points": 2,
+   "evidence": "No copied logic found. The fingerprint was moved, not copied: coding-tools/sweep.py `fingerprint()` (about lines 72-81) is the only implementation, check.py `tree()` delegates to it, and it reuses the existing `git()` helper. Minor note, not counted as copied logic: `RECORD = \".verify/result.json\"` (sweep.py, about line 56) restates the path check.py builds from `RECORD / \"result.json\"`."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "No material departure found. New names (`reaches`, `reached`, `shaped`, `fingerprint`, `READS`) follow the short descriptive style of the surrounding files. Errors go through the existing `Unswept` / `sweep: not run:` path, and no comment restates code (only the `# noqa: E402` directive). Minor nit: `RECORD` names a file path in sweep.py but the `.verify` directory in check.py."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Every numbered clause has exact assertions. Clause 1: test_check.py `test_each_check_records_the_files_it_reaches` (full dict, including `change: []`) and `test_the_checks_of_this_repository_reach_the_files_they_name`. Clause 2: the new test_sweep.py tests cover passed and non-passed outcomes, default and relative PATH, each refusal reason with exit 2, empty stdout and one stderr line, a missing `reaches`, reached-but-unwritten files not being reported, and the `--notes-only` conflict. Clause 3: `test_a_record_is_read_through_a_symlink_to_the_tool` and `test_the_sweep_reads_the_record_a_run_wrote`. Clause 4: test_install.py `test_evidence_preserves_its_base_without_evaluating_it` (exact argv, no marker files)."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "No dead or unreachable code found. The `now == UNVERSIONED` guard in `reached()` is needed, because otherwise a record saying `unversioned` would match a tree with no fingerprint. The `except` clauses in `reached()` each turn into a reported `Unswept`. `fingerprint()` keeps the start state's `unversioned` fallback. The `sys.path.insert` in check.py is probably redundant when check.py runs as a script, but it has an effect under safe-path modes, so it is not counted."
+  }
+ },
+ "judge_cost": 0.117455,
+ "score": 100.0
+}

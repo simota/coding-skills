@@ -1,0 +1,384 @@
+diff --git a/coding-tools/sweep.py b/coding-tools/sweep.py
+index 9415b2a..f141955 100755
+--- a/coding-tools/sweep.py
++++ b/coding-tools/sweep.py
+@@ -2,12 +2,17 @@
+ from __future__ import annotations
+ 
+ import argparse
++import ast
+ import os
+ import pathlib
+ import re
++import shutil
+ import stat
+ import subprocess
+ import sys
++import tempfile
++import warnings
++from typing import NamedTuple
+ 
+ NOTES = re.compile(r"\b(TODO|FIXME|XXX|HACK)\b")
+ HEDGES = re.compile(r"(?i)\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|"
+@@ -19,18 +24,30 @@ STRING = r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'"""
+ DOCSTRING = r'''"""(?:\\.|[^\\])*?"""|''' + r"""'''(?:\\.|[^\\])*?'''"""
+ BLOCK = r"/\*.*?(?:\*/|\Z)"
+ MARKUP = r"<!--.*?(?:-->|\Z)"
++RUST_STRING = r""""(?:\\.|[^"\\\n])*"|'(?:\\u\{[^}'\n]*\}|\\x[0-9a-fA-F]{2}|\\.|[^'\\\n])'"""
++RUBY_BLOCK = r"^=begin(?!\S).*?(?:^=end(?!\S)[^\n]*|\Z)"
++LUA_BLOCK = r"--\[(?P<level>=*)\[.*?(?:\](?P=level)\]|\Z)"
++OTHER = r"(?<!\S)#[^\n]*|^[ \t]*(?://|--|;)[^\n]*"
+ SYNTAX = (
+     (r"\.pyi?", DOCSTRING + "|" + STRING, r"#[^\n]*"),
+     (r"\.(?:[cm]?[jt]sx?|go)", STRING + r"|`(?:\\.|[^`\\])*`", rf"//[^\n]*|{BLOCK}"),
+-    (r"\.(?:c|h|cc|cpp|cxx|hh|hpp|m|mm|java|kts?|cs|rs|swift|scala|dart|proto|scss|less)", STRING,
++    (r"\.rs", RUST_STRING, rf"//[^\n]*|{BLOCK}"),
++    (r"\.(?:c|h|cc|cpp|cxx|hh|hpp|m|mm|java|kts?|cs|swift|scala|dart|proto|scss|less)", STRING,
+      rf"//[^\n]*|{BLOCK}"),
+     (r"\.php", STRING, rf"//[^\n]*|#(?!\[)[^\n]*|{BLOCK}"),
+     (r"\.css", STRING, BLOCK),
+     (r"\.(?:html?|xml|svg)", r"(?!)", MARKUP),
+     (r"\.(?:vue|svelte)", STRING, rf"(?<!:)//[^\n]*|{BLOCK}|{MARKUP}"),
+-    (r"\.(?:sql|lua|hs)", STRING, rf"--[^\n]*|{BLOCK}"),
+-    (r"", STRING, r"(?<!\S)#[^\n]*|^[ \t]*(?://|--|;)[^\n]*"),
++    (r"\.lua", STRING, rf"{LUA_BLOCK}|--[^\n]*|{BLOCK}"),
++    (r"\.(?:sql|hs)", STRING, rf"--[^\n]*|{BLOCK}"),
++    (r"\.(?:rb|rake|gemspec|ru)", STRING, rf"{RUBY_BLOCK}|{OTHER}"),
++    (r"", STRING, OTHER),
+ )
++NESTING = re.compile(r"\.(?:rs|swift|kts?|scala)")
++BLOCK_EDGE = re.compile(r"/\*|\*/")
++PYTHON = re.compile(r"\.pyi?")
++LITERAL = re.compile(rf"#[^\n]*|(?P<prefix>[rRuU]?)(?P<literal>{DOCSTRING}|{STRING})", re.S)
++CONTROL = re.compile(r"\\(?:[abfnrtv]|(?P<kept>\\))")
+ LEFTOVERS = tuple((re.compile(suffix), re.compile(pattern, re.M)) for suffix, pattern in (
+     (r"\.pyi?", r"\bbreakpoint\(\)|\b(?:i?pdb|pudb)\.set_trace\(\)"),
+     (r"\.pyi?", r"@(?:pytest\.mark|unittest)\.skip\b|\bself\.skipTest\("),
+@@ -58,8 +75,15 @@ class Unswept(RuntimeError):
+     pass
+ 
+ 
+-def git(root: pathlib.Path, *args: str) -> bytes:
+-    done = subprocess.run(["git", "-C", str(root), *args], capture_output=True)
++class Token(NamedTuple):
++    start: int
++    end: int
++    comment: str | None
++
++
++def git(root: pathlib.Path, *args: str, index: pathlib.Path | None = None, stdin: bytes | None = None) -> bytes:
++    env = {**os.environ, "GIT_INDEX_FILE": str(index)} if index else None
++    done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, env=env, input=stdin)
+     if done.returncode:
+         raise Unswept(done.stderr.decode("utf-8", "replace").strip() or f"git {args[0]} failed")
+     return done.stdout
+@@ -75,9 +99,31 @@ def written(root: pathlib.Path, base: str) -> tuple[list[str], list[str]]:
+     return tracked, untracked
+ 
+ 
+-def added(root: pathlib.Path, base: str, path: str) -> set[int]:
++def moves(root: pathlib.Path, base: str, untracked: list[str], unread: set[str]) -> dict[str, tuple[str, str]]:
++    """Map each moved file's new path to its old path and its old blob, as git pairs them.
++
++    The untracked files are entered in a scratch copy of the index, so that git sees both ends of a plain mv.
++    Their entries carry no stat data, so git reads the files themselves and never the object id given here.
++    """
++    with tempfile.TemporaryDirectory() as scratch:
++        index = pathlib.Path(scratch) / "index"
++        current = root / os.fsdecode(git(root, "rev-parse", "--git-path", "index").rstrip(b"\n"))
++        if current.exists():
++            shutil.copyfile(current, index)
++        entries = [os.fsencode(f"100644 {base}\t{path}") + b"\0" for path in untracked
++                   if path not in unread and not path.endswith("/")]
++        if entries:
++            git(root, "update-index", "-z", "--index-info", index=index, stdin=b"".join(entries))
++        raw = git(root, "diff", "--raw", "-z", "--no-abbrev", "--no-ext-diff", "-M", "-l0", "--diff-filter=R", base, "--",
++                  *(f":(top,exclude,literal){path}" for path in sorted(unread)), index=index)
++    fields = names(raw)
++    return {new: (old, meta.split()[2]) for meta, old, new in zip(fields[::3], fields[1::3], fields[2::3])}
++
++
++def added(root: pathlib.Path, origin: str, path: str) -> set[int]:
++    """The lines of path that are not in origin: the base tree, or the blob the file was moved from."""
+     found: set[int] = set()
+-    raw = git(root, "diff", "-U0", "--no-color", "--no-ext-diff", "--no-renames", base, "--", f":(top,literal){path}")
++    raw = git(root, "diff", "-U0", "--no-color", "--no-ext-diff", "--no-renames", origin, "--", f":(top,literal){path}")
+     for line in raw.split(b"\n"):
+         hunk = HUNK.match(line)
+         if hunk:
+@@ -108,20 +154,72 @@ def readable(root: pathlib.Path, paths: set[str]) -> tuple[dict[str, str], dict[
+     return texts, unread
+ 
+ 
+-def tokens(path: str, text: str) -> list[re.Match]:
++def block_end(text: str, start: int) -> int:
++    depth = 0
++    for edge in BLOCK_EDGE.finditer(text, start):
++        depth += 1 if edge.group(0) == "/*" else -1
++        if not depth:
++            return edge.end()
++    return len(text)
++
++
++def tokens(path: str, text: str) -> list[Token]:
+     suffix = pathlib.PurePath(path).suffix.lower()
+     strings, comments = next((s, c) for pattern, s, c in SYNTAX if not pattern or re.fullmatch(pattern, suffix))
+-    return list(re.finditer(rf"(?P<comment>{comments})|{strings}", text, re.S | re.M))
++    either = re.compile(rf"(?P<comment>{comments})|{strings}", re.S | re.M)
++    nests = NESTING.fullmatch(suffix)
++    out, at = [], 0
++    while match := either.search(text, at):
++        start, at = match.span()
++        said = match.group("comment")
++        if said and nests and said.startswith("/*"):
++            at = block_end(text, start)
++            said = text[start:at]
++        out.append(Token(start, at, said))
++    return out
++
++
++def docstrings(text: str) -> list[tuple[int, str]]:
++    text = text.removeprefix("\ufeff")
++    try:
++        with warnings.catch_warnings():
++            warnings.simplefilter("ignore")
++            parsed = ast.parse(text)
++    except (SyntaxError, ValueError, RecursionError, MemoryError):
++        return []
++    starts = [0, *(end.end() for end in re.finditer(r"\r\n?|\n", text))]
++
++    def offset(line: int, column: int) -> int:
++        start = starts[line - 1]
++        return start + len(text[start:start + column].encode()[:column].decode())
++
++    out = []
++    for node in ast.walk(parsed):
++        if not isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) or not node.body:
++            continue
++        doc = node.body[0].value if isinstance(node.body[0], ast.Expr) else None
++        if not isinstance(doc, ast.Constant) or not isinstance(doc.value, str):
++            continue
++        start, end = offset(doc.lineno, doc.col_offset), offset(doc.end_lineno, doc.end_col_offset)
++        for match in LITERAL.finditer(text, start, end):
++            literal = match.group("literal")
++            if literal is None:
++                continue
++            width = 3 if literal.startswith(('"""', "'''")) else 1
++            said = literal[width:-width]
++            if match.group("prefix") not in ("r", "R"):
++                said = CONTROL.sub(lambda escape: escape.group("kept") or " ", said)
++            out += enumerate(said.split("\n"), text.count("\n", 0, match.start()) + 1)
++    return out
+ 
+ 
+ def prose(path: str, text: str) -> list[tuple[int, str]]:
+     if PAGE.search(path):
+         return list(enumerate(text.split("\n"), 1))
+-    out = []
+-    for match in tokens(path, text):
+-        if match.group("comment"):
+-            first = text.count("\n", 0, match.start()) + 1
+-            out += enumerate(match.group("comment").split("\n"), first)
++    out = docstrings(text) if PYTHON.fullmatch(pathlib.PurePath(path).suffix.lower()) else []
++    for token in tokens(path, text):
++        if token.comment:
++            out += enumerate(token.comment.split("\n"), text.count("\n", 0, token.start) + 1)
+     return out
+ 
+ 
+@@ -135,8 +233,8 @@ def leftovers(path: str, text: str) -> list[tuple[int, str]]:
+     patterns = [pattern for language, pattern in LEFTOVERS if language.fullmatch(suffix)]
+     if patterns:
+         code = list(text)
+-        for match in tokens(path, text):
+-            code[match.start():match.end()] = ["\n" if c == "\n" else " " for c in match.group(0)]
++        for start, end, _ in tokens(path, text):
++            code[start:end] = ["\n" if c == "\n" else " " for c in text[start:end]]
+         bare = "".join(code)
+         out += [(bare.count("\n", 0, hit.start()) + 1, hit.group(0).strip().rstrip("("))
+                 for pattern in patterns for hit in pattern.finditer(bare)]
+@@ -147,11 +245,10 @@ def ungrounded(path: str, text: str) -> list[tuple[int, str]]:
+     if PAGE.search(path):
+         return []
+     out = []
+-    for match in tokens(path, text):
+-        said = match.group("comment")
+-        if said and re.search(r"\w", said) and not (match.start() == 0 and said.startswith("#!")) \
++    for start, _, said in tokens(path, text):
++        if said and re.search(r"\w", said) and not (start == 0 and said.startswith("#!")) \
+                 and not GROUNDED.search(said):
+-            first = text.count("\n", 0, match.start()) + 1
++            first = text.count("\n", 0, start) + 1
+             out += [(first + i, "comment without a cited constraint or a directive") for i in range(said.count("\n") + 1)]
+     return out
+ 
+@@ -164,8 +261,8 @@ def noted(line: str) -> str | None:
+ 
+ def main(argv: list[str] | None = None) -> int:
+     ap = argparse.ArgumentParser(
+-        description="The completion sweep: every residual note or hedge this run added to a comment or a page, every "
+-                    "debugger call, skipped or focused test, conflict marker or credential it added, and every file "
++        description="The completion sweep: every residual note or hedge this run added to a comment, a docstring or a page, "
++                    "every debugger call, skipped or focused test, conflict marker or credential it added, and every file "
+                     "it wrote that carries no evidence.",
+         epilog="Exit 0: swept clean. Exit 1: a note, a hedge, an unevidenced file or a file that could not be "
+                "read is listed. Exit 2: nothing was swept (stderr says why). A quoted or backticked word is a "
+@@ -183,9 +280,13 @@ def main(argv: list[str] | None = None) -> int:
+         base = git(root, "rev-parse", "--verify", "--end-of-options", f"{args.base}^{{tree}}").decode().strip()
+         tracked, untracked = written(root, base)
+         skipped = {os.path.normpath(p) for p in args.not_mine}
+-        texts, unread = readable(root, {*tracked, *untracked} - skipped)
+-        lines = {p: added(root, base, p) for p in tracked if p in texts}
++        texts, unread = readable(root, {*tracked, *untracked})
++        moved = moves(root, base, untracked, set(unread))
++        left = skipped | {old for old, _ in moved.values()}
++        texts, unread = ({p: said for p, said in found.items() if p not in left} for found in (texts, unread))
++        lines = {p: added(root, base, p) for p in tracked if p in texts and p not in moved}
+         lines |= {p: None for p in untracked if p in texts}
++        lines |= {p: added(root, blob, p) if texts[p] else set() for p, (_, blob) in moved.items() if p in texts}
+         notes = []
+         for path in sorted(lines):
+             found = [(number, word) for number, text in prose(path, texts[path]) if (word := noted(text))]
+diff --git a/coding-tools/test_sweep.py b/coding-tools/test_sweep.py
+index f5c86aa..afaecb5 100644
+--- a/coding-tools/test_sweep.py
++++ b/coding-tools/test_sweep.py
+@@ -213,6 +213,138 @@ class Sweep(unittest.TestCase):
+         self.assertEqual(self.sweep("--evidenced", "gone.py", "dir", "dir/a.py"),
+                          (0, ["swept, 0 notes; 3 changed / 3 evidenced"], ""))
+ 
++    OLD = "# TODO: old\n" + "".join(f"x{n} = {n}\n" for n in range(20))
++
++    def swept(self, *args: str) -> list[str]:
++        return self.sweep("--notes-only", *args)[1]
++
++    def move(self, how: str, new: str, text: str) -> None:
++        self.write("old.py", self.OLD)
++        self.commit("old")
++        self.base = self.git("rev-parse", "HEAD").strip()
++        if how == "plain":
++            (self.root / new).parent.mkdir(parents=True, exist_ok=True)
++            (self.root / "old.py").rename(self.root / new)
++        else:
++            (self.root / new).parent.mkdir(parents=True, exist_ok=True)
++            self.git("mv", "old.py", new)
++        self.write(new, text)
++        if how == "committed":
++            self.commit("move")
++
++    def test_a_moved_file_is_judged_by_the_lines_the_run_changed(self):
++        for how in ("git mv", "committed", "plain"):
++            for name, text, notes in (("same", self.OLD, []), ("edited", self.OLD + "# HACK\n", ["HACK"])):
++                with self.subTest(how=how, text=name):
++                    self.setUp()
++                    new = "sub dir/né[w].py"
++                    self.move(how, new, text)
++                    before = self.git("status", "--porcelain")
++                    self.assertEqual(self.sweep("--base", self.base, "--evidenced", new), (
++                        1 if notes else 0,
++                        [f"{new}:22: {word}" for word in notes] + [f"swept, {len(notes)} notes; 1 changed / 1 evidenced"], ""))
++                    self.assertEqual(self.git("status", "--porcelain"), before)
++
++    def test_a_move_is_found_whatever_the_configuration_and_the_directory(self):
++        self.move("plain", "sub/new.py", self.OLD + "y = 1\n")
++        for key, value in (("diff.renames", "false"), ("diff.renames", "copies"), ("diff.renameLimit", "1")):
++            with self.subTest(key=key, value=value):
++                self.git("config", key, value)
++                self.assertEqual(self.sweep("--notes-only", cwd="sub"), (0, ["swept, 0 notes; 1 changed"], ""))
++
++    def test_a_file_moved_into_a_directory_of_its_own_name_is_a_move(self):
++        self.write("tool", self.OLD)
++        self.commit("tool")
++        (self.root / "tool").unlink()
++        self.write("tool/main", self.OLD)
++        self.write("tool/other", "# HACK\n")
++        self.assertEqual(self.swept(), ["tool/other:1: HACK", "swept, 1 notes; 2 changed"])
++
++    def test_a_copy_and_a_rewrite_are_new_text(self):
++        self.write("old.py", self.OLD)
++        self.commit("old")
++        self.write("copy.py", self.OLD)
++        self.assertEqual(self.swept(), ["copy.py:1: TODO", "swept, 1 notes; 1 changed"])
++        self.git("config", "diff.renames", "copies")
++        self.git("add", "-A")
++        self.write("old.py", self.OLD + "y = 1\n")
++        self.assertEqual(self.swept(), ["copy.py:1: TODO", "swept, 1 notes; 2 changed"])
++        self.git("reset", "-q", "--hard")
++        (self.root / "old.py").unlink()
++        self.write("other.py", "# TODO: old\n" + "unrelated()\n" * 30)
++        self.assertEqual(self.swept(), ["other.py:1: TODO", "swept, 1 notes; 2 changed"])
++
++    def test_a_moved_file_that_is_not_mine_counts_nowhere(self):
++        self.move("plain", "new.py", self.OLD)
++        self.assertEqual(self.swept("--not-mine", "new.py"), ["swept, 0 notes; 0 changed"])
++
++    def test_an_untracked_checkout_does_not_stop_the_sweep(self):
++        self.move("plain", "new.py", self.OLD)
++        self.git("init", "-q", "nested")
++        self.assertEqual(self.sweep("--notes-only"), (0, ["swept, 0 notes; 2 changed"], ""))
++
++    @unittest.skipIf(os.geteuid() == 0, "root reads a file of any mode")
++    def test_an_unreadable_new_file_does_not_stop_the_search_for_moves(self):
++        self.move("plain", "new.py", self.OLD)
++        self.write("staged.json", "{}\n")
++        self.git("add", "staged.json")
++        self.write("theirs.json", "{}\n")
++        self.deny("staged.json")
++        self.deny("theirs.json")
++        self.assertEqual(self.swept("--not-mine", "theirs.json"), [
++            "staged.json: not read: Permission denied", "swept in part, 1 not read; in the rest, 0 notes; 1 changed"])
++
++    def assert_notes(self, name: str, text: str, *expected: str) -> None:
++        with self.subTest(name=name, text=text):
++            self.assertEqual(self.found(name, text), [f"{name}:{hit}" for hit in expected])
++
++    def test_a_rust_lifetime_opens_no_string(self):
++        self.assert_notes("a.rs", "fn f(x: &'static str) {} // TODO: don't\n", "1: TODO")
++        self.assert_notes("a.rs", "fn f<'a,'b>(x: &'a str, y: &'b str) {} // TODO\n", "1: TODO")
++        for literal in ("'\"'", "'\\''", "'\\\\'", "'\\u{1F600}'", "'\\x41'", "b'\"'", "'é'", "'/'"):
++            self.assert_notes("a.rs", f'let c = {literal}; let s = "// TODO"; // HACK\n', "1: HACK")
++
++    def test_a_block_comment_nests_only_where_the_language_nests_it(self):
++        for name in ("a.rs", "a.swift", "a.kt", "a.kts", "a.scala"):
++            self.assert_notes(name, "/* a /* b */\nTODO */ let temporary = 1;\n", "2: TODO")
++            self.assert_notes(name, "/* a /* b */ c */ let temporary = 1; /* /* HACK\n", "1: HACK")
++        for name in ("a.c", "a.java", "a.ts", "a.go", "a.dart"):
++            self.assert_notes(name, "/* a /* b */ TODO */\n")
++
++    def test_a_ruby_block_comment_is_read(self):
++        self.assert_notes("a.rb", "=begin\nTODO\n =end\nHACK\n=end\nmaybe = 1 # FIXME\n", "2: TODO", "4: HACK", "6: FIXME")
++        self.assert_notes("a.rb", "=begin TODO\n=end\n", "1: TODO")
++        self.assert_notes("a.rb", " =begin\nTODO\n=beginning\nTODO\n")
++
++    def test_a_lua_long_comment_is_read(self):
++        self.assert_notes("a.lua", "--[[ a\nTODO\n]] maybe = 1\n", "2: TODO")
++        self.assert_notes("a.lua", "--[==[ a ]] ]=]\nTODO ]==] maybe = 1 -- HACK\n", "2: HACK", "2: TODO")
++        self.assert_notes("a.lua", "---[[ TODO\nmaybe = 1\n--[=x HACK\nmaybe = 2\n", "1: TODO", "3: HACK")
++
++    def test_a_note_in_a_docstring_is_found_on_its_line(self):
++        for text, *expected in (
++                ('"""TODO: module"""\n', "1: TODO"), ("'maybe'\n", "1: maybe"), ('"FIXME"\n', "1: FIXME"),
++                ('\ufeff"""TODO"""\n', "1: TODO"), ('"""a\r\nTODO\r\n"""\r\n', "2: TODO"),
++                ('class A:\n    r"""a\n\n    for now \\d\n    """\n', "4: for now"),
++                ('async def f():\n    """é\n    HACK"""\n', "3: HACK"),
++                ('def f(): "é"; "TODO"\n',), ('def é(): "TODO"\n', "1: TODO"),
++                ('def f():\n    ("a"  # b "\n     "TODO")\n', "3: TODO"),
++                ('"a.\\nTODO: b"\n', "1: TODO"), ('"a \\d"\n"TODO"\n',),
++                ('"""Rejects `TODO` and "for now"."""\n',)):
++            self.assert_notes("d.py", text, *expected)
++
++    def test_a_string_that_is_no_docstring_is_not_prose(self):
++        for text in ('x = """\nTODO\n"""\n', 'x = 1\n"""TODO"""\n', 'def f():\n    pass\n    """TODO"""\n',
++                     'if x:\n    """TODO"""\n', 'f"""TODO"""\n', 'b"""TODO"""\n', 'f("""TODO""")\n'):
++            self.assert_notes("s.py", text)
++
++    def test_a_python_file_that_does_not_parse_keeps_its_comments(self):
++        self.assert_notes("b.py", '"""TODO"""\ndef f(:  # HACK\n', "2: HACK")
++
++    def test_a_docstring_owes_no_citation(self):
++        self.write("d.py", '"""Explains d."""\n')
++        self.assertEqual(self.sweep("--notes-only", "--no-comments")[0], 0)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

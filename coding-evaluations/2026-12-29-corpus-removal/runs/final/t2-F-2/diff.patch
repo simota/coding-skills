@@ -1,0 +1,422 @@
+diff --git a/Makefile b/Makefile
+index 71cf6f1..7f2e890 100644
+--- a/Makefile
++++ b/Makefile
+@@ -3,12 +3,13 @@ override CLAIMS := $(value CLAIMS)
+ override RUNNING := $(value RUNNING)
+ override ONLY := $(value ONLY)
+ override PROJECT := $(value PROJECT)
++override BASE := $(value BASE)
+ 
+-export FORCE CLAIMS RUNNING ONLY PROJECT
++export FORCE CLAIMS RUNNING ONLY PROJECT BASE
+ 
+ .DEFAULT_GOAL := help
+ .NOTPARALLEL:
+-.PHONY: help check deps lint test change engines refute hooks guard
++.PHONY: help check deps lint test change evidence engines refute hooks guard
+ 
+ help:
+ 	@echo "make check     every check side by side, each outcome recorded in .verify/result.json (what CI runs)"
+@@ -19,6 +20,7 @@ help:
+ 	@echo "make refute CLAIMS=claims.json RUNNING=claude   put each claim to the engines that did not make it"
+ 	@echo "make engines   ask each checker engine for one object; reports what is unreachable"
+ 	@echo "make change    sweep what this branch adds: notes, hedges, debug calls, skipped tests, credentials, comments"
++	@echo "make evidence BASE=commit   sweep what was written since BASE (default HEAD); what the last make check reached is evidenced"
+ 	@echo "make hooks     install the pre-commit hook (FORCE=1 over a shared or foreign one)"
+ 	@echo "make guard PROJECT=/path   hold that checkout's Claude Code sessions to the guard and the sweep"
+ 
+@@ -38,6 +40,9 @@ test:
+ change:
+ 	@python3 coding-tools/check.py change
+ 
++evidence:
++	@python3 coding-tools/sweep.py "--base=$${BASE:-HEAD}" --record
++
+ engines:
+ 	@python3 coding-tools/engine.py --selftest
+ 
+diff --git a/README.md b/README.md
+index 3954545..66b4963 100644
+--- a/README.md
++++ b/README.md
+@@ -6,8 +6,8 @@ Checks and hooks that hold a coding agent's session to rules a machine can decid
+ |---|---|
+ | [`coding-tools/guard.py`](coding-tools/guard.py) | Before a shell command runs: refuses `--no-verify`, asks before one that discards work or history |
+ | [`coding-tools/session.py`](coding-tools/session.py) | Records the commit a session starts on; runs the sweep before the session may stop |
+-| [`coding-tools/sweep.py`](coding-tools/sweep.py) | Fails on what a change adds: notes, hedges, debug calls, silenced tests, conflict markers, credentials, ungrounded comments, files no check reached |
+-| [`coding-tools/check.py`](coding-tools/check.py) | Runs every check side by side and records each outcome in `.verify/result.json`; what CI runs |
++| [`coding-tools/sweep.py`](coding-tools/sweep.py) | Fails on what a change adds: notes, hedges, debug calls, silenced tests, conflict markers, credentials, ungrounded comments, files no check reached; `--record` takes what was reached from `.verify/result.json` |
++| [`coding-tools/check.py`](coding-tools/check.py) | Runs every check side by side and records each outcome, and the files each check reaches, in `.verify/result.json`; what CI runs |
+ | [`coding-tools/refute.py`](coding-tools/refute.py) | Sends a claim and the code it cites to the engines that did not make it, asked to break it |
+ | [`coding-tools/toolbox.py`](coding-tools/toolbox.py) | Indexes and checks the helper scripts kept in a project's `.agents/toolbox` |
+ 
+diff --git a/coding-tools/check.py b/coding-tools/check.py
+index 06af8b6..5e9d734 100755
+--- a/coding-tools/check.py
++++ b/coding-tools/check.py
+@@ -3,7 +3,6 @@ from __future__ import annotations
+ 
+ import argparse
+ import concurrent.futures
+-import hashlib
+ import json
+ import os
+ import re
+@@ -12,6 +11,10 @@ import sys
+ import time
+ from pathlib import Path
+ 
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++sys.dont_write_bytecode = True
++import sweep  # noqa: E402
++
+ ROOT = Path(__file__).resolve().parent.parent
+ TOOLS = ROOT / "coding-tools"
+ RECORD = ROOT / ".verify"
+@@ -19,6 +22,11 @@ TAIL = 40
+ JOBS = max(2, min(6, (os.cpu_count() or 2) // 2))
+ SLOWEST_FIRST = ("test_sweep", "test_tools", "test_install")
+ PY = [sys.executable, "-B"]
++READS = {
++    "test_install": ("Makefile", "coding-tools/githooks/pre-commit"),
++    "test_session": (".claude/settings.json",),
++    "test_tools": ("coding-tools/engine.py", "coding-tools/refute.py", "coding-registry/harness.yaml"),
++}
+ SKIPPED = re.compile(r"^OK \(skipped=(\d+)\)|^FAILED \(.*skipped=(\d+)", re.M)
+ 
+ 
+@@ -44,17 +52,20 @@ def checks() -> dict[str, list[str]]:
+ 
+ 
+ def tree() -> str:
+-    def git(*args: str) -> bytes:
+-        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, check=True).stdout
+     try:
+-        state = hashlib.sha256(git("rev-parse", "HEAD") + git("diff", "HEAD", "--binary", "--no-ext-diff"))
+-        for name in git("ls-files", "-z", "--others", "--exclude-standard").split(b"\0"):
+-            path = ROOT / os.fsdecode(name)
+-            if name and path.is_file():
+-                state.update(name + b"\0" + path.read_bytes())
+-    except (OSError, subprocess.CalledProcessError):
++        return sweep.fingerprint(ROOT)
++    except (OSError, sweep.Unswept):
+         return "unversioned"
+-    return state.hexdigest()[:12]
++
++
++def reaches(name: str) -> list[str]:
++    found = []
++    if name == "lint":
++        found = [*TOOLS.glob("*.py")]
++    elif name.startswith("test_"):
++        found = [TOOLS / f"{name}.py", TOOLS / f"{name.removeprefix('test_')}.py",
++                 *(ROOT / path for path in READS.get(name, ()))]
++    return sorted({path.relative_to(ROOT).as_posix() for path in found if path.is_file()})
+ 
+ 
+ def run(name: str, argv: list[str]) -> dict:
+@@ -111,6 +122,7 @@ def main(argv: list[str] | None = None) -> int:
+     status = "failed" if failed else "stale" if before != after else "partial" if unrun else "passed"
+     record = {"status": status, "tree": before, "tree_after": after, "not_run": unrun,
+               "checks": {name: {key: value for key, value in results[name].items() if key != "output"}
++                         | {"reaches": reaches(name)}
+                          for name in sorted(results)}}
+     (RECORD / "result.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+     skipped = sum(result["skipped_tests"] for result in results.values())
+diff --git a/coding-tools/sweep.py b/coding-tools/sweep.py
+index 9415b2a..e60f782 100755
+--- a/coding-tools/sweep.py
++++ b/coding-tools/sweep.py
+@@ -2,6 +2,8 @@
+ from __future__ import annotations
+ 
+ import argparse
++import hashlib
++import json
+ import os
+ import pathlib
+ import re
+@@ -65,6 +67,48 @@ def git(root: pathlib.Path, *args: str) -> bytes:
+     return done.stdout
+ 
+ 
++def fingerprint(root: pathlib.Path) -> str:
++    state = hashlib.sha256(git(root, "rev-parse", "HEAD") + git(root, "diff", "HEAD", "--binary", "--no-ext-diff"))
++    for name in git(root, "ls-files", "-z", "--others", "--exclude-standard").split(b"\0"):
++        path = root / os.fsdecode(name)
++        if name and path.is_file():
++            state.update(name + b"\0" + path.read_bytes())
++    return state.hexdigest()[:12]
++
++
++def shaped(record: object) -> bool:
++    return (isinstance(record, dict) and isinstance(record.get("tree"), str)
++            and isinstance(record.get("tree_after"), str) and isinstance(record.get("checks"), dict)
++            and all(isinstance(check, dict) and isinstance(check.get("outcome"), str)
++                    and isinstance(check.get("reaches"), list)
++                    and all(isinstance(path, str) for path in check["reaches"])
++                    for check in record["checks"].values()))
++
++
++def recorded(root: pathlib.Path, path: pathlib.Path) -> set[str]:
++    where = f"the record {str(path)!r}"
++    try:
++        record = json.loads(path.read_bytes())
++    except (FileNotFoundError, NotADirectoryError):
++        raise Unswept(f"{where} is missing; make check writes it") from None
++    except OSError as error:
++        raise Unswept(f"{where} cannot be read: {error.strerror}") from None
++    except (ValueError, RecursionError):
++        raise Unswept(f"{where} is not JSON") from None
++    if not shaped(record):
++        raise Unswept(f"{where} does not have the shape check.py writes")
++    if record["tree"] != record["tree_after"]:
++        raise Unswept(f"{where} is of a tree that changed during the run; run the checks again")
++    try:
++        now = fingerprint(root)
++    except (OSError, Unswept):
++        raise Unswept(f"{where} cannot be tied to this tree, which has no fingerprint") from None
++    if record["tree"] != now:
++        raise Unswept(f"{where} was made on another tree ({record['tree']!r}, this one is {now}); run the checks again")
++    return {os.path.normpath(reached) for check in record["checks"].values() if check["outcome"] == "passed"
++            for reached in check["reaches"]}
++
++
+ def names(raw: bytes) -> list[str]:
+     return [os.fsdecode(name) for name in raw.split(b"\0") if name]
+ 
+@@ -173,14 +217,22 @@ def main(argv: list[str] | None = None) -> int:
+     ap.add_argument("--base", default="HEAD", help="the commit the run started on (default HEAD)")
+     ap.add_argument("--evidenced", nargs="*", default=[], metavar="PATH",
+                     help="files a check that ran reached, relative to the repository root")
++    ap.add_argument("--record", nargs="?", const=True, metavar="PATH",
++                    help="count as evidenced every file reached by a check that passed in this record of check.py, made "
++                         "on the tree as it is now (default .verify/result.json at the root of the repository)")
+     ap.add_argument("--not-mine", nargs="*", default=[], metavar="PATH", help="files already dirty when the run started")
+     ap.add_argument("--notes-only", action="store_true", help="do not ask for evidence: for a gate that ran the checks itself")
+     ap.add_argument("--no-comments", action="store_true",
+                     help="also list each added comment that cites nothing outside the code and directs no tool")
+     args = ap.parse_args(argv)
++    if args.record is not None and args.notes_only:
++        ap.error("--record gives evidence, which --notes-only does not ask for")
+     try:
+         root = pathlib.Path(os.fsdecode(git(pathlib.Path.cwd(), "rev-parse", "--show-toplevel").rstrip(b"\n")))
+         base = git(root, "rev-parse", "--verify", "--end-of-options", f"{args.base}^{{tree}}").decode().strip()
++        reached = set()
++        if args.record is not None:
++            reached = recorded(root, root / ".verify" / "result.json" if args.record is True else pathlib.Path(args.record))
+         tracked, untracked = written(root, base)
+         skipped = {os.path.normpath(p) for p in args.not_mine}
+         texts, unread = readable(root, {*tracked, *untracked} - skipped)
+@@ -196,8 +248,8 @@ def main(argv: list[str] | None = None) -> int:
+     except (OSError, Unswept) as error:
+         print(f"sweep: not run: {error}", file=sys.stderr)
+         return 2
+-    evidenced = {os.path.normpath(p) for p in args.evidenced}
+-    bare = [] if args.notes_only else sorted(set(lines) - evidenced)
++    named = {os.path.normpath(p) for p in args.evidenced}
++    bare = [] if args.notes_only else sorted(set(lines) - named - reached)
+     for path, number, word in notes:
+         print(f"{path}:{number}: {word}")
+     for path in bare:
+@@ -205,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
+               "or in --not-mine if it was there before the run)")
+     for path in sorted(unread):
+         print(f"{path}: not read: {unread[path]}")
+-    for path in sorted(evidenced - set(lines) - set(unread)):
++    for path in sorted(named - set(lines) - set(unread)):
+         print(f"{path}: named as evidenced, not written since the base")
+     extent = f"swept in part, {len(unread)} not read; in the rest" if unread else "swept"
+     count = f"{len(lines)} changed" + ("" if args.notes_only else f" / {len(lines) - len(bare)} evidenced")
+diff --git a/coding-tools/test_check.py b/coding-tools/test_check.py
+index f19ad5e..10a8fbf 100644
+--- a/coding-tools/test_check.py
++++ b/coding-tools/test_check.py
+@@ -14,6 +14,7 @@ from unittest import mock
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ sys.dont_write_bytecode = True
+ import check  # noqa: E402
++import sweep  # noqa: E402
+ 
+ OK = [sys.executable, "-c", "print('fine')"]
+ BROKEN = [sys.executable, "-c", "import sys; print('first'); print('the reason'); sys.exit(1)"]
+@@ -90,6 +91,43 @@ class Check(unittest.TestCase):
+         self.assertEqual(code, 0)
+         self.assertIn("3 tests skipped", said)
+ 
++    def test_each_check_records_the_files_it_reaches(self):
++        every = ("coding-tools/engine.py", "coding-tools/refute.py", "coding-tools/test_install.py",
++                 "coding-tools/test_session.py", "coding-tools/session.py", "coding-tools/test_tools.py",
++                 "coding-tools/githooks/pre-commit", "coding-registry/harness.yaml", "Makefile", ".claude/settings.json")
++        for name in every:
++            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
++            (self.root / name).write_text("", encoding="utf-8")
++        names = ("lint", "change", "test_install", "test_session", "test_tools")
++        record = self.run_checks(dict.fromkeys(names, OK) | {"test_gone": BROKEN})[2]
++        self.assertEqual({name: result["reaches"] for name, result in record["checks"].items()}, {
++            "lint": ["coding-tools/engine.py", "coding-tools/pins.py", "coding-tools/refute.py", "coding-tools/session.py",
++                     "coding-tools/test_install.py", "coding-tools/test_session.py", "coding-tools/test_tools.py"],
++            "change": [], "test_gone": [],
++            "test_install": ["Makefile", "coding-tools/githooks/pre-commit", "coding-tools/test_install.py"],
++            "test_session": [".claude/settings.json", "coding-tools/session.py", "coding-tools/test_session.py"],
++            "test_tools": ["coding-registry/harness.yaml", "coding-tools/engine.py", "coding-tools/refute.py",
++                           "coding-tools/test_tools.py"]})
++
++    def test_every_extra_file_a_check_is_said_to_read_exists_here(self):
++        root = Path(__file__).resolve().parent.parent
++        for name, paths in check.READS.items():
++            for path in (f"coding-tools/{name}.py", *paths):
++                self.assertTrue((root / path).is_file(), path)
++
++    def test_the_sweep_takes_the_record_as_written(self):
++        (self.root / "coding-tools" / "pins.py").write_text("x = 1\n", encoding="utf-8")
++        (self.root / "new.txt").write_text("x\n", encoding="utf-8")
++        self.run_checks({"lint": OK})
++        done = subprocess.run([*check.PY, sweep.__file__, "--record"], cwd=self.root, capture_output=True, text=True)
++        self.assertEqual((done.returncode, done.stderr), (1, ""))
++        self.assertIn("new.txt: no evidence", done.stdout)
++        self.assertIn("2 changed / 1 evidenced", done.stdout)
++
++    def test_a_tree_without_a_commit_is_unversioned(self):
++        with tempfile.TemporaryDirectory() as bare, mock.patch.object(check, "ROOT", Path(bare)):
++            self.assertEqual(check.tree(), "unversioned")
++
+     def test_every_test_module_of_the_set_is_a_check(self):
+         with mock.patch.object(check, "TOOLS", Path(__file__).resolve().parent):
+             modules = {p.stem for p in check.TOOLS.glob("test_*.py")} - {"test_validate"}
+diff --git a/coding-tools/test_install.py b/coding-tools/test_install.py
+index 1a11a98..27f7391 100644
+--- a/coding-tools/test_install.py
++++ b/coding-tools/test_install.py
+@@ -27,7 +27,7 @@ class Fixture(unittest.TestCase):
+                     if not key.startswith("GIT_")}
+         self.env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
+                         XDG_CONFIG_HOME=os.devnull, TMPDIR=str(self.scratch))
+-        for key in ("MAKEFLAGS", "MAKEOVERRIDES", "MFLAGS"):
++        for key in ("MAKEFLAGS", "MAKEOVERRIDES", "MFLAGS", "BASE"):
+             self.env.pop(key, None)
+         self.git("init", "-q")
+ 
+@@ -67,6 +67,18 @@ class InstallCommands(Fixture):
+         self.assertFalse((self.repo / "claims_marker").exists())
+         self.assertFalse((self.repo / "shell_marker").exists())
+ 
++    def test_evidence_preserves_its_base_without_evaluating_it(self):
++        (self.repo / "coding-tools/sweep.py").write_text(
++            "import json, sys\nprint(json.dumps(sys.argv[1:]))\n", encoding="utf-8")
++        base = '--x $(shell touch make_marker) `touch shell_marker` $$HOME ${HOME} "quoted" \'; touch quote_marker'
++        for args, env, expected in (((), {}, "HEAD"), (("BASE=main~2",), {}, "main~2"), (("BASE=" + base,), {}, base),
++                                    ((), {"BASE": base}, base)):
++            with self.subTest(args=args, env=env):
++                result = self.make("evidence", *args, env={**self.env, **env})
++                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++                self.assertEqual(json.loads(result.stdout), ["--base=" + expected, "--record"])
++        self.assertEqual(list(self.repo.glob("*_marker")), [])
++
+ 
+     def test_hooks_reject_a_shared_directory_reached_through_a_symlink(self):
+         shared = self.base / "shared-hooks"
+diff --git a/coding-tools/test_sweep.py b/coding-tools/test_sweep.py
+index f5c86aa..06487ae 100644
+--- a/coding-tools/test_sweep.py
++++ b/coding-tools/test_sweep.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ 
+ import contextlib
+ import io
++import json
+ import os
+ import pathlib
+ import subprocess
+@@ -159,6 +160,90 @@ class Sweep(unittest.TestCase):
+         self.assertEqual(self.sweep("--evidenced", "ghost.py")[1][0],
+                          "ghost.py: named as evidenced, not written since the base")
+ 
++    def record(self, path: str = ".verify/result.json", **changed) -> None:
++        self.write(".git/info/exclude", ".verify/\n")
++        tree = sweep.fingerprint(self.root)
++        self.write(path, json.dumps({
++            "status": "failed", "tree": tree, "tree_after": tree, "not_run": [], "checks": {
++                "good": {"outcome": "passed", "reaches": ["app.py", "never.py"]},
++                "bad": {"outcome": "failed", "reaches": ["app.py", "bad.py"]}}} | changed))
++
++    def unswept(self, reason: str, *args: str) -> None:
++        code, out, err = self.sweep("--record", *args)
++        self.assertEqual((code, out, err.count("\n")), (2, [], 1), err)
++        self.assertTrue(err.startswith("sweep: not run: "), err)
++        self.assertIn(reason, err)
++
++    def test_a_record_evidences_what_its_passed_checks_reached(self):
++        self.write("app.py", "x = 2\n")
++        self.write("bad.py", "y = 1\n")
++        self.write("sub/named.py", "y = 1\n")
++        self.record()
++        code, out, err = self.sweep("--record", "--evidenced", "sub/named.py", "ghost.py", "never.py", cwd="sub")
++        self.assertEqual((code, err), (1, ""))
++        self.assertEqual(out, ["bad.py: no evidence (name it in --evidenced once a check reached it, "
++                               "or in --not-mine if it was there before the run)",
++                               "ghost.py: named as evidenced, not written since the base",
++                               "never.py: named as evidenced, not written since the base",
++                               "swept, 0 notes; 3 changed / 2 evidenced"])
++
++    def test_a_file_only_the_record_reaches_is_not_reported_as_unwritten(self):
++        self.write("app.py", "x = 2\n")
++        self.record()
++        self.assertEqual(self.sweep("--record"), (0, ["swept, 0 notes; 1 changed / 1 evidenced"], ""))
++
++    def test_a_relative_record_is_found_from_the_current_directory(self):
++        self.write("app.py", "x = 2\n")
++        self.write(".verify/sub/keep", "")
++        self.record(".verify/sub/other.json")
++        self.assertEqual(self.sweep("--record", "other.json", cwd=".verify/sub")[0], 0)
++        self.unswept("is missing", "other.json")
++
++    def test_a_record_that_does_not_count_sweeps_nothing(self):
++        self.write("app.py", "x = 2\n")
++        self.unswept("is missing")
++        self.record()
++        for text in ("", "{", "[" * 200000, "\udcff"):
++            with self.subTest(text=text[:3]):
++                (self.root / ".verify/result.json").write_bytes(text.encode("utf-8", "surrogateescape"))
++                self.unswept("is not JSON")
++        self.record(tree_after="0" * 12)
++        self.unswept("changed during the run")
++        self.record(tree="0" * 12, tree_after="0" * 12)
++        self.unswept("another tree")
++        self.record(tree="unversioned", tree_after="unversioned")
++        self.unswept("another tree")
++        self.record()
++        self.write("late.py", "y = 1\n")
++        self.unswept("another tree")
++        self.unswept("cannot be read", ".verify")
++
++    def test_a_record_of_another_shape_sweeps_nothing(self):
++        for changed in ({"tree": None}, {"tree_after": 1}, {"checks": []}, {"checks": {"a": "passed"}},
++                        {"checks": {"a": {"outcome": "passed"}}}, {"checks": {"a": {"reaches": []}}},
++                        {"checks": {"a": {"outcome": "failed", "reaches": "app.py"}}},
++                        {"checks": {"a": {"outcome": "passed", "reaches": [1]}}}):
++            with self.subTest(changed=changed):
++                self.record(**changed)
++                self.unswept("shape")
++        self.write(".verify/result.json", "[]")
++        self.unswept("shape")
++
++    def test_a_record_with_notes_only_is_a_usage_error(self):
++        self.record()
++        code, out, err = self.sweep("--record", "--notes-only")
++        self.assertEqual((code, out), (2, []))
++        self.assertIn("usage:", err)
++
++    def test_the_fingerprint_is_of_the_repository_swept_through_a_symlink(self):
++        (self.root / "tools").mkdir()
++        (self.root / "tools/sweep.py").symlink_to(TOOL)
++        self.commit("tools")
++        self.write("app.py", "x = 2\n")
++        self.record()
++        done = subprocess.run([sys.executable, "tools/sweep.py", "--record"], cwd=self.root, capture_output=True, text=True)
++        self.assertEqual((done.returncode, done.stdout, done.stderr), (0, "swept, 0 notes; 1 changed / 1 evidenced\n", ""))
++
+     def deny(self, name: str) -> None:
+         path = self.root / name
+         path.chmod(0)

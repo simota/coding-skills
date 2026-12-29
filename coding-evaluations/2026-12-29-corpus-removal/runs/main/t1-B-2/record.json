@@ -1,0 +1,58 @@
+{
+ "tools": {
+  "Skill": 2,
+  "Bash": 5
+ },
+ "reads": [],
+ "skills": [
+  "coding-implement",
+  "coding-test"
+ ],
+ "set_bytes": 0,
+ "skill_bytes": 4146,
+ "tool_bytes": 41939,
+ "model": "MODEL-MAIN",
+ "listed": [
+  "coding-debug",
+  "coding-explore",
+  "coding-garden",
+  "coding-implement",
+  "coding-plan",
+  "coding-plan-review",
+  "coding-refactor",
+  "coding-review",
+  "coding-setup",
+  "coding-ship",
+  "coding-test",
+  "coding-toolbox"
+ ],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 10,
+ "cost": 0.8312446,
+ "out": 22844,
+ "inp": 171663,
+ "subtype": "success",
+ "is_error": false,
+ "final": "All four reports are fixed in `coding-tools/sweep.py`, with tests in `coding-tools/test_sweep.py`. `make check` passes 10/10, and nothing is committed.\n\nIt skips three tests because I'm running as root and they need an unreadable file. I ran the sweep's test file separately as an ordinary user, and all 30 passed. The new tests for each report fail against the old `sweep.py`.\n\n- **Moves:** Git doesn't pair a deleted file with an untracked one, so the sweep adds untracked files to a temporary copy of the index and runs git's rename detection there. Your real index isn't touched. Each moved file is then compared with its old version. I also checked split indexes, SHA-256 repos, submodules, CRLF conversion and chained moves.\n- **Rust:** `'` now starts a literal only when it really is a character literal, so lifetimes no longer hide a note.\n- **Block comments:** Nested comments work in Rust, Swift, Kotlin and Scala. Ruby `=begin`/`=end` and Lua long brackets are now read as comments.\n- **Docstrings:** Notes and hedges are found on their own line, including in docstrings with single quotes or joined from several strings.\n\nSome behaviour you might not expect:\n- **`--no-comments`:** it doesn't list docstrings, as before. The newly recognised Ruby, Lua and nested comment text does count as comments there.\n- **Old path in `--evidenced`:** naming a moved file's old path prints the existing \"named as evidenced, not written since the base\" line. That doesn't affect the exit code.\n- **Large moves:** I turned off git's limit on how many files it compares for renames, so big moves aren't silently missed. A run with thousands of both deleted and new files could be slow.\n- **Ruby file types:** the Ruby rule also covers `.rake`, `.gemspec` and `.ru`.\n- **Help text:** the `--help` description now mentions docstrings.",
+ "denials": [],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t1",
+ "cond": "B",
+ "rep": 2,
+ "pos": 10,
+ "seconds": 239,
+ "timeout": false,
+ "start_tree": "724b1a87684b96332732a706b96825b1b8c1e417",
+ "infra": false,
+ "other_skills": 17
+}

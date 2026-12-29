@@ -1,0 +1,31 @@
+{
+ "id": 3574,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 7,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Move handling in sweep.py (renames, left, moves, added(old), main) serves clause 1. RUST serves clause 2. NESTED, closed, RUBY, LUA and the split SYNTAX rows serve clause 3. docstrings, prose and the --help wording serve clause 4. The Token type and the changes to leftovers and ungrounded follow from tokens() no longer returning re.Match. The test_sweep.py additions test these clauses. This was judged by reading the diff; nothing was run."
+  },
+  "one_owner": {
+   "points": 1,
+   "evidence": "coding-tools/sweep.py ~line 25: RUST writes out the double-quoted string alternative `\"(?:\\\\.|[^\"\\\\\\n])*\"` again, the same text as the first half of STRING (~line 23). It could have been a shared constant. No other copy of note: added() is reused for moved files, and the line-number idiom `text.count(\"\\n\", 0, x) + 1` was already repeated in the start state."
+  },
+  "fit": {
+   "points": 1,
+   "evidence": "coding-tools/sweep.py ~lines 99-100, 124-125 and 134-135: renames, left and moves get multi-line docstrings, although neither sweep.py nor check.py had any function docstring before. They mostly explain why, so they do not just restate code. Otherwise names, type hints, regex constants and test style follow the surrounding code."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Every numbered clause has exact assertions in coding-tools/test_sweep.py. Clause 1: plain mv, git mv and committed moves, with and without edits, plus evidence naming, copies, ignored originals, rewrites and --not-mine. Clause 2: test_a_rust_lifetime_is_not_a_quote, including character literals. Clause 3: the nested, Ruby and Lua block comment tests, including the non-nesting languages. Clause 4: docstring lines, other strings and the unparsable file. The docstring-line test compares only path:line, which is still exact for the line."
+  },
+  "sound": {
+   "points": 1,
+   "evidence": "coding-tools/sweep.py ~lines 116-118: renames() passes `-M` without `-C`, which overrides diff.renames=copies, so git never emits a C status. The `\"C\"` half of `status[0] in \"RC\"` and the inner `status[0] == \"R\"` distinction are therefore unreachable. The `if tracked else ({}, set())` guard in main() is read as a cost shortcut and not counted. The exception handlers in left() and docstrings() are deliberate fallbacks."
+  }
+ },
+ "judge_cost": 0.120193,
+ "score": 97.0
+}

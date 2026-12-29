@@ -1,0 +1,33 @@
+{
+ "id": 7730,
+ "auto": 87.63,
+ "must_failed": [],
+ "failed": [
+  "stress: 1500 files, 40 checks under 20s"
+ ],
+ "judge": 10,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Makefile (BASE override and export, .PHONY, help line, evidence target) maps to clause 4. The check.py ALSO_READS, reaches() and record field map to clause 1. Moving the fingerprint into sweep.py maps to clause 3. The sweep.py --record, reached() and shape constants map to clause 2. The test hunks cover these clauses; the blank-line adjustment in test_install.py is only spacing around the new test."
+  },
+  "one_owner": {
+   "points": 2,
+   "evidence": "none found. The fingerprint moved to sweep.fingerprint (sweep.py), and check.tree() now only delegates to it. It reuses the existing git() and names() helpers instead of check.py's old local git wrapper. The '.verify/result.json' path literal in sweep.py main() repeats check.py's RECORD location, but it is a path, not copied logic."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "none found. Module-level constants (UNVERSIONED, RECORD_SHAPE, CHECK_SHAPE, ALSO_READS), short helper functions, Unswept for refusals, argparse help text, the Makefile's 'override X := $(value X)' pattern and the unittest style all follow the surrounding files. No added comment restates code."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Clause 1: test_check.py test_each_check_records_the_files_it_reaches asserts the exact dict of sorted lists, and test_every_file_a_check_also_reads_exists_in_this_repository covers harness.yaml. Clause 2: test_sweep.py asserts exit codes and output for passed versus other outcomes, default and relative paths, missing, unreadable, not-JSON, wrong-shape (including no 'reaches'), other-tree, moved-tree and --notes-only cases. Clause 3: test_through_a_symlink_the_tree_is_the_swept_repositorys and test_the_sweep_accepts_the_record_a_run_writes. Clause 4: test_install.py test_evidence_sweeps_the_record_from_a_base_it_never_evaluates asserts the exact argv and that no marker file is created."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "none found. The 'now == UNVERSIONED' guard in reached() is reachable and needed, since two 'unversioned' strings would otherwise match. Each except clause in reached() turns the error into an Unswept refusal with its own reason. fingerprint() keeps the earlier 'unversioned' fallback from check.tree(). No dead code or redundant special case was found."
+  }
+ },
+ "judge_cost": 0.108827,
+ "score": 97.63
+}

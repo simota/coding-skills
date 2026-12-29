@@ -1,0 +1,3 @@
+stress s 0.5
+make check ok
+120 / 120 failed: []

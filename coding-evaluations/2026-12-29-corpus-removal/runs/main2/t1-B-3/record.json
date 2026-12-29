@@ -1,0 +1,57 @@
+{
+ "tools": {
+  "Skill": 1,
+  "Bash": 5
+ },
+ "reads": [],
+ "skills": [
+  "coding-implement"
+ ],
+ "set_bytes": 0,
+ "skill_bytes": 1885,
+ "tool_bytes": 37361,
+ "model": "MODEL-MAIN",
+ "listed": [
+  "coding-debug",
+  "coding-explore",
+  "coding-garden",
+  "coding-implement",
+  "coding-plan",
+  "coding-plan-review",
+  "coding-refactor",
+  "coding-review",
+  "coding-setup",
+  "coding-ship",
+  "coding-test",
+  "coding-toolbox"
+ ],
+ "init_tools": [
+  "Bash",
+  "Edit",
+  "Glob",
+  "Grep",
+  "Read",
+  "Skill",
+  "Write"
+ ],
+ "turns": 8,
+ "cost": 0.8129084,
+ "out": 22686,
+ "inp": 214031,
+ "subtype": "success",
+ "is_error": false,
+ "final": "All four reports are fixed in `coding-tools/sweep.py`, with tests for each in `test_sweep.py`. `make check` passes 10/10. It skips three permission tests because I'm running as root, so I ran those separately as a non-root user and they pass too. Nothing is committed.\n\n- **Moves:** a moved file is judged only by the lines the run changed, under its new path, and its old path is no longer counted or asked for evidence.\n  - This covers `git mv`, committed moves and plain `mv`, with or without edits. Copies still count as all new.\n  - Your own git index isn't changed; the sweep works on a temporary copy.\n  - I turned off git's limit on how many files it compares for renames, so large moves aren't blamed either. Moving and editing 1,500 files swept in 4 seconds.\n- **Rust:** a lifetime no longer hides the note after it, and character literals are still literals.\n- **Block comments:** nesting works in Rust, Swift, Kotlin and Scala only. Ruby `=begin`/`=end` and Lua long brackets are now read as comments.\n- **Docstrings:** notes and hedges are found on the line they stand on. Other strings are still ignored, and a file that doesn't parse is swept as before.\n\nA few behaviours you might not expect:\n- If you pass a moved file's old path to `--evidenced`, the sweep now says it was \"not written since the base\". Name the new path instead.\n- If a moved file's new path is in `--not-mine`, its old path is left out too.\n- `--no-comments` doesn't ask docstrings for a citation, but it does apply to the newly recognised block comments.\n- I also applied the Ruby rule to `.rake`, `.gemspec` and `.ru` files, and the `--help` text now mentions docstrings.",
+ "denials": [],
+ "models": [
+  "MODEL-MAIN"
+ ],
+ "task": "t1",
+ "cond": "B",
+ "rep": 3,
+ "pos": 15,
+ "seconds": 230,
+ "timeout": false,
+ "start_tree": "724b1a87684b96332732a706b96825b1b8c1e417",
+ "infra": false,
+ "other_skills": 17
+}

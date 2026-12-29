@@ -1,0 +1,31 @@
+{
+ "id": 9937,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 6,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. In sweep.py, `moves`/`hunks` and the `main` wiring serve clause 1. RUST_LITERAL serves clause 2. NESTING, `nested_end`, RUBY_BLOCK and LUA_BLOCK serve clause 3. `docstrings`, PIECE and `unescaped` serve clause 4. `Token` and the `git()` index/feed parameters support these. The `description=` text edit in `main` documents clause 4. The test_sweep.py additions cover these clauses."
+  },
+  "one_owner": {
+   "points": 0,
+   "evidence": "More than one copy. (1) sweep.py RUST_LITERAL repeats the double-quoted string alternative of STRING verbatim (`\"(?:\\\\.|[^\"\\\\\\n])*\"`) instead of sharing it. (2) sweep.py PIECE is a third Python string-literal grammar beside DOCSTRING and STRING, which `tokens()` already uses to find these literals with their start offsets; `docstrings()` re-scans them itself. (3) Smaller: PYTHON = re.compile(r\"\\.pyi?\") restates the suffix pattern already written in SYNTAX and LEFTOVERS."
+  },
+  "fit": {
+   "points": 1,
+   "evidence": "Naming, helper style and the test style mostly match, and no comments restate code. Departures: the sweep.py `PIECE = re.compile(...)` line runs to about 135 columns, past the surrounding lines, and the re-wrapped `description=` lines in `main` are also longer than before. In test_sweep.py, the `OLD` class constant and the `moved` helper are declared in the middle of the test methods."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Every numbered clause has exact-outcome assertions in test_sweep.py. Clause 1: `test_a_moved_file_is_judged_by_the_lines_changed_in_it` covers git mv, committed and plain moves, with exact output and counts; copy (`test_a_copy_is_all_new`) and dissimilar-file cases are also covered. Clause 2: `test_a_rust_lifetime_opens_no_literal`. Clause 3: the nesting, Ruby and Lua tests. Clause 4: the docstring, non-docstring and unparsable-file tests."
+  },
+  "sound": {
+   "points": 1,
+   "evidence": "One redundant special case: in sweep.py `moves`, `patch = git(...) if fields else b\"\"` guards a case the unconditional diff already covers, since with no renames the `-M --diff-filter=R` patch is empty. `if not tracked: return {}` is treated as a reasonable early exit that avoids copying the index. The `except (SyntaxError, ValueError, RecursionError, MemoryError)` in `docstrings` is the specified fallback for unparsable Python, not a swallowed error. No dead or unreachable code found."
+  }
+ },
+ "judge_cost": 0.118853,
+ "score": 96.0
+}

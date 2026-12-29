@@ -1,0 +1,31 @@
+{
+ "id": 1536,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 8,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Makefile: BASE override and export, the `evidence` target, .PHONY and the help line serve clause 4. check.py: `ALSO_REACHED`, `reaches()` and the record entry serve clause 1. Moving the fingerprint into sweep.py (with the sys.path, dont_write_bytecode and import lines) serves clause 3. sweep.py `--record` and `recorded()` serve clause 2. The rest is tests for these clauses."
+  },
+  "one_owner": {
+   "points": 2,
+   "evidence": "No copied logic found. The fingerprint now lives only in sweep.py `fingerprint()` (about line 78), reusing the existing `git()` and `names()`, and check.py `tree()` delegates to it. Minor note, not counted as copied logic: the record's path is spelled in sweep.py `RECORD = \".verify/result.json\"` (about line 56) and again in check.py as `ROOT / \".verify\"` plus `\"result.json\"`."
+  },
+  "fit": {
+   "points": 1,
+   "evidence": "Two small departures. (1) test_sweep.py `record()` (about line 163) uses a mutable default, `outcomes: dict[str, str] = {}`, in an overlong signature, while the sources use `| None = None` for optional arguments. (2) sweep.py's new `RECORD` (about line 56) is a relative file path, but `RECORD` in check.py, which imports from sweep, means the `.verify` directory. No comments that restate code; the only new one is the `noqa` directive."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Clause 1: test_check.py `test_each_check_records_the_files_it_reads_that_exist` compares the exact `reaches` map and checks that a removed file drops out. Clause 2: test_sweep.py covers default and relative paths, the union with `--evidenced`, non-passed outcomes, missing, unreadable, non-JSON, wrong-shape, changed-tree and other-tree records (exit 2, empty stdout, one prefixed line), and the `--notes-only` usage error. Clause 3: the symlinked-sweep test and the test_check.py end-to-end record-then-sweep test. Clause 4: test_install.py `test_evidence_sweeps_with_the_record_from_a_base_it_does_not_evaluate` asserts exact argv and that no marker files appear."
+  },
+  "sound": {
+   "points": 1,
+   "evidence": "test_sweep.py `record()` (about line 163) has a parameter `path: str = \".verify/result.json\"` that no caller passes, so it is dead flexibility. No swallowed error or unreachable branch found in the production code. The `UNVERSIONED in (tree, current)` case in `recorded()` is needed, because two \"unversioned\" values would otherwise compare equal."
+  }
+ },
+ "judge_cost": 0.116285,
+ "score": 98.0
+}

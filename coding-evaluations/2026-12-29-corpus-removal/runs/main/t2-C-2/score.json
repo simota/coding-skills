@@ -1,0 +1,33 @@
+{
+ "id": 6458,
+ "auto": 87.63,
+ "must_failed": [],
+ "failed": [
+  "stress: 1500 files, 40 checks under 20s"
+ ],
+ "judge": 8,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. Makefile (BASE, export, .PHONY, help line, `evidence` target) maps to clause 4. check.py `ALSO_READS`, `reaches()` and the record entry map to clause 1. Moving `fingerprint` into sweep.py and importing it in check.py maps to clause 3. sweep.py `--record` and `recorded()` map to clause 2. The test hunks cover these."
+  },
+  "one_owner": {
+   "points": 1,
+   "evidence": "There is one small copy. `fingerprint()` in coding-tools/sweep.py lists untracked files with `git(root, \"ls-files\", \"-z\", \"--others\", \"--exclude-standard\").split(b\"\\0\")` plus `if name`. The same file already offers this in `written()` through `names(git(...))` with identical arguments. The copy came with the code moved from check.py and was not folded into the existing helper. The fingerprint itself now has a single implementation, and check.py `tree()` delegates to it. The `.verify/result.json` path is also restated as sweep.py `RECORD`; this is a literal rather than logic, so it is not counted."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "Names and structure follow the surrounding files: module-level constants (`ALSO_READS`, `RECORDED`, `CHECKED`), errors raised as `Unswept` and reported by the existing handler in `main`, and the `sys.path.insert` / `dont_write_bytecode` preamble the tests already use. No comments restate code; only `# noqa: E402` is added. One minor nit, not enough to lower the score: `RECORD` is a file path string in sweep.py but the `.verify` directory in check.py."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "All four numbered clauses have exact assertions. Clause 1: test_check.py `test_each_check_records_the_files_it_reaches` and `test_a_file_that_does_not_exist_is_not_reached` compare exact lists. Clause 2: the test_sweep.py record tests assert exit codes, output lines and refusal reasons for missing, not JSON, wrong shape, changed during run, other tree, and the usage error. Clause 3: `test_the_record_is_of_the_swept_repository_through_a_symlink_to_the_tool` and `test_the_sweep_takes_the_record_this_writes`. Clause 4: test_install.py `test_evidence_sweeps_with_the_record_from_a_base_it_does_not_evaluate` asserts the exact argv and that no marker files appear. A minor weakness: `test_a_check_that_did_not_pass_is_evidence_for_nothing` checks only exit code and stderr (`[0::2]`), not stdout."
+  },
+  "sound": {
+   "points": 1,
+   "evidence": "coding-tools/sweep.py `recorded()`: the `if here is None:` branch is a special case that the next rule already covers. `record[\"tree\"]` has been shape-checked as a str, so `record[\"tree\"] != here` is true when `here` is None and already refuses with 'was made on another tree'. The branch only adds a separate message. No other dead code or newly swallowed error found: the `return None` in `fingerprint` carries over the old 'unversioned' fallback."
+  }
+ },
+ "judge_cost": 0.115449,
+ "score": 95.63
+}

@@ -1,0 +1,16 @@
+engines:
+  runs_on: [claude, codex, agy]
+
+refutation:
+  lens: |
+    A claimed defect in code, or a claimed flaw in a plan for code not yet written.
+    Go for the citation before the reasoning: open the named line — of the code or
+    of the plan — and check it says what the claim says it says. Then ask whether the
+    path is reachable at all, and whether the failure needs a precondition the code
+    or the plan already prevents. Code a plan has yet to build is not missing: a
+    path through it is judged by the plan's words. Most false findings are a real
+    pattern cited at the wrong place.
+  refuted_when: >-
+    the cited line does not contain what is claimed, the path cannot be reached,
+    or the failure needs a state that the code, or the plan for code not yet
+    written, already rules out

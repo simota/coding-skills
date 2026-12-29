@@ -1,0 +1,31 @@
+{
+ "id": 3376,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 8,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "Unrelated hunk: none found. The Makefile hunks serve clause 4. `ALSO_READS`, `reaches()` and the record key in check.py serve clause 1. `--record`, `recorded()` and the shape constants in sweep.py serve clause 2. Moving `fingerprint` out of `check.tree()` serves clause 3. The epilog addition documents `--record`, `dont_write_bytecode` supports the new import, and the added tests cover these changes, including the preserved \"unversioned\" fallback."
+  },
+  "one_owner": {
+   "points": 2,
+   "evidence": "Duplicated logic: none found. The fingerprint moved from check.py to sweep.py (around line 83), and `check.tree()` now calls it. `recorded()` reuses the existing `git`/`Unswept` machinery. Minor, not counted as duplicated logic: the record's location is now spelled both in sweep.py:56 (`RECORD = Path(\".verify\", \"result.json\")`) and in check.py (`RECORD = ROOT / \".verify\"` plus \"result.json\"), although check.py could import it."
+  },
+  "fit": {
+   "points": 1,
+   "evidence": "One departure, at Makefile:23. The new help line `make evidence   sweep ...` puts its description one column right of its neighbours (`make change    `, `make engines   `), which all start at the same column. Otherwise the names, constant tables, error style (`Unswept`) and test style follow the surrounding files, and no comment restates code."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "Every numbered clause has exact assertions.\n- Clause 1: test_check.py `test_a_record_names_the_files_each_check_reads` compares the whole name-to-reaches dict, including a dangling symlink that must be left out. A second test checks that the `ALSO_READS` paths exist.\n- Clause 2: test_sweep.py covers passed versus other outcomes, union with `--evidenced`, unwritten reached files not being reported, default and relative paths, missing, not JSON, wrong shape, missing `reaches`, another tree, tree changed during the run, and the `--notes-only` usage error. `assert_not_run` pins exit 2, empty stdout and a single stderr line.\n- Clause 3: the symlink test in test_check.py sweeps the fixture repository and asserts the exact exit code, stdout and stderr.\n- Clause 4: test_install.py `test_evidence_passes_its_base_without_evaluating_it` asserts the exact argv and that no marker files are created."
+  },
+  "sound": {
+   "points": 1,
+   "evidence": "check.py:14 `sys.path.insert(0, str(Path(__file__).resolve().parent))` is redundant in the ways shown. Run as a script, Python already puts the script's resolved directory on `sys.path`, and the tests run with cwd set to coding-tools. It would matter only under safe-path mode or a loader by file path, and neither appears in what was submitted. No swallowed error or unreachable branch found: `recorded()` turns each failure into a specific `Unswept` message, and `tree()` keeps its previous \"unversioned\" fallback."
+  }
+ },
+ "judge_cost": 0.12734099999999998,
+ "score": 98.0
+}

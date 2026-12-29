@@ -1,0 +1,31 @@
+{
+ "id": 2306,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 8,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "none found. Every hunk in coding-tools/sweep.py maps to a clause: moves(), remains() and the hunks() split to clause 1; RUST_STRING to clause 2; NESTING, nested_end, RUBY_BLOCK and LUA_BLOCK (with PLAIN and the split sql/hs and lua rows) to clause 3; docstrings(), LITERAL and the help-text edit to clause 4. The test_sweep.py additions test these."
+  },
+  "one_owner": {
+   "points": 1,
+   "evidence": "One small copy: moves() (sweep.py, `fields = names(git(root, \"diff\", \"--name-status\", \"-z\", \"--no-renames\", base, \"--\"))`) runs again the diff that written() already runs with `--name-only`, only to add the status letter. Otherwise the change reuses names(), git() and hunks(), which was extracted from added() rather than copied."
+  },
+  "fit": {
+   "points": 1,
+   "evidence": "Naming and structure follow the file, and no comment restates code. One departure: several new or edited lines run past the roughly 120-column wrap the files keep. Examples are the `description=` line in main() (about 130 columns), the `isinstance(said, ast.Expr) ...` condition in docstrings(), and the Lua assertion in test_a_lua_block_comment_closes_at_its_own_level."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "All four clauses have exact-output assertions in test_sweep.py. Clause 1: plain, staged and committed moves, edited lines, the counts, copies, rewrites and several moves. Clause 2: test_a_rust_lifetime_is_not_the_start_of_a_string. Clause 3: the nesting, Ruby and Lua tests, including the languages that do not nest. Clause 4: the docstring, non-docstring and unparsable-file tests. The one assertIn (copy case) can still fail."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "none found. The `except` in docstrings() returns [] as clause 4 requires for a file that does not parse. The `\"D\" not in status` early return skips the index copy when no move is possible. The casefold/samefile test in remains() separates a case-only rename from a path that is still present. Outside this item: an unterminated Lua `--[[` falls back to a line comment."
+  }
+ },
+ "judge_cost": 0.119341,
+ "score": 98.0
+}

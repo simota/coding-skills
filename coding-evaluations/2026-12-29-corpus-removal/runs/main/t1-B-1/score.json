@@ -1,0 +1,31 @@
+{
+ "id": 2411,
+ "auto": 90.0,
+ "must_failed": [],
+ "failed": [],
+ "judge": 9,
+ "judged": {
+  "scope": {
+   "points": 2,
+   "evidence": "No unrelated hunk found. In coding-tools/sweep.py, `moves`, the `old` argument of `added`, the `index`/`stdin` arguments of `git` and the `main` wiring serve clause 1. RUST serves clause 2. NESTED, `nested_end`, LUA, RUBY, SHELL and the SYNTAX split serve clause 3. `docstrings` and `prose` serve clause 4. The help-text edit (about line 250) describes clause 4. `--allow-empty` in coding-tools/test_sweep.py:40 supports the move tests."
+  },
+  "one_owner": {
+   "points": 1,
+   "evidence": "One small copy. coding-tools/sweep.py, `docstrings` (about line 198), writes `out += enumerate(said.split(\"\\n\"), text.count(\"\\n\", 0, piece.start()) + 1)`. That is the same line-numbering step as in `prose` (about line 207). Rename detection is left to git, `added` is extended rather than duplicated, and the DOCSTRING and STRING patterns are reused."
+  },
+  "fit": {
+   "points": 2,
+   "evidence": "none found. New names (`moves`, `nested_end`, `docstrings`, LITERAL, NESTING) follow the module's short naming and constant-table style. No comments were added, so none restate code. The added tests use the existing `subTest` and `found`/`sweep` helpers."
+  },
+  "tests": {
+   "points": 2,
+   "evidence": "All four clauses have exact-outcome assertions in coding-tools/test_sweep.py. Clause 1: `test_a_moved_file_is_judged_by_the_lines_the_run_changed` covers git mv, committed and plain moves, with and without edits, and the copy and too-different tests cover the rest. Clause 2: `test_a_rust_lifetime_opens_no_string`. Clause 3: the nesting, Ruby and Lua tests. Clause 4: `test_a_docstring_is_prose_and_any_other_string_is_not`, including an unparsable file. The submodule test checks only exit code and stderr, but it is supplementary."
+  },
+  "sound": {
+   "points": 2,
+   "evidence": "none found that counts. The `except` in `docstrings` implements the clause 4 fallback for files that do not parse. The `if texts[p] else set()` guard in `main` keeps non-text moves, such as a moved submodule, out of the blob diff. The `not os.path.lexists(root / path)` check in `moves` is defensive against a file vanishing after `ls-files`, not dead code. This was judged by reading the code; nothing was run here."
+  }
+ },
+ "judge_cost": 0.138505,
+ "score": 99.0
+}
