@@ -40,17 +40,21 @@ comes.
 
 ## At the end — this order, every time
 
-1. The answer, one line. The status and what changed. A reader who stops
-   after this line has the result
-2. The evidence, one line. The sweep (`_coding/CONTRACT.md`), which already
-   carries the counts: `swept, 0 notes; 7 changed / 7 evidenced`
+1. The answer, one line: what now holds, or what does not yet. A reader who
+   stops after this line has the result
+2. The evidence, one line: what was run and what it showed
 3. What is unresolved: one line per residual that needs a human decision.
    `BLOCKED` and `UNVERIFIED` always. `DEFERRED` and `OUT-OF-SCOPE` are in the
    handoff and named here only if the reader would act on them today
 4. What is next: one line, or nothing if the answer is nothing
 
 A `T1` run with nothing unresolved reports lines 1 and 2; a `T2` adds line 4. A
-`T0` says it in a sentence or two, no headings: status, sweep, residuals, and before/after and `hit`/`miss` where owed.
+`T0` says it in a sentence or two, no headings.
+
+**This set's own words stay out of it.** Tiers, evidence grades, statuses, residual
+classes, the sweep line and skill names are how skills talk to each other. The
+reader gets their meaning in the language they wrote in: "not run yet", not
+`UNVERIFIED`.
 
 ## Proportion
 

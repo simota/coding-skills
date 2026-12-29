@@ -45,7 +45,9 @@ The run is `PARTIAL` when the question cannot be answered without one of them.
 ## Producing the estimate
 
 1. Confirm the change's exact surface: which symbols, files, and formats
-2. Vertical sweep: enumerate callers, read each to confirm it is real
+2. Vertical sweep: enumerate callers, read each to confirm it is real. Then the
+   callers that never spell the name: grep its stem, its module path, and every
+   `getattr`, `import_module`, registry and config lookup; and scripts, cron and CI
 3. Horizontal sweep: find the copies of the pattern
 4. Walk the list under § The layers grep cannot reach; mark each present or absent
 5. Classify: `contained` (this module only) / `wide` (several modules, one repo)

@@ -140,6 +140,12 @@ class Observation(unittest.TestCase):
         request_only = route.observation(stream(self.request, terminal()), 0)
         self.assertEqual(request_only["exposure"]["skill_results"], [])
 
+    def test_another_tool_failing_beside_the_skill_does_not_void_the_selection(self):
+        missing = json.dumps({"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "read-1", "is_error": True, "content": "no such file"}]}})
+        observed = route.observation(stream(self.request, missing, terminal("error_max_turns", True)), 1)
+        self.assertEqual((observed["pick"], observed["errors"]), ("coding-debug", []))
+
     def test_malformed_shapes_do_not_raise_or_become_none_success(self):
         events = [None, [], 8, {"type": "assistant", "message": None},
                   {"type": "assistant", "message": {"content": [None]}},

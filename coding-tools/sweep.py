@@ -11,7 +11,10 @@ import sys
 
 NOTES = re.compile(r"\b(TODO|FIXME|XXX|HACK)\b")
 HEDGES = re.compile(r"(?i)\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|"
-                    r"temporary|temporarily)\b|たぶん|おそらく|とりあえず|一旦|暫定|後で|様子見|念のため")
+                    r"temporary (?:fix|hack|workaround|solution|measure|patch)|"
+                    r"temporarily (?:disabled?|skip(?:ped)?|bypass(?:ed)?|ignored?|commented))\b|"
+                    r"たぶん|おそらく|とりあえず|暫定|様子見|念のため|"
+                    r"一旦(?:これ|この|仮|無視|無効|保留|スキップ)|(?:後|あと)で(?:直|対応|修正|実装|追加|削除|消|やる|考え)")
 QUOTED = re.compile(r'`[^`]*`|"[^"]*"|“[^”]*”|「[^」]*」')
 PAGE = re.compile(r"\.(md|mdx|rst|adoc|txt)$", re.I)
 STRING = r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'"""
@@ -112,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
                     "and every file it wrote that carries no evidence.",
         epilog="Exit 0: swept clean. Exit 1: a note, a hedge, an unevidenced file or a file that could not be "
                "read is listed. Exit 2: nothing was swept (stderr says why). A quoted or backticked word is a "
-               "mention, not a hedge.")
+               "mention, not a hedge. A file that was dirty before the run belongs in --not-mine.")
     ap.add_argument("--base", default="HEAD", help="the commit the run started on (default HEAD)")
     ap.add_argument("--evidenced", nargs="*", default=[], metavar="PATH",
                     help="files a check that ran reached, relative to the repository root")
@@ -136,7 +139,8 @@ def main(argv: list[str] | None = None) -> int:
     for path, number, word in notes:
         print(f"{path}:{number}: {word}")
     for path in bare:
-        print(f"{path}: no evidence")
+        print(f"{path}: no evidence (name it in --evidenced once a check reached it, "
+              "or in --not-mine if it was there before the run)")
     for path in sorted(unread):
         print(f"{path}: not read: {unread[path]}")
     for path in sorted(evidenced - set(lines) - set(unread)):

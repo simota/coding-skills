@@ -13,7 +13,7 @@ Read top to bottom, take the first match.
 | Tier | All of these hold | What it costs |
 |---|---|---|
 | `T0` | One skill obviously owns it · reversible · fewer than three files · acceptance fits in one sentence | Act, report in a sentence or two. **No brief, no handoff** |
-| `T1` | One skill owns it, but a `T0` condition fails | Settle the brief, then run. Handoff on return |
+| `T1` | One skill owns it, but a `T0` condition fails | Settle the brief, then run. Handoff only when another skill or session takes over |
 | `T2` | Two or more skills own parts of it, or the work spans phases | Route it: settle the brief once, run the chain, one report covers every stage |
 
 `T0` drops the paperwork. It never drops the evidence grades or the line about
@@ -35,6 +35,9 @@ Before executing, one of these makes the dialogue mandatory:
   deleted data, anything that leaves the machine
 - A term in the request, the code or the design carries two meanings, or one
   concept goes by two names, and the host's glossary does not settle it
+
+**What the request already allows is its go-ahead.** Asking again for an edit the
+person named leaves the work undone.
 
 **Reading to find out is not executing.** Never ask what can be looked up: the
 file, the test, the git history, and the type signature answer more questions

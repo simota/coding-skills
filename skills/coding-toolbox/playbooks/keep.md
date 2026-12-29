@@ -53,11 +53,11 @@ language. `toolbox.py` reads them and builds the index from them.
 4. Write the header, `Verified` last and still empty
 5. Predict, then run it from there as its `Run` line says, in a state as
    close to a clean checkout as this run can reach. The prediction is the
-   `Proves` line. A miss is a fix to the tool or to the line, never to both at
+   `Proves` line. A tool that `mutates` runs against a scratch target. A miss is a fix to the tool or to the line, never to both at
    once, or nothing was tested
 6. Fill `Verified`, then run `toolbox.py index` and `toolbox.py check`
-7. First keep in this project: with the human's go-ahead, add the pointer to
-   the host's agent instructions, one line saying to read
+7. First keep in this project: add the pointer to the host's agent instructions,
+   with a go-ahead unless the request already allows that edit: one line saying to read
    `.agents/toolbox/INDEX.md` before writing a script, and to keep what would be
    derived again. Refused or not writable: it goes in `open`, because a toolbox
    nothing points at is read by nobody

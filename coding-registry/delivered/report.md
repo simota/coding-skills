@@ -1,7 +1,5 @@
-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
-  file the run left. Fix each or report it as a residual, and report its last line
-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+- Files written: end the last test command with `; python3 <this skill's directory>/sweep.py
+  --base <starting commit> --not-mine <paths dirty at the start> --evidenced <paths the
+  tests reached>`, and fix what it lists
+- It is done when every criterion was seen to hold and, where code changed, the full suite
+  or the required CI check is green. Else say what is missing (`_coding/CONTRACT.md`)
