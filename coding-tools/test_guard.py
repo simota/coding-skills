@@ -18,7 +18,9 @@ DENIED = ("git commit --no-verify -m x", "git commit -nm x", "git commit -anm x"
 ASKED = ("git push --force", "git push -f origin x", "git push --force-with-lease", "git push origin +x", "git push origin :x",
          "git push -d origin x", "git reset --hard HEAD~1", "git clean -fd", "git checkout -- a.py", "git checkout .",
          "git restore a.py", "git restore --staged --worktree a.py", "git stash drop", "git stash clear", "git branch -D x",
-         "git reflog expire --all", "git status; git reset --hard", "sudo git clean -xf", "(git reset --hard)")
+         "git reflog expire --all", "git status; git reset --hard", "sudo git clean -xf", "(git reset --hard)",
+         "if git reset --hard HEAD; then echo done; fi", "if a; then b; elif git clean -fd; then c; fi",
+         "while ! git push -f; do sleep 1; done", "until git stash drop; do :; done", "coproc git reset --hard")
 FREE = ("git commit -m 'no --no-verify here'", "git commit -m x -- -n", "git push origin x", "git push -u origin x", "git reset HEAD~1",
         "git clean -nfd", "git checkout -b x", "git checkout main", "git restore --staged a.py", "git stash", "git stash pop --index",
         "git branch -d x", "git log -n 5", "grep -- --no-verify a.sh", "echo git push --force", "git diff", "git commit --amend -m n",

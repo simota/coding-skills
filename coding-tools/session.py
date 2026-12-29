@@ -18,9 +18,9 @@ def git(root: str, *args: str) -> str | None:
     return done.stdout if done.returncode == 0 else None
 
 
-def dirty(root: str) -> list[str]:
+def dirty(root: str, base: str) -> list[str]:
     found = []
-    for args in (("diff", "--name-only", "-z", "--no-renames", "HEAD"), ("ls-files", "-z", "--others", "--exclude-standard")):
+    for args in (("diff", "--name-only", "-z", "--no-renames", base), ("ls-files", "-z", "--others", "--exclude-standard")):
         found += [name for name in (git(root, *args) or "").split("\0") if name]
     return sorted(found)
 
@@ -39,11 +39,11 @@ def start(event: dict) -> int:
     if where is None:
         return 0
     root, path = where
-    head = git(root, "rev-parse", "--verify", "HEAD")
-    if head is None or path.exists():
+    if path.exists():
         return 0
+    base = (git(root, "rev-parse", "--verify", "HEAD") or git(root, "hash-object", "-t", "tree", "/dev/null")).strip()
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"base": head.strip(), "dirty": dirty(root)}), encoding="utf-8")
+    path.write_text(json.dumps({"base": base, "dirty": dirty(root, base)}), encoding="utf-8")
     return 0
 
 

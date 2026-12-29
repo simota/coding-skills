@@ -53,6 +53,22 @@ class Session(unittest.TestCase):
         self.hook("start")
         self.assertEqual(self.hook("stop"), "")
 
+    def test_a_repository_without_a_commit_is_held_from_the_empty_tree(self):
+        for committed in (False, True):
+            with self.subTest(committed=committed), tempfile.TemporaryDirectory() as new:
+                self.root = Path(new).resolve()
+                self.git("init", "-q")
+                (self.root / "theirs.py").write_text("breakpoint()\n", encoding="utf-8")
+                self.git("add", "-A")
+                self.hook("start")
+                self.assertEqual(self.hook("stop"), "")
+                (self.root / "a.py").write_text("breakpoint()\n", encoding="utf-8")
+                if committed:
+                    self.commit()
+                said = json.loads(self.hook("stop"))["reason"]
+                self.assertIn("a.py:1: breakpoint()", said)
+                self.assertNotIn("theirs.py", said)
+
     def test_a_resumed_session_keeps_its_first_base(self):
         self.hook("start")
         (self.root / "a.py").write_text("breakpoint()\n", encoding="utf-8")

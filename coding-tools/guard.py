@@ -7,7 +7,8 @@ import shlex
 import sys
 
 SEPARATORS = re.compile(r"^[;&|()\n]+$")
-WRAPPERS = {"sudo", "env", "command", "exec", "nohup", "time", "xargs", "then", "do", "else", "!", "{"}
+WRAPPERS = {"sudo", "env", "command", "exec", "nohup", "time", "xargs", "coproc",
+            "if", "then", "elif", "else", "while", "until", "do", "!", "{"}
 VALUED = {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--config-env"}
 HOOKED = {"commit", "push", "merge", "rebase", "cherry-pick", "am", "pull"}
 
