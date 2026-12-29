@@ -17,7 +17,8 @@ TOOLS = ROOT / "coding-tools"
 RECORD = ROOT / ".verify"
 TAIL = 40
 JOBS = max(2, min(6, (os.cpu_count() or 2) // 2))
-SLOWEST_FIRST = ("rules", "test_render_figures", "test_verify_scope", "test_setup_templates", "test_install")
+SLOWEST_FIRST = ("rules", "test_validator_regressions", "test_sweep", "test_verify_scope", "test_install")
+MOSTLY_WAITING = ("test_tools", "test_route")
 PY = [sys.executable, "-B"]
 SKIPPED = re.compile(r"^OK \(skipped=(\d+)\)|^FAILED \(.*skipped=(\d+)", re.M)
 
@@ -93,8 +94,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     chosen = {name: command for name, command in every.items() if not args.only or name in args.only}
     started, before, results = time.monotonic(), tree(), {}
-    with concurrent.futures.ThreadPoolExecutor(JOBS) as pool:
-        futures = {pool.submit(run, name, command): name for name, command in chosen.items()}
+    with concurrent.futures.ThreadPoolExecutor(JOBS) as working, \
+            concurrent.futures.ThreadPoolExecutor(len(MOSTLY_WAITING)) as waiting:
+        futures = {(waiting if name in MOSTLY_WAITING else working).submit(run, name, command): name
+                   for name, command in chosen.items()}
         for future in concurrent.futures.as_completed(futures):
             name = futures[future]
             results[name] = future.result()

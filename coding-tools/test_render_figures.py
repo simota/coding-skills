@@ -187,10 +187,18 @@ class FigureFailures(unittest.TestCase):
         self.assertTrue(failures)
 
 
-    RECOVERY_DIRS = ("reset", "restore", "staged", "untracked", "force", "gc", "switch",
-                     "branchd", "plain-pop", "discard")
-
     def test_a_recovery_outcome_stated_backwards_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            for name in ("reset", "restore", "staged", "untracked", "force", "gc", "switch", "branchd",
+                         "plain-pop", "discard"):
+                (root / name).mkdir()
+            with mock.patch.object(figures_check, "failures", []) as failures, \
+                    mock.patch.object(figures_check, "check_recovery_page") as page:
+                figures_check.check_recovery(root)
+            self.assertEqual(failures, [])
+            found, = page.call_args.args
+        self.assertEqual(self.mutated("RECOVERY", "\n", "\n", lambda _: figures_check.check_recovery_page(found), ()), [])
         for old, new in (
                 ("-> reflog still lists the commit; reset back restores it",
                  "-> the commit is gone for good; the reflog does not list it"),
@@ -209,8 +217,8 @@ class FigureFailures(unittest.TestCase):
                 ("stashed the tracked edit and **left", "stashed the tracked edit and deleted what it had **left"),
                 ("reset back restores it\n", "reset back restores it only before any gc\n")):
             with self.subTest(old=old):
-                self.assertTrue(self.mutated("RECOVERY", old, new, figures_check.check_recovery,
-                                             self.RECOVERY_DIRS))
+                self.assertTrue(self.mutated("RECOVERY", old, new,
+                                             lambda _: figures_check.check_recovery_page(found), ()))
 
     def test_a_false_files_changed_count_fails(self):
         failures = self.mutated("HISTORY", " 1 file changed, 2 insertions",

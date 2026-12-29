@@ -102,7 +102,7 @@ def lay(project: pathlib.Path, skills: pathlib.Path) -> None:
                 raise ValueError(f"skill dependency escapes the trial: {entry.relative_to(project)}")
     for argv in (["init", "-q"], ["add", "-A"],
                  ["-c", "user.name=route", "-c", "user.email=route@example.invalid",
-                  "commit", "-qm", "base"]):
+                  "-c", "commit.gpgsign=false", "commit", "-qm", "base"]):
         subprocess.run(["git", "-C", str(project), *argv], check=True, capture_output=True)
 
 

@@ -31,7 +31,10 @@ SYNTAX = (
     (r"\.(?:sql|lua|hs)", STRING, rf"--[^\n]*|{BLOCK}"),
     (r"", STRING, r"(?<!\S)#[^\n]*|^[ \t]*(?://|--|;)[^\n]*"),
 )
-HUNK = re.compile(rb"^@@ -\S+ \+(\d+)(?:,(\d+))?")
+HUNK = re.compile(rb"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+ESCAPE = re.compile(rb'\\([0-7]{3}|[abtnvfr"\\])')
+ESCAPED = {b"a": b"\a", b"b": b"\b", b"t": b"\t", b"n": b"\n", b"v": b"\v", b"f": b"\f", b"r": b"\r",
+           b'"': b'"', b"\\": b"\\"}
 
 
 class Unswept(RuntimeError):
@@ -55,14 +58,31 @@ def written(root: pathlib.Path, base: str) -> tuple[list[str], list[str]]:
     return tracked, untracked
 
 
-def added(root: pathlib.Path, base: str, path: str) -> set[int]:
-    found: set[int] = set()
-    raw = git(root, "diff", "-U0", "--no-color", "--no-ext-diff", "--no-renames", base, "--", f":(top,literal){path}")
+def named(raw: bytes) -> str | None:
+    raw = raw.removesuffix(b"\t")
+    if raw.startswith(b'"'):
+        raw = ESCAPE.sub(lambda m: ESCAPED.get(m[1]) or bytes([int(m[1], 8)]), raw[1:-1])
+    return os.fsdecode(raw[2:]) if raw.startswith(b"b/") else None
+
+
+def added(root: pathlib.Path, base: str, skip: list[str]) -> dict[str, set[int]]:
+    only = [":(top)", *(f":(top,literal,exclude){path}" for path in skip)] if skip else []
+    raw = git(root, "-c", "core.quotePath=false", "diff", "-U0", "--no-color", "--no-ext-diff", "--no-renames",
+              "--submodule=short", "--src-prefix=a/", "--dst-prefix=b/", base, "--", *only)
+    found: dict[str, set[int]] = {}
+    path, old, new = None, 0, 0
     for line in raw.split(b"\n"):
-        hunk = HUNK.match(line)
-        if hunk:
-            start, count = int(hunk.group(1)), int(hunk.group(2) or 1)
-            found.update(range(start, start + count))
+        if old > 0 or new > 0:
+            sign = line[:1]
+            if sign != b"\\":
+                old -= sign != b"+"
+                new -= sign != b"-"
+        elif line.startswith(b"+++ "):
+            path = named(line[4:])
+        elif hunk := HUNK.match(line):
+            old, start, new = int(hunk[1] or 1), int(hunk[2]), int(hunk[3] or 1)
+            if path is not None:
+                found.setdefault(path, set()).update(range(start, start + new))
     return found
 
 
@@ -93,11 +113,12 @@ def prose(path: str, text: str) -> list[tuple[int, str]]:
         return list(enumerate(text.split("\n"), 1))
     suffix = pathlib.PurePath(path).suffix.lower()
     strings, comments = next((s, c) for pattern, s, c in SYNTAX if not pattern or re.fullmatch(pattern, suffix))
-    out = []
+    out, line, counted = [], 1, 0
     for match in re.finditer(rf"(?P<comment>{comments})|{strings}", text, re.S | re.M):
         if match.group("comment"):
-            first = text.count("\n", 0, match.start()) + 1
-            out += enumerate(match.group("comment").split("\n"), first)
+            line += text.count("\n", counted, match.start())
+            counted = match.start()
+            out += enumerate(match.group("comment").split("\n"), line)
     return out
 
 
@@ -125,7 +146,8 @@ def main(argv: list[str] | None = None) -> int:
         tracked, untracked = written(root, base)
         skipped = {os.path.normpath(p) for p in args.not_mine}
         texts, unread = readable(root, {*tracked, *untracked} - skipped)
-        lines = {p: added(root, base, p) for p in tracked if p in texts}
+        hunks = added(root, base, [p for p in tracked if p not in texts]) if texts.keys() & set(tracked) else {}
+        lines = {p: hunks.get(p, set()) for p in tracked if p in texts}
         lines |= {p: None for p in untracked if p in texts}
         notes = [(path, number, word) for path in sorted(lines) for number, text in prose(path, texts[path])
                  if (lines[path] is None or number in lines[path]) and (word := noted(text))]
