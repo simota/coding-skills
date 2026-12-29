@@ -6,14 +6,15 @@ override FORCE := $(value FORCE)
 override CLAIMS := $(value CLAIMS)
 override RUNNING := $(value RUNNING)
 override ONLY := $(value ONLY)
+override BASE := $(value BASE)
 
-export REPO CLAUDE_DIR CODEX_DIR AGY_DIR FORCE CLAIMS RUNNING ONLY
+export REPO CLAUDE_DIR CODEX_DIR AGY_DIR FORCE CLAIMS RUNNING ONLY BASE
 
 HOST_DIRS  := "$$CLAUDE_DIR" "$$CODEX_DIR" "$$AGY_DIR"
 
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help check deps lint validate test figures drift engines refute route render hooks link unlink status
+.PHONY: help check deps lint validate test figures drift engines refute route bench render hooks link unlink status
 
 help:
 	@echo "make check     every check side by side, each outcome recorded in .verify/result.json (what CI runs)"
@@ -25,6 +26,7 @@ help:
 	@echo "make figures   re-run the git behaviour the reference layer states"
 	@echo "make refute CLAIMS=claims.json RUNNING=claude   put each claim to the engines that did not make it"
 	@echo "make route     put every routing fixture to a real Claude Code run, bare and laid by setup; costs API usage"
+	@echo "make bench BASE=<commit>   time the sweep of a commit against this tree's, and compare what they say"
 	@echo "make engines   ask each checker engine for one object; reports what is unreachable"
 	@echo "make drift     check the delivered blocks are current; writes nothing"
 	@echo "make render    write the delivered blocks back into every SKILL.md"
@@ -66,6 +68,10 @@ refute:
 
 route:
 	@python3 coding-tools/route.py && python3 coding-tools/route.py --laid
+
+bench:
+	@test -n "$$BASE" || { echo "usage: make bench BASE=<commit>"; exit 2; }
+	@python3 coding-tools/bench_sweep.py "$$BASE"
 
 render:
 	@python3 coding-tools/render.py
