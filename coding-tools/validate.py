@@ -186,11 +186,12 @@ MARKER_RE = re.compile(r"#" + r"TODO\(agent\):")
 
 def read(p: Path) -> str:
     try:
-        target = p.resolve(strict=True)
-        if not target.is_relative_to(ROOT.resolve()):
+        target, root = os.path.realpath(p, strict=True), os.path.realpath(ROOT)
+        if not target.startswith(os.path.join(root, "")):
             fail("V27", f"{p.relative_to(ROOT)} points outside the repo ({target})")
             return ""
-        return target.read_text(encoding="utf-8").removeprefix("\ufeff")
+        with open(target, encoding="utf-8") as page:
+            return page.read().removeprefix("\ufeff")
     except (OSError, RuntimeError, UnicodeDecodeError) as e:
         fail("V27", f"{p.relative_to(ROOT)} cannot be read: {getattr(e, 'strerror', None) or e}")
         return ""
