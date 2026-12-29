@@ -5,9 +5,9 @@ Purpose: When a proof or a model check is worth its cost, and the rules that kee
 
 Read when: a rule must hold for every input rather than a sample, the repo already carries a prover or a model checker, or a proof is being written or repaired.
 
-Source: none — the rules are this set's own; each tool named is an example of a class, and its syntax is the repo's pinned version's.
+Source: none — the rules are this set's own, § Kept in step with the code adapted from `maintain-formal-verification-skill` in pstack (cursor/plugins); each tool named is an example of a class, and its syntax is the repo's pinned version's.
 
-Verified: 2026-11-25 — catalogue of when to prove and how a proof passes vacuously; the escape hatches agree with the `A proof that proves nothing` class in coding-review — no automated check.
+Verified: 2026-12-30 — catalogue of when to prove and how a proof passes vacuously; the escape hatches agree with the `A proof that proves nothing` class in coding-review — no automated check.
 
 A proof is an oracle over every input its specification admits, and only those.
 The checker confirms that the proof meets the specification; nothing confirms
@@ -35,6 +35,20 @@ reported as one, and it joins the repo's own check or it rots unrun.
 | Never weaken the specification to get the proof through, unless the requirement excludes the case; name the clause | Weakening the specification is weakening the assertion |
 | A bounded check states its bound: unwinding depth, model size, steps | Past the bound nothing was shown, and an unstated bound reads as none |
 | Pin the checker's version, and run it in the repo's own check | A proof the next version rejects, or that no check runs, guards nothing |
+
+## Kept in step with the code
+
+A model or a hand-written specification keeps passing after the code it
+describes has changed, and that pass reads as a proof. Beside each check, record
+the files and functions it covers and the commit at which it was last confirmed
+to describe them.
+
+| Covered code changed since that commit | Do |
+|---|---|
+| Nothing the check describes | Say so from the diff, not from the commit message, and move the commit forward |
+| Its shape: a step split in two, a branch added, a new writer of the guarded state | Update the model from the code before re-running, never from the result. Then break the new code and see the check fail |
+| Its promise, on purpose | Change the property, and cite the test, the requirement or the commit that says so |
+| The check now fails | Replay the counterexample against the real code, step by step. A step the code cannot take is a wrong model; if every step can happen, it is a bug, and the property stays |
 
 ## Evidence
 
