@@ -48,8 +48,15 @@ The run is `PARTIAL` when the question cannot be answered without one of them.
 2. Vertical sweep: enumerate callers, read each to confirm it is real
 3. Horizontal sweep: find the copies of the pattern
 4. Walk the list under § The layers grep cannot reach; mark each present or absent
-5. Classify: `contained` (this module only) / `wide` (several modules, one repo)
+5. Name the one fact the change is safe because of ("this call only drops
+   entries already expired"), and run the real code to test it: a throwaway
+   script outside the tree that calls the exact function, in the version the
+   lockfile pins. Not run, it is reported as unproven, with what would settle it
+6. Classify: `contained` (this module only) / `wide` (several modules, one repo)
    / `crosses a boundary` (data, protocol, or another deployable). Anything
    crossing a boundary is not a code change alone. It needs an order: write the
    new path, migrate, then remove the old one. Say so, and let the human decide,
    rather than estimating it as a number of files
+
+Adapted from pstack (cursor/plugins): the one safety fact of `blast-radius`,
+proved by a run.
