@@ -80,7 +80,8 @@ noise() {
     if [[ $path =~ $pages ]]; then lines=$(grep -In '' -- "$path"); else lines=$(grep -InE "$comment" -- "$path"); fi
     status=$?
     if [ "$status" -gt 1 ]; then printf '%s: could not inspect contents\n' "$path"; hit=1; continue; fi
-    if ! lines=$(sed -E 's/`[^`]*`//g; s/"[^"]*"//g; s/「[^」]*」//g' <<<"$lines"); then
+    if ! lines=$(sed -E 's/`[^`]*`//g; s/"[^"]*"//g; s/「[^」]*」//g
+        s/[Tt]emporary (file|director|dir|folder|variable|buffer)//g' <<<"$lines"); then
       printf '%s: could not inspect contents\n' "$path"; hit=1; continue
     fi
     if lines=$(grep -iE "$notes|$hedges" <<<"$lines"); then

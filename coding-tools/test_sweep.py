@@ -51,7 +51,8 @@ class Sweep(unittest.TestCase):
         self.write("app.py", "x = 2\n# TODO: already here\n")
         self.write("new file.py", "y = 1\n")
         code, out, _ = self.sweep("--evidenced", "app.py")
-        self.assertEqual((code, out), (1, ["new file.py: no evidence", "swept, 0 notes; 2 changed / 1 evidenced"]))
+        self.assertEqual((code, out), (1, ["new file.py: no evidence (name it in --evidenced once a check reached it, "
+                                          "or in --not-mine if it was there before the run)", "swept, 0 notes; 2 changed / 1 evidenced"]))
 
     def test_added_notes_and_hedges_are_found_where_they_stand(self):
         self.write("app.py", "x = 1\n# TODO: already here\ny = 2  # FIXME later\n")
@@ -63,6 +64,18 @@ class Sweep(unittest.TestCase):
     def test_a_mention_and_a_code_identifier_are_not_notes(self):
         self.write("app.py", 'x = 1\n# TODO: already here\nmaybe = "TODO"\n# rejects `TODO` and "for now"\n')
         self.assertEqual(self.sweep("--evidenced", "app.py")[0], 0)
+
+    def test_an_ordinary_word_is_not_a_hedge(self):
+        for text in ("Uses a temporary directory.", "# clean up Temporary files", "Clear temporary variables."):
+            with self.subTest(text=text):
+                self.assertEqual(self.found("page.md", text + "\n"), [])
+
+    def test_a_postponed_repair_is_a_hedge_in_either_language(self):
+        for text in ("A temporary workaround.", "Temporarily disabled.", "Temporary, see #12",
+                     "temporary until the codec lands", "Temporarily avoid the literal type.", "for now", "後で直す", "リリースした後で直す",
+                     "一旦これで進める", "その後で直す", "暫定対応", "probably fine"):
+            with self.subTest(text=text):
+                self.assertEqual(len(self.found("page.md", text + "\n")), 1)
 
     def found(self, name: str, text: str) -> list[str]:
         self.write(name, text)
@@ -124,7 +137,8 @@ class Sweep(unittest.TestCase):
         self.write("secret.json", "{}\n")
         self.deny("secret.json")
         self.assertEqual(self.sweep("--evidenced", "app.py", "secret.json"), (1, [
-            "app.py:3: HACK", "bare.py: no evidence", "secret.json: not read: Permission denied",
+            "app.py:3: HACK", "bare.py: no evidence (name it in --evidenced once a check reached it, "
+            "or in --not-mine if it was there before the run)", "secret.json: not read: Permission denied",
             "swept in part, 1 not read; in the rest, 1 notes; 2 changed / 1 evidenced"], ""))
 
     @unittest.skipIf(os.geteuid() == 0, "root reads a file of any mode")

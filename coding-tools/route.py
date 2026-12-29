@@ -166,9 +166,9 @@ def observation(stdout: str, returncode: int | None, failure: str | None = None)
                     if isinstance(p, dict) and isinstance(p.get("text"), str)
                 ) if isinstance(content, list) else ""
                 returned_bytes += len(text.encode("utf-8"))
-                if part.get("is_error"):
-                    errors.append("tool_error")
                 identity = part.get("tool_use_id")
+                if part.get("is_error") and (identity is None or identity in requests):
+                    errors.append("tool_error")
                 if identity is not None and not isinstance(identity, str):
                     errors.append("malformed_tool_result")
                 elif identity in requests and identity is not None:
