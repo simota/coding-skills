@@ -6,14 +6,15 @@ override FORCE := $(value FORCE)
 override CLAIMS := $(value CLAIMS)
 override RUNNING := $(value RUNNING)
 override ONLY := $(value ONLY)
+override PROJECT := $(value PROJECT)
 
-export REPO CLAUDE_DIR CODEX_DIR AGY_DIR FORCE CLAIMS RUNNING ONLY
+export REPO CLAUDE_DIR CODEX_DIR AGY_DIR FORCE CLAIMS RUNNING ONLY PROJECT
 
 HOST_DIRS  := "$$CLAUDE_DIR" "$$CODEX_DIR" "$$AGY_DIR"
 
 .DEFAULT_GOAL := help
 .NOTPARALLEL:
-.PHONY: help check deps lint validate test figures drift engines refute route render hooks link unlink status
+.PHONY: help check deps lint validate test figures drift change engines refute route render hooks guard link unlink status
 
 help:
 	@echo "make check     every check side by side, each outcome recorded in .verify/result.json (what CI runs)"
@@ -27,8 +28,10 @@ help:
 	@echo "make route     put every routing fixture to a real Claude Code run, bare and laid by setup; costs API usage"
 	@echo "make engines   ask each checker engine for one object; reports what is unreachable"
 	@echo "make drift     check the delivered blocks are current; writes nothing"
+	@echo "make change    sweep what this branch adds: notes, hedges, debug calls, skipped tests, credentials, comments"
 	@echo "make render    write the delivered blocks back into every SKILL.md"
 	@echo "make hooks     install the pre-commit hook (FORCE=1 over a shared or foreign one)"
+	@echo "make guard PROJECT=/path   hold that checkout's Claude Code sessions to the guard and the sweep"
 	@echo "make link      symlink the skills into claude / codex / agy"
 	@echo "make unlink    remove those symlinks (FORCE=1: dangling ones too)"
 	@echo "make status    show what is linked"
@@ -52,6 +55,9 @@ test:
 
 drift:
 	@python3 coding-tools/render.py --check
+
+change:
+	@python3 coding-tools/check.py change
 
 figures:
 	@python3 coding-tools/figures_check.py
@@ -88,6 +94,10 @@ hooks:
 		echo "refusing: $$hooks/pre-commit exists and is not a version of this repo's hook in this clone's history; FORCE=1 replaces it"; exit 1; fi; \
 	mkdir -p "$$hooks" && rm -f "$$hooks/pre-commit" && cp coding-tools/githooks/pre-commit "$$hooks/pre-commit" && \
 	chmod +x "$$hooks/pre-commit" && echo "pre-commit installed in $$hooks"
+
+guard:
+	@test -n "$$PROJECT" || { echo "usage: make guard PROJECT=/path/to/checkout"; exit 2; }
+	@python3 coding-tools/session.py install "$$PROJECT"
 
 link:
 	@set -e; for dir in $(HOST_DIRS); do \

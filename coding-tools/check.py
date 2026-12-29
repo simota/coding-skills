@@ -22,6 +22,15 @@ PY = [sys.executable, "-B"]
 SKIPPED = re.compile(r"^OK \(skipped=(\d+)\)|^FAILED \(.*skipped=(\d+)", re.M)
 
 
+def changed_since() -> str:
+    named = os.environ.get("CHANGE_BASE")
+    for ref in [named] if named else ["origin/main", "main"]:
+        found = subprocess.run(["git", "-C", str(ROOT), "merge-base", "HEAD", ref], capture_output=True, text=True)
+        if found.returncode == 0:
+            return found.stdout.strip()
+    return named or "HEAD"
+
+
 def checks() -> dict[str, list[str]]:
     tools = str(TOOLS)
     found = {
@@ -29,6 +38,7 @@ def checks() -> dict[str, list[str]]:
         "validate": [*PY, f"{tools}/validate.py"],
         "drift": [*PY, f"{tools}/render.py", "--check"],
         "figures": [*PY, f"{tools}/figures_check.py"],
+        "change": [*PY, f"{tools}/sweep.py", "--notes-only", "--no-comments", "--base", changed_since()],
         "rules": [*PY, f"{tools}/test_validate.py"],
     }
     for path in sorted(TOOLS.glob("test_*.py")):

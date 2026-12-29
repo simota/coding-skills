@@ -20,6 +20,9 @@ trap 'exit 1' HUP INT TERM
 tmp=$(cd "$tmp" && pwd -P)
 mkdir "$tmp/tree"
 git_vars=$(git rev-parse --local-env-vars)
+base=$(git rev-parse -q --verify HEAD) || base=
+GIT_INDEX_FILE="$tmp/index" git read-tree "$tree"
+git_dir=$(git rev-parse --absolute-git-dir)
 python3 -I - "$tree" "$tmp/tree" <<'PY'
 import os
 from pathlib import Path
@@ -63,3 +66,7 @@ export GIT_CEILING_DIRECTORIES
 cd "$tmp/tree"
 python3 coding-tools/validate.py
 python3 coding-tools/figures_check.py
+if [ -n "$base" ] && [ -f coding-tools/sweep.py ]; then
+	GIT_DIR="$git_dir" GIT_WORK_TREE="$tmp/tree" GIT_INDEX_FILE="$tmp/index" \
+		python3 coding-tools/sweep.py --notes-only --no-comments --base "$base"
+fi
