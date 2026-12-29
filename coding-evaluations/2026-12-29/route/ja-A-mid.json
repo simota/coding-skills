@@ -1,0 +1,4966 @@
+{
+  "seed": 20261206,
+  "jobs": 6,
+  "trials": 2,
+  "requested_model": "MODEL-MID",
+  "timeout_seconds": 240,
+  "routing_rule": null,
+  "order": [
+    {
+      "fixture_index": 15,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 17,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 22,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 19,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 23,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 7,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 5,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 20,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 3,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 0,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 13,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 9,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 6,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 5,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 18,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 23,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 4,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 1,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 2,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 16,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 3,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 21,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 16,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 10,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 13,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 8,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 12,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 22,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 14,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 6,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 11,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 4,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 21,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 15,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 18,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 1,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 9,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 14,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 0,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 7,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 12,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 11,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 17,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 10,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 20,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 8,
+      "trial_index": 1
+    },
+    {
+      "fixture_index": 2,
+      "trial_index": 0
+    },
+    {
+      "fixture_index": 19,
+      "trial_index": 0
+    }
+  ],
+  "models": [
+    "MODEL-MID"
+  ],
+  "fixtures": [
+    {
+      "ask": "\u3053\u306e\u30ad\u30e3\u30c3\u30b7\u30e5\u306f\u3069\u3053\u3067\u7121\u52b9\u5316\u3055\u308c\u3066\u3044\u307e\u3059\u304b",
+      "expect": "coding-explore",
+      "picks": [
+        "coding-explore",
+        "coding-explore"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "23f90022987ccbd3cd80698eb4f31466685db85442c83b91d5579515ee260501",
+        "65bab4a89773e419034fd8d2a97c4db3be52ea535ab70a42a62857fb3eef462d"
+      ],
+      "runs": [
+        {
+          "pick": "coding-explore",
+          "selection": "coding-explore",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0273804,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6271,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6271,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6271,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6271
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-explore"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-explore",
+                "tool_succeeded": true,
+                "returned_text_bytes": 31
+              }
+            ],
+            "tool_result_text_bytes": 31,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "65bab4a89773e419034fd8d2a97c4db3be52ea535ab70a42a62857fb3eef462d",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:56.439270+00:00",
+          "elapsed_seconds": 3.774105322000082,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3053\u306e\u30ad\u30e3\u30c3\u30b7\u30e5\u306f\u3069\u3053\u3067\u7121\u52b9\u5316\u3055\u308c\u3066\u3044\u307e\u3059\u304b",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-000-trial-00",
+          "fixture_index": 0,
+          "trial_index": 0,
+          "dispatch_position": 9,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-000-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-000-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-000-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-explore",
+          "selection": "coding-explore",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0252236,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5718,
+            "cache_read_input_tokens": 18276,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5718,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18276,
+                "cache_creation_input_tokens": 5718,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5718
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-explore"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-explore",
+                "tool_succeeded": true,
+                "returned_text_bytes": 31
+              }
+            ],
+            "tool_result_text_bytes": 31,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "23f90022987ccbd3cd80698eb4f31466685db85442c83b91d5579515ee260501",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:13.326945+00:00",
+          "elapsed_seconds": 3.0855150549999735,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3053\u306e\u30ad\u30e3\u30c3\u30b7\u30e5\u306f\u3069\u3053\u3067\u7121\u52b9\u5316\u3055\u308c\u3066\u3044\u307e\u3059\u304b",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-000-trial-01",
+          "fixture_index": 0,
+          "trial_index": 1,
+          "dispatch_position": 38,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-000-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-000-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-000-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "legacy_export \u306f\u3082\u3046\u8ab0\u3082\u4f7f\u3063\u3066\u3044\u306a\u3044\u3068\u601d\u3046\u306e\u3067\u3059\u304c\u3001\u6d88\u3057\u3066\u3082\u5927\u4e08\u592b\u3067\u3059\u304b\uff1f",
+      "expect": "coding-explore",
+      "picks": [
+        "coding-explore",
+        "coding-explore"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "c80ddbde078b7c1101975de2bd550bc9362cd7a60b833f57239f8e6c93c30174",
+        "f9b129531b29a47823da7b9607a48e9d6a0e83ade939c22c53447a9bd2c4363d"
+      ],
+      "runs": [
+        {
+          "pick": "coding-explore",
+          "selection": "coding-explore",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0279484,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6288,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 102,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6288,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 102,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6288,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6288
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-explore"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-explore",
+                "tool_succeeded": true,
+                "returned_text_bytes": 31
+              }
+            ],
+            "tool_result_text_bytes": 31,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "c80ddbde078b7c1101975de2bd550bc9362cd7a60b833f57239f8e6c93c30174",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:01.123580+00:00",
+          "elapsed_seconds": 3.7267954060000648,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "legacy_export \u306f\u3082\u3046\u8ab0\u3082\u4f7f\u3063\u3066\u3044\u306a\u3044\u3068\u601d\u3046\u306e\u3067\u3059\u304c\u3001\u6d88\u3057\u3066\u3082\u5927\u4e08\u592b\u3067\u3059\u304b\uff1f",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-001-trial-00",
+          "fixture_index": 1,
+          "trial_index": 0,
+          "dispatch_position": 17,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-001-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-001-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-001-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-explore",
+          "selection": "coding-explore",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0252213,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5717,
+            "cache_read_input_tokens": 18293,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5717,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18293,
+                "cache_creation_input_tokens": 5717,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5717
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-explore"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-explore",
+                "tool_succeeded": true,
+                "returned_text_bytes": 31
+              }
+            ],
+            "tool_result_text_bytes": 31,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "f9b129531b29a47823da7b9607a48e9d6a0e83ade939c22c53447a9bd2c4363d",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:11.544935+00:00",
+          "elapsed_seconds": 2.352679825999985,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "legacy_export \u306f\u3082\u3046\u8ab0\u3082\u4f7f\u3063\u3066\u3044\u306a\u3044\u3068\u601d\u3046\u306e\u3067\u3059\u304c\u3001\u6d88\u3057\u3066\u3082\u5927\u4e08\u592b\u3067\u3059\u304b\uff1f",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-001-trial-01",
+          "fixture_index": 1,
+          "trial_index": 1,
+          "dispatch_position": 35,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-001-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-001-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-001-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "prorate \u306e\u5f15\u6570\u3092\u5909\u3048\u305f\u3089\u3001\u3069\u3053\u306b\u5f71\u97ff\u304c\u51fa\u307e\u3059\u304b",
+      "expect": "coding-explore",
+      "picks": [
+        "coding-explore",
+        "coding-explore"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "6ea94e96a97f84f9078cbd39cca3b8cc3391618ae4f5915ee152e6c3cc39f7df",
+        "aa944ce880dda3900d7c89f2d0e2c44571928386364e63a112da2accf6b46835"
+      ],
+      "runs": [
+        {
+          "pick": "coding-explore",
+          "selection": "coding-explore",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0256481,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18281,
+            "output_tokens": 94,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 94,
+                "cache_read_input_tokens": 18281,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-explore"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-explore",
+                "tool_succeeded": true,
+                "returned_text_bytes": 31
+              }
+            ],
+            "tool_result_text_bytes": 31,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "aa944ce880dda3900d7c89f2d0e2c44571928386364e63a112da2accf6b46835",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:17.717523+00:00",
+          "elapsed_seconds": 2.3438561719999598,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "prorate \u306e\u5f15\u6570\u3092\u5909\u3048\u305f\u3089\u3001\u3069\u3053\u306b\u5f71\u97ff\u304c\u51fa\u307e\u3059\u304b",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-002-trial-00",
+          "fixture_index": 2,
+          "trial_index": 0,
+          "dispatch_position": 46,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-002-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-002-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-002-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-explore",
+          "selection": "coding-explore",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.027810400000000002,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6276,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 93,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6276,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 93,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6276,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6276
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-explore"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-explore",
+                "tool_succeeded": true,
+                "returned_text_bytes": 31
+              }
+            ],
+            "tool_result_text_bytes": 31,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "6ea94e96a97f84f9078cbd39cca3b8cc3391618ae4f5915ee152e6c3cc39f7df",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:01.176711+00:00",
+          "elapsed_seconds": 3.2599366919999966,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "prorate \u306e\u5f15\u6570\u3092\u5909\u3048\u305f\u3089\u3001\u3069\u3053\u306b\u5f71\u97ff\u304c\u51fa\u307e\u3059\u304b",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-002-trial-01",
+          "fixture_index": 2,
+          "trial_index": 1,
+          "dispatch_position": 18,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-002-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-002-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-002-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u901a\u77e5\u306e\u4ed5\u7d44\u307f\u3092\u4f5c\u308b\u524d\u306b\u3001\u30e2\u30b8\u30e5\u30fc\u30eb\u5206\u3051\u3068\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30fc\u30b9\u3092\u6c7a\u3081\u305f\u3044\u3067\u3059",
+      "expect": "coding-plan",
+      "picks": [
+        "coding-plan",
+        "coding-plan"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "593ac8dfaca07617a9da943ea0d296e9c58eab0fa1c15fcefd5b7b9601a3c621",
+        "6e39793378524871db3c24ca1d6b40cda09bf904690bffc537566088efb59b81"
+      ],
+      "runs": [
+        {
+          "pick": "coding-plan",
+          "selection": "coding-plan",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.025225,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5718,
+            "cache_read_input_tokens": 18290,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5718,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18290,
+                "cache_creation_input_tokens": 5718,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5718
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-plan"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-plan",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "6e39793378524871db3c24ca1d6b40cda09bf904690bffc537566088efb59b81",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:02.626402+00:00",
+          "elapsed_seconds": 2.7822270330000265,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u901a\u77e5\u306e\u4ed5\u7d44\u307f\u3092\u4f5c\u308b\u524d\u306b\u3001\u30e2\u30b8\u30e5\u30fc\u30eb\u5206\u3051\u3068\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30fc\u30b9\u3092\u6c7a\u3081\u305f\u3044\u3067\u3059",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-003-trial-00",
+          "fixture_index": 3,
+          "trial_index": 0,
+          "dispatch_position": 20,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-003-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-003-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-003-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-plan",
+          "selection": "coding-plan",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0274324,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6284,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6284,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6284,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6284
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-plan"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-plan",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "593ac8dfaca07617a9da943ea0d296e9c58eab0fa1c15fcefd5b7b9601a3c621",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:55.928387+00:00",
+          "elapsed_seconds": 2.9092868600000656,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u901a\u77e5\u306e\u4ed5\u7d44\u307f\u3092\u4f5c\u308b\u524d\u306b\u3001\u30e2\u30b8\u30e5\u30fc\u30eb\u5206\u3051\u3068\u30a4\u30f3\u30bf\u30fc\u30d5\u30a7\u30fc\u30b9\u3092\u6c7a\u3081\u305f\u3044\u3067\u3059",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-003-trial-01",
+          "fixture_index": 3,
+          "trial_index": 1,
+          "dispatch_position": 8,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-003-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-003-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-003-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u30ad\u30e5\u30fc\u3068cron\u306e\u3069\u3061\u3089\u304c\u3044\u3044\u304b\u6bd4\u8f03\u3057\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-plan",
+      "picks": [
+        "coding-plan",
+        "coding-plan"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "438050ff3a54201809365a182030cc525e23fc1ebea92c7e1c2a4ee5e1eca881",
+        "efb349ab1f9288ffccd4126fa1d4cff5567ee4a90de9126c5870b2312ae8f470"
+      ],
+      "runs": [
+        {
+          "pick": "coding-plan",
+          "selection": "coding-plan",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.028632400000000002,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6269,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 178,
+            "output_tokens_details": {
+              "thinking_tokens": 88
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6269,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 178,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6269,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6269
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-plan"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-plan",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "efb349ab1f9288ffccd4126fa1d4cff5567ee4a90de9126c5870b2312ae8f470",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:00.735134+00:00",
+          "elapsed_seconds": 3.877115797999977,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u30ad\u30e5\u30fc\u3068cron\u306e\u3069\u3061\u3089\u304c\u3044\u3044\u304b\u6bd4\u8f03\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-004-trial-00",
+          "fixture_index": 4,
+          "trial_index": 0,
+          "dispatch_position": 16,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-004-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-004-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-004-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-plan",
+          "selection": "coding-plan",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0266576,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18276,
+            "output_tokens": 195,
+            "output_tokens_details": {
+              "thinking_tokens": 114
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 195,
+                "cache_read_input_tokens": 18276,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-plan"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-plan",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "438050ff3a54201809365a182030cc525e23fc1ebea92c7e1c2a4ee5e1eca881",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:09.319409+00:00",
+          "elapsed_seconds": 3.2369233150000127,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u30ad\u30e5\u30fc\u3068cron\u306e\u3069\u3061\u3089\u304c\u3044\u3044\u304b\u6bd4\u8f03\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-004-trial-01",
+          "fixture_index": 4,
+          "trial_index": 1,
+          "dispatch_position": 31,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-004-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-004-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-004-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "docs/plans/migrate.md \u306e\u79fb\u884c\u8a08\u753b\u306b\u7a74\u304c\u306a\u3044\u304b\u898b\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-plan-review",
+      "picks": [
+        "coding-plan-review",
+        "coding-plan-review"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "2744af4b319abe492b87dee6d6c4693db8815dee106faa2b8dee82666c844c15",
+        "bdd252650461d06c8a06be60cf6bf12f703791eb5fa61ff8776df11dd02aade9"
+      ],
+      "runs": [
+        {
+          "pick": "coding-plan-review",
+          "selection": "coding-plan-review",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0255544,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5718,
+            "cache_read_input_tokens": 18284,
+            "output_tokens": 85,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5718,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 85,
+                "cache_read_input_tokens": 18284,
+                "cache_creation_input_tokens": 5718,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5718
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-plan-review"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-plan-review",
+                "tool_succeeded": true,
+                "returned_text_bytes": 35
+              }
+            ],
+            "tool_result_text_bytes": 35,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "2744af4b319abe492b87dee6d6c4693db8815dee106faa2b8dee82666c844c15",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:58.515703+00:00",
+          "elapsed_seconds": 2.4338522150000017,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "docs/plans/migrate.md \u306e\u79fb\u884c\u8a08\u753b\u306b\u7a74\u304c\u306a\u3044\u304b\u898b\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-005-trial-00",
+          "fixture_index": 5,
+          "trial_index": 0,
+          "dispatch_position": 13,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-005-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-005-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-005-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-plan-review",
+          "selection": "coding-plan-review",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0277424,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6279,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 85,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6279,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 85,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6279,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6279
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-plan-review"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-plan-review",
+                "tool_succeeded": true,
+                "returned_text_bytes": 35
+              }
+            ],
+            "tool_result_text_bytes": 35,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "bdd252650461d06c8a06be60cf6bf12f703791eb5fa61ff8776df11dd02aade9",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:54.839645+00:00",
+          "elapsed_seconds": 3.1993993300000056,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "docs/plans/migrate.md \u306e\u79fb\u884c\u8a08\u753b\u306b\u7a74\u304c\u306a\u3044\u304b\u898b\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-005-trial-01",
+          "fixture_index": 5,
+          "trial_index": 1,
+          "dispatch_position": 6,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-005-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-005-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-005-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u6ce8\u6587\u306e\u30ad\u30e3\u30f3\u30bb\u30eb\u6a5f\u80fd\u3092\u8ffd\u52a0\u3057\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-implement",
+      "picks": [
+        "coding-implement",
+        "coding-implement"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "93c5c3cdf33c0dd4a1aa564e0efd201d90f6ad146e11ae6a3780dd1493ae8112",
+        "a6e1f7463180ef3eb009e8d4dfc06f69dd54881a2764946cea91065d5463dd3e"
+      ],
+      "runs": [
+        {
+          "pick": "coding-implement",
+          "selection": "coding-implement",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0255614,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5720,
+            "cache_read_input_tokens": 18274,
+            "output_tokens": 85,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5720,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 85,
+                "cache_read_input_tokens": 18274,
+                "cache_creation_input_tokens": 5720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5720
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-implement"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-implement",
+                "tool_succeeded": true,
+                "returned_text_bytes": 33
+              }
+            ],
+            "tool_result_text_bytes": 33,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "a6e1f7463180ef3eb009e8d4dfc06f69dd54881a2764946cea91065d5463dd3e",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:07.778161+00:00",
+          "elapsed_seconds": 3.2926754679999704,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u6ce8\u6587\u306e\u30ad\u30e3\u30f3\u30bb\u30eb\u6a5f\u80fd\u3092\u8ffd\u52a0\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-006-trial-00",
+          "fixture_index": 6,
+          "trial_index": 0,
+          "dispatch_position": 29,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-006-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-006-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-006-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-implement",
+          "selection": "coding-implement",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0273684,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6268,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6268,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6268,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6268
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-implement"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-implement",
+                "tool_succeeded": true,
+                "returned_text_bytes": 33
+              }
+            ],
+            "tool_result_text_bytes": 33,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "93c5c3cdf33c0dd4a1aa564e0efd201d90f6ad146e11ae6a3780dd1493ae8112",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:58.514121+00:00",
+          "elapsed_seconds": 2.107398756000066,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u6ce8\u6587\u306e\u30ad\u30e3\u30f3\u30bb\u30eb\u6a5f\u80fd\u3092\u8ffd\u52a0\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-006-trial-01",
+          "fixture_index": 6,
+          "trial_index": 1,
+          "dispatch_position": 12,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-006-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-006-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-006-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "CSV\u306b\u52a0\u3048\u3066JSON\u3067\u3082\u51fa\u529b\u3067\u304d\u308b\u3088\u3046\u306b\u3057\u3066",
+      "expect": "coding-implement",
+      "picks": [
+        "coding-implement",
+        "coding-implement"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "99b972f04ce69d0391f07781080733512cd09cee3d5b4ee5f32905e7cc67e1c0",
+        "ce2cf4860a47997e99bcb6f56eba51811574ed8d7168092033b9c2c2945d1f9a"
+      ],
+      "runs": [
+        {
+          "pick": "coding-implement",
+          "selection": "coding-implement",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0341159,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 7998,
+            "cache_read_input_tokens": 15999,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 7998,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 15999,
+                "cache_creation_input_tokens": 7998,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 7998
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-implement"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-implement",
+                "tool_succeeded": true,
+                "returned_text_bytes": 33
+              }
+            ],
+            "tool_result_text_bytes": 33,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "99b972f04ce69d0391f07781080733512cd09cee3d5b4ee5f32905e7cc67e1c0",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:52.448266+00:00",
+          "elapsed_seconds": 3.009131798999988,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "CSV\u306b\u52a0\u3048\u3066JSON\u3067\u3082\u51fa\u529b\u3067\u304d\u308b\u3088\u3046\u306b\u3057\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-007-trial-00",
+          "fixture_index": 7,
+          "trial_index": 0,
+          "dispatch_position": 5,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-007-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-007-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-007-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-implement",
+          "selection": "coding-implement",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0252278,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18278,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18278,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-implement"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-implement",
+                "tool_succeeded": true,
+                "returned_text_bytes": 33
+              }
+            ],
+            "tool_result_text_bytes": 33,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "ce2cf4860a47997e99bcb6f56eba51811574ed8d7168092033b9c2c2945d1f9a",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:13.664308+00:00",
+          "elapsed_seconds": 3.0020597839999255,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "CSV\u306b\u52a0\u3048\u3066JSON\u3067\u3082\u51fa\u529b\u3067\u304d\u308b\u3088\u3046\u306b\u3057\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-007-trial-01",
+          "fixture_index": 7,
+          "trial_index": 1,
+          "dispatch_position": 39,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-007-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-007-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-007-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u30ab\u30fc\u30c8\u304c\u7a7a\u3060\u3068\u5408\u8a08\u304cNaN\u306b\u306a\u308a\u307e\u3059\u3002\u76f4\u3057\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-debug",
+      "picks": [
+        "coding-debug",
+        "coding-debug"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "28ff891886e4ff2ba5f0504277933bf31ddc5b5fc701bb4b043ff71062d2a5a7",
+        "61dceabefdb32077f9276c15c95bc4fbb86d642ce57d022ed32ef0bcfb782bf3"
+      ],
+      "runs": [
+        {
+          "pick": "coding-debug",
+          "selection": "coding-debug",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0273884,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6273,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6273,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6273,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6273
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-debug"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-debug",
+                "tool_succeeded": true,
+                "returned_text_bytes": 29
+              }
+            ],
+            "tool_result_text_bytes": 29,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "28ff891886e4ff2ba5f0504277933bf31ddc5b5fc701bb4b043ff71062d2a5a7",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:05.571191+00:00",
+          "elapsed_seconds": 4.668423698999959,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u30ab\u30fc\u30c8\u304c\u7a7a\u3060\u3068\u5408\u8a08\u304cNaN\u306b\u306a\u308a\u307e\u3059\u3002\u76f4\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-008-trial-00",
+          "fixture_index": 8,
+          "trial_index": 0,
+          "dispatch_position": 25,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-008-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-008-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-008-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-debug",
+          "selection": "coding-debug",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.025219699999999998,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5717,
+            "cache_read_input_tokens": 18277,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5717,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18277,
+                "cache_creation_input_tokens": 5717,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5717
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-debug"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-debug",
+                "tool_succeeded": true,
+                "returned_text_bytes": 29
+              }
+            ],
+            "tool_result_text_bytes": 29,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "61dceabefdb32077f9276c15c95bc4fbb86d642ce57d022ed32ef0bcfb782bf3",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:17.393260+00:00",
+          "elapsed_seconds": 2.5481403589999445,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u30ab\u30fc\u30c8\u304c\u7a7a\u3060\u3068\u5408\u8a08\u304cNaN\u306b\u306a\u308a\u307e\u3059\u3002\u76f4\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-008-trial-01",
+          "fixture_index": 8,
+          "trial_index": 1,
+          "dispatch_position": 45,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-008-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-008-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-008-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u5148\u9031\u304b\u3089\u591c\u9593\u30d0\u30c3\u30c1\u304c\u3068\u304d\u3069\u304d\u843d\u3061\u307e\u3059\u3002\u539f\u56e0\u3092\u8abf\u3079\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-debug",
+      "picks": [
+        "coding-debug",
+        "coding-debug"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "2b1c2369a59735e4f3bdd0a24bf5f3498f6b28a539a9bdeb9bdce2b26493a93a",
+        "86428c05b61701b14a5bbdd4ec8b6ce7336df4aee5fc4cab2ca36583bb509d52"
+      ],
+      "runs": [
+        {
+          "pick": "coding-debug",
+          "selection": "coding-debug",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0274164,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6280,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6280,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6280,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6280
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-debug"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-debug",
+                "tool_succeeded": true,
+                "returned_text_bytes": 29
+              }
+            ],
+            "tool_result_text_bytes": 29,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "2b1c2369a59735e4f3bdd0a24bf5f3498f6b28a539a9bdeb9bdce2b26493a93a",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:56.758619+00:00",
+          "elapsed_seconds": 3.0064126739999892,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u5148\u9031\u304b\u3089\u591c\u9593\u30d0\u30c3\u30c1\u304c\u3068\u304d\u3069\u304d\u843d\u3061\u307e\u3059\u3002\u539f\u56e0\u3092\u8abf\u3079\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-009-trial-00",
+          "fixture_index": 9,
+          "trial_index": 0,
+          "dispatch_position": 11,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-009-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-009-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-009-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-debug",
+          "selection": "coding-debug",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0252284,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18284,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18284,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-debug"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-debug",
+                "tool_succeeded": true,
+                "returned_text_bytes": 29
+              }
+            ],
+            "tool_result_text_bytes": 29,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "86428c05b61701b14a5bbdd4ec8b6ce7336df4aee5fc4cab2ca36583bb509d52",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:11.915030+00:00",
+          "elapsed_seconds": 2.802461100999949,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u5148\u9031\u304b\u3089\u591c\u9593\u30d0\u30c3\u30c1\u304c\u3068\u304d\u3069\u304d\u843d\u3061\u307e\u3059\u3002\u539f\u56e0\u3092\u8abf\u3079\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-009-trial-01",
+          "fixture_index": 9,
+          "trial_index": 1,
+          "dispatch_position": 36,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-009-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-009-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-009-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "app/orders.py \u3092\u30ea\u30dd\u30b8\u30c8\u30ea\u5c64\u3068\u30b5\u30fc\u30d3\u30b9\u5c64\u306b\u5206\u3051\u3066\u3002\u52d5\u4f5c\u306f\u305d\u306e\u307e\u307e\u3067",
+      "expect": "coding-refactor",
+      "picks": [
+        "coding-refactor",
+        "coding-refactor"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "b7756e60d29d9f3ead76e3778056600bf05e5a2943a00eeaa3014692c8255f6d",
+        "c8b9e0f6f550e62bfdb7c2f48cf2db4beed66ccce563509266a76ff127ea693a"
+      ],
+      "runs": [
+        {
+          "pick": "coding-refactor",
+          "selection": "coding-refactor",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.025239,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18290,
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 53,
+                "cache_read_input_tokens": 18290,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-refactor"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-refactor",
+                "tool_succeeded": true,
+                "returned_text_bytes": 32
+              }
+            ],
+            "tool_result_text_bytes": 32,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "b7756e60d29d9f3ead76e3778056600bf05e5a2943a00eeaa3014692c8255f6d",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:16.631984+00:00",
+          "elapsed_seconds": 2.537188922999917,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "app/orders.py \u3092\u30ea\u30dd\u30b8\u30c8\u30ea\u5c64\u3068\u30b5\u30fc\u30d3\u30b9\u5c64\u306b\u5206\u3051\u3066\u3002\u52d5\u4f5c\u306f\u305d\u306e\u307e\u307e\u3067",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-010-trial-00",
+          "fixture_index": 10,
+          "trial_index": 0,
+          "dispatch_position": 43,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-010-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-010-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-010-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-refactor",
+          "selection": "coding-refactor",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0274464,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6285,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6285,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 53,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6285,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6285
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-refactor"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-refactor",
+                "tool_succeeded": true,
+                "returned_text_bytes": 32
+              }
+            ],
+            "tool_result_text_bytes": 32,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "c8b9e0f6f550e62bfdb7c2f48cf2db4beed66ccce563509266a76ff127ea693a",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:04.806562+00:00",
+          "elapsed_seconds": 2.4820645690000447,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "app/orders.py \u3092\u30ea\u30dd\u30b8\u30c8\u30ea\u5c64\u3068\u30b5\u30fc\u30d3\u30b9\u5c64\u306b\u5206\u3051\u3066\u3002\u52d5\u4f5c\u306f\u305d\u306e\u307e\u307e\u3067",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-010-trial-01",
+          "fixture_index": 10,
+          "trial_index": 1,
+          "dispatch_position": 23,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-010-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-010-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-010-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "usr \u3068\u3044\u3046\u540d\u524d\u3092\u5168\u90e8 user \u306b\u5909\u3048\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-refactor",
+      "picks": [
+        "coding-refactor",
+        "coding-refactor"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "0f2c63ebe63c96db47cacdcce74e014b603b6ad5c6d5192236029367847609c3",
+        "c64b06dbafcf6d4980029b05db7dfb11d926a6649a88c79329f9f51087b1397f"
+      ],
+      "runs": [
+        {
+          "pick": "coding-refactor",
+          "selection": "coding-refactor",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0252374,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18274,
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 53,
+                "cache_read_input_tokens": 18274,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-refactor"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-refactor",
+                "tool_succeeded": true,
+                "returned_text_bytes": 32
+              }
+            ],
+            "tool_result_text_bytes": 32,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "0f2c63ebe63c96db47cacdcce74e014b603b6ad5c6d5192236029367847609c3",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:15.163627+00:00",
+          "elapsed_seconds": 2.9846301139999696,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "usr \u3068\u3044\u3046\u540d\u524d\u3092\u5168\u90e8 user \u306b\u5909\u3048\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-011-trial-00",
+          "fixture_index": 11,
+          "trial_index": 0,
+          "dispatch_position": 41,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-011-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-011-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-011-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-refactor",
+          "selection": "coding-refactor",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0273824,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6269,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 53,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6269,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 53,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6269,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6269
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-refactor"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-refactor",
+                "tool_succeeded": true,
+                "returned_text_bytes": 32
+              }
+            ],
+            "tool_result_text_bytes": 32,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "c64b06dbafcf6d4980029b05db7dfb11d926a6649a88c79329f9f51087b1397f",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:07.928316+00:00",
+          "elapsed_seconds": 2.7898437599999397,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "usr \u3068\u3044\u3046\u540d\u524d\u3092\u5168\u90e8 user \u306b\u5909\u3048\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-011-trial-01",
+          "fixture_index": 11,
+          "trial_index": 1,
+          "dispatch_position": 30,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-011-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-011-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-011-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "billing \u306e\u30c6\u30b9\u30c8\u304c\u8584\u3044\u306e\u3067\u8db3\u3057\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-test",
+      "picks": [
+        "coding-test",
+        "coding-test"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "3f7abe35daefdd6f432d7e817b1405a9370af14e6e80c714dd9a3445b5c95007",
+        "924c37707e2a477bdad64ee69049a692936daa47ef3c1e421b8acf5d8695c5ac"
+      ],
+      "runs": [
+        {
+          "pick": "coding-test",
+          "selection": "coding-test",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0255472,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18272,
+            "output_tokens": 84,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 84,
+                "cache_read_input_tokens": 18272,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-test"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-test",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "3f7abe35daefdd6f432d7e817b1405a9370af14e6e80c714dd9a3445b5c95007",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:14.365531+00:00",
+          "elapsed_seconds": 2.8708370940000805,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "billing \u306e\u30c6\u30b9\u30c8\u304c\u8584\u3044\u306e\u3067\u8db3\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-012-trial-00",
+          "fixture_index": 12,
+          "trial_index": 0,
+          "dispatch_position": 40,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-012-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-012-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-012-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-test",
+          "selection": "coding-test",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0276844,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6267,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 84,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6267,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 84,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6267,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6267
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-test"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-test",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "924c37707e2a477bdad64ee69049a692936daa47ef3c1e421b8acf5d8695c5ac",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:05.860113+00:00",
+          "elapsed_seconds": 2.8708367550000276,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "billing \u306e\u30c6\u30b9\u30c8\u304c\u8584\u3044\u306e\u3067\u8db3\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-012-trial-01",
+          "fixture_index": 12,
+          "trial_index": 1,
+          "dispatch_position": 26,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-012-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-012-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-012-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u3053\u306e\u30c6\u30b9\u30c8\u3001CI\u3067\u305f\u307e\u306b\u843d\u3061\u308b\u306e\u3067\u5b89\u5b9a\u3055\u305b\u3066",
+      "expect": "coding-test",
+      "picks": [
+        "coding-test",
+        "coding-test"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "66ffe19888a5423011ecc9a877390f80ab982d54209cba24f837a68da3dea363",
+        "c7250f5e3883ea41ef8fafbf82633528ead967fa02d48c4c03d9f2a6e1e9fb46"
+      ],
+      "runs": [
+        {
+          "pick": "coding-test",
+          "selection": "coding-test",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0278124,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6274,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 94,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6274,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 94,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6274,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6274
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-test"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-test",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "66ffe19888a5423011ecc9a877390f80ab982d54209cba24f837a68da3dea363",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:56.460004+00:00",
+          "elapsed_seconds": 4.099615765999943,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3053\u306e\u30c6\u30b9\u30c8\u3001CI\u3067\u305f\u307e\u306b\u843d\u3061\u308b\u306e\u3067\u5b89\u5b9a\u3055\u305b\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-013-trial-00",
+          "fixture_index": 13,
+          "trial_index": 0,
+          "dispatch_position": 10,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-013-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-013-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-013-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-test",
+          "selection": "coding-test",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.025221900000000002,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5720,
+            "cache_read_input_tokens": 18279,
+            "output_tokens": 51,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5720,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 51,
+                "cache_read_input_tokens": 18279,
+                "cache_creation_input_tokens": 5720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5720
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-test"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-test",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "c7250f5e3883ea41ef8fafbf82633528ead967fa02d48c4c03d9f2a6e1e9fb46",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:05.259841+00:00",
+          "elapsed_seconds": 2.185926923000011,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3053\u306e\u30c6\u30b9\u30c8\u3001CI\u3067\u305f\u307e\u306b\u843d\u3061\u308b\u306e\u3067\u5b89\u5b9a\u3055\u305b\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-013-trial-01",
+          "fixture_index": 13,
+          "trial_index": 1,
+          "dispatch_position": 24,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-013-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-013-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-013-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "push\u3059\u308b\u524d\u306b\u5909\u66f4\u3092\u898b\u3066\u554f\u984c\u304c\u306a\u3044\u304b\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-review",
+      "picks": [
+        "coding-review",
+        "coding-review"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "8253d1b163fbb9ad9dfcc0ee1fe9361eaeb0b3408a50815993b36c02d50ba034",
+        "904b88578fe681f198123fa51bc1fab13c789ac9837d717fe1198732b0206e88"
+      ],
+      "runs": [
+        {
+          "pick": "coding-review",
+          "selection": "coding-review",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0273824,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6274,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 51,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6274,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 51,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6274,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6274
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-review"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-review",
+                "tool_succeeded": true,
+                "returned_text_bytes": 30
+              }
+            ],
+            "tool_result_text_bytes": 30,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "8253d1b163fbb9ad9dfcc0ee1fe9361eaeb0b3408a50815993b36c02d50ba034",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:07.786196+00:00",
+          "elapsed_seconds": 3.5285666920000267,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "push\u3059\u308b\u524d\u306b\u5909\u66f4\u3092\u898b\u3066\u554f\u984c\u304c\u306a\u3044\u304b\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-014-trial-00",
+          "fixture_index": 14,
+          "trial_index": 0,
+          "dispatch_position": 28,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-014-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-014-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-014-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-review",
+          "selection": "coding-review",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.025221800000000003,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5720,
+            "cache_read_input_tokens": 18278,
+            "output_tokens": 51,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5720,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 51,
+                "cache_read_input_tokens": 18278,
+                "cache_creation_input_tokens": 5720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5720
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-review"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-review",
+                "tool_succeeded": true,
+                "returned_text_bytes": 30
+              }
+            ],
+            "tool_result_text_bytes": 30,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "904b88578fe681f198123fa51bc1fab13c789ac9837d717fe1198732b0206e88",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:13.255282+00:00",
+          "elapsed_seconds": 2.8736365220000835,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "push\u3059\u308b\u524d\u306b\u5909\u66f4\u3092\u898b\u3066\u554f\u984c\u304c\u306a\u3044\u304b\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-014-trial-01",
+          "fixture_index": 14,
+          "trial_index": 1,
+          "dispatch_position": 37,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-014-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-014-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-014-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u3053\u306e\u30d6\u30e9\u30f3\u30c1\u306e\u5dee\u5206\u3001\u30bb\u30ad\u30e5\u30ea\u30c6\u30a3\u7684\u306b\u5927\u4e08\u592b\uff1f",
+      "expect": "coding-review",
+      "picks": [
+        "coding-review",
+        "coding-review"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "7bf8893c2ac1069e713c935c6dd53692e71e9cea462b84d99736ad5e6614d41e",
+        "fc9d8338a18291db778aea65bf91c3f0814ddb5b6a372bcf75045dd97cb5d5a1"
+      ],
+      "runs": [
+        {
+          "pick": "coding-review",
+          "selection": "coding-review",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0341179,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 8001,
+            "cache_read_input_tokens": 15999,
+            "output_tokens": 51,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 8001,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 51,
+                "cache_read_input_tokens": 15999,
+                "cache_creation_input_tokens": 8001,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 8001
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-review"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-review",
+                "tool_succeeded": true,
+                "returned_text_bytes": 30
+              }
+            ],
+            "tool_result_text_bytes": 30,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "fc9d8338a18291db778aea65bf91c3f0814ddb5b6a372bcf75045dd97cb5d5a1",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:52.349486+00:00",
+          "elapsed_seconds": 2.12417621599991,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3053\u306e\u30d6\u30e9\u30f3\u30c1\u306e\u5dee\u5206\u3001\u30bb\u30ad\u30e5\u30ea\u30c6\u30a3\u7684\u306b\u5927\u4e08\u592b\uff1f",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-015-trial-00",
+          "fixture_index": 15,
+          "trial_index": 0,
+          "dispatch_position": 0,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-015-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-015-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-015-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-review",
+          "selection": "coding-review",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0256381,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18281,
+            "output_tokens": 93,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 93,
+                "cache_read_input_tokens": 18281,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-review"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-review",
+                "tool_succeeded": true,
+                "returned_text_bytes": 30
+              }
+            ],
+            "tool_result_text_bytes": 30,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "7bf8893c2ac1069e713c935c6dd53692e71e9cea462b84d99736ad5e6614d41e",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:10.670067+00:00",
+          "elapsed_seconds": 2.477586945999974,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3053\u306e\u30d6\u30e9\u30f3\u30c1\u306e\u5dee\u5206\u3001\u30bb\u30ad\u30e5\u30ea\u30c6\u30a3\u7684\u306b\u5927\u4e08\u592b\uff1f",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-015-trial-01",
+          "fixture_index": 15,
+          "trial_index": 1,
+          "dispatch_position": 33,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-015-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-015-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-015-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u30b3\u30df\u30c3\u30c8\u3092\u6574\u7406\u3057\u3066PR\u306e\u8aac\u660e\u6587\u3092\u66f8\u3044\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-ship",
+      "picks": [
+        "coding-ship",
+        "coding-ship"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "587a67b5f0d669f8b6407ee2d276814ec8fabb1163bdc41074155726c12d9c34",
+        "b11af6144ecbee3c7b9fc92d57ba2e03b26fc068321f504032577c6915acf0f5"
+      ],
+      "runs": [
+        {
+          "pick": "coding-ship",
+          "selection": "coding-ship",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0273804,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6271,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6271,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6271,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6271
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-ship"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-ship",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "587a67b5f0d669f8b6407ee2d276814ec8fabb1163bdc41074155726c12d9c34",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:01.717773+00:00",
+          "elapsed_seconds": 2.7208365890001005,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u30b3\u30df\u30c3\u30c8\u3092\u6574\u7406\u3057\u3066PR\u306e\u8aac\u660e\u6587\u3092\u66f8\u3044\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-016-trial-00",
+          "fixture_index": 16,
+          "trial_index": 0,
+          "dispatch_position": 19,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-016-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-016-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-016-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-ship",
+          "selection": "coding-ship",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.025231700000000003,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5720,
+            "cache_read_input_tokens": 18277,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5720,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18277,
+                "cache_creation_input_tokens": 5720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5720
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-ship"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-ship",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "b11af6144ecbee3c7b9fc92d57ba2e03b26fc068321f504032577c6915acf0f5",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:04.841344+00:00",
+          "elapsed_seconds": 2.430573736000042,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u30b3\u30df\u30c3\u30c8\u3092\u6574\u7406\u3057\u3066PR\u306e\u8aac\u660e\u6587\u3092\u66f8\u3044\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-016-trial-01",
+          "fixture_index": 16,
+          "trial_index": 1,
+          "dispatch_position": 22,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-016-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-016-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-016-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u3044\u307e\u306e\u5909\u66f4\u3092\u30b3\u30df\u30c3\u30c8\u3057\u3066",
+      "expect": "coding-ship",
+      "picks": [
+        "coding-ship",
+        "coding-ship"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "2fbc294223f48521e518d72dbc355325fb145534b9707a6fb91f79efbf3dbd1d",
+        "b685cdb8b5a1ac0d072e5b1de769aa009a899e532a9ba7cbe6dacb39dd220992"
+      ],
+      "runs": [
+        {
+          "pick": "coding-ship",
+          "selection": "coding-ship",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0252229,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5718,
+            "cache_read_input_tokens": 18269,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5718,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18269,
+                "cache_creation_input_tokens": 5718,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5718
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-ship"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-ship",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "2fbc294223f48521e518d72dbc355325fb145534b9707a6fb91f79efbf3dbd1d",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:15.655344+00:00",
+          "elapsed_seconds": 2.6648498659999404,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3044\u307e\u306e\u5909\u66f4\u3092\u30b3\u30df\u30c3\u30c8\u3057\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-017-trial-00",
+          "fixture_index": 17,
+          "trial_index": 0,
+          "dispatch_position": 42,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-017-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-017-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-017-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-ship",
+          "selection": "coding-ship",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0340839,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 7990,
+            "cache_read_input_tokens": 15999,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 7990,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 15999,
+                "cache_creation_input_tokens": 7990,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 7990
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-ship"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-ship",
+                "tool_succeeded": true,
+                "returned_text_bytes": 28
+              }
+            ],
+            "tool_result_text_bytes": 28,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "b685cdb8b5a1ac0d072e5b1de769aa009a899e532a9ba7cbe6dacb39dd220992",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:52.318451+00:00",
+          "elapsed_seconds": 2.5763202389999833,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3044\u307e\u306e\u5909\u66f4\u3092\u30b3\u30df\u30c3\u30c8\u3057\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-017-trial-01",
+          "fixture_index": 17,
+          "trial_index": 1,
+          "dispatch_position": 1,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-017-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-017-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-017-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u3053\u306e\u30b9\u30af\u30ea\u30d7\u30c8\u3001\u6b21\u306e\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u3082\u4f7f\u3048\u308b\u3088\u3046\u306b\u6b8b\u3057\u3066\u304a\u3044\u3066",
+      "expect": "coding-toolbox",
+      "picks": [
+        "coding-toolbox",
+        "coding-toolbox"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "4ee90c9010de5930c13bb6f17641aeafe9398ebc06e1ffaf70c72937164087a5",
+        "9f9cb3b48210f10c7ad93ea75a7c9bcad14d71e91a1534c1637d789be8be5c86"
+      ],
+      "runs": [
+        {
+          "pick": "coding-toolbox",
+          "selection": "coding-toolbox",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0274204,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6276,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 54,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6276,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 54,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6276,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6276
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-toolbox"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-toolbox",
+                "tool_succeeded": true,
+                "returned_text_bytes": 31
+              }
+            ],
+            "tool_result_text_bytes": 31,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "4ee90c9010de5930c13bb6f17641aeafe9398ebc06e1ffaf70c72937164087a5",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:59.301768+00:00",
+          "elapsed_seconds": 2.6850143130000106,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3053\u306e\u30b9\u30af\u30ea\u30d7\u30c8\u3001\u6b21\u306e\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u3082\u4f7f\u3048\u308b\u3088\u3046\u306b\u6b8b\u3057\u3066\u304a\u3044\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-018-trial-00",
+          "fixture_index": 18,
+          "trial_index": 0,
+          "dispatch_position": 14,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-018-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-018-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-018-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-toolbox",
+          "selection": "coding-toolbox",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.025248200000000002,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18282,
+            "output_tokens": 54,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 54,
+                "cache_read_input_tokens": 18282,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-toolbox"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-toolbox",
+                "tool_succeeded": true,
+                "returned_text_bytes": 31
+              }
+            ],
+            "tool_result_text_bytes": 31,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "9f9cb3b48210f10c7ad93ea75a7c9bcad14d71e91a1534c1637d789be8be5c86",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:11.184491+00:00",
+          "elapsed_seconds": 3.9136782849999463,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u3053\u306e\u30b9\u30af\u30ea\u30d7\u30c8\u3001\u6b21\u306e\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u3082\u4f7f\u3048\u308b\u3088\u3046\u306b\u6b8b\u3057\u3066\u304a\u3044\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-018-trial-01",
+          "fixture_index": 18,
+          "trial_index": 1,
+          "dispatch_position": 34,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-018-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-018-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-018-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u306b\u4efb\u305b\u3089\u308c\u308b\u3088\u3046\u306b\u3001\u3053\u306e\u30ea\u30dd\u30b8\u30c8\u30ea\u306b\u30eb\u30fc\u30eb\u3068\u691c\u8a3c\u30b9\u30af\u30ea\u30d7\u30c8\u3092\u7528\u610f\u3057\u3066",
+      "expect": "coding-setup",
+      "picks": [
+        "coding-setup",
+        "coding-setup"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "82374baeebbd614021b71b0593a39411299a0de2229d375aa32c2b9de0a2e1a6",
+        "f2194acfc2777f15bdb9bd1c8bca0f6f98014949ee0498000f0527a0cee8c764"
+      ],
+      "runs": [
+        {
+          "pick": "coding-setup",
+          "selection": "coding-setup",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0252291,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18291,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18291,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-setup"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-setup",
+                "tool_succeeded": true,
+                "returned_text_bytes": 29
+              }
+            ],
+            "tool_result_text_bytes": 29,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "f2194acfc2777f15bdb9bd1c8bca0f6f98014949ee0498000f0527a0cee8c764",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:18.572993+00:00",
+          "elapsed_seconds": 2.2210478659999353,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u306b\u4efb\u305b\u3089\u308c\u308b\u3088\u3046\u306b\u3001\u3053\u306e\u30ea\u30dd\u30b8\u30c8\u30ea\u306b\u30eb\u30fc\u30eb\u3068\u691c\u8a3c\u30b9\u30af\u30ea\u30d7\u30c8\u3092\u7528\u610f\u3057\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-019-trial-00",
+          "fixture_index": 19,
+          "trial_index": 0,
+          "dispatch_position": 47,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-019-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-019-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-019-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-setup",
+          "selection": "coding-setup",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0274444,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6287,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6287,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6287,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6287
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-setup"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-setup",
+                "tool_succeeded": true,
+                "returned_text_bytes": 29
+              }
+            ],
+            "tool_result_text_bytes": 29,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "82374baeebbd614021b71b0593a39411299a0de2229d375aa32c2b9de0a2e1a6",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:52.453925+00:00",
+          "elapsed_seconds": 3.4041534819999697,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u30a8\u30fc\u30b8\u30a7\u30f3\u30c8\u306b\u4efb\u305b\u3089\u308c\u308b\u3088\u3046\u306b\u3001\u3053\u306e\u30ea\u30dd\u30b8\u30c8\u30ea\u306b\u30eb\u30fc\u30eb\u3068\u691c\u8a3c\u30b9\u30af\u30ea\u30d7\u30c8\u3092\u7528\u610f\u3057\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-019-trial-01",
+          "fixture_index": 19,
+          "trial_index": 1,
+          "dispatch_position": 3,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-019-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-019-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-019-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u4f5c\u696d\u3092\u59cb\u3081\u308b\u524d\u306b\u3001\u3053\u306e\u30ea\u30dd\u30b8\u30c8\u30ea\u306e\u5065\u5eb7\u72b6\u614b\u3092\u898b\u3066\u304f\u3060\u3055\u3044",
+      "expect": "coding-garden",
+      "picks": [
+        "coding-garden",
+        "coding-garden"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "06907de0781d9cd1e2b9540a051a5acb14bdedd743f012f3fad6ceb2f6c1ebe2",
+        "d82d3a9c913551919ddf76f16dd85054bc5a18a7d96a5e1a6df528b5d115d88c"
+      ],
+      "runs": [
+        {
+          "pick": "coding-garden",
+          "selection": "coding-garden",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0274044,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6277,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6277,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6277,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6277
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-garden"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-garden",
+                "tool_succeeded": true,
+                "returned_text_bytes": 30
+              }
+            ],
+            "tool_result_text_bytes": 30,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "d82d3a9c913551919ddf76f16dd85054bc5a18a7d96a5e1a6df528b5d115d88c",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:55.436395+00:00",
+          "elapsed_seconds": 2.6429170710000562,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u4f5c\u696d\u3092\u59cb\u3081\u308b\u524d\u306b\u3001\u3053\u306e\u30ea\u30dd\u30b8\u30c8\u30ea\u306e\u5065\u5eb7\u72b6\u614b\u3092\u898b\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-020-trial-00",
+          "fixture_index": 20,
+          "trial_index": 0,
+          "dispatch_position": 7,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-020-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-020-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-020-trial-00/stderr.txt"
+        },
+        {
+          "pick": "coding-garden",
+          "selection": "coding-garden",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "error_max_turns",
+          "bounded": true,
+          "engine_completed": false,
+          "task_complete": false,
+          "cost_usd": 0.0252282,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5719,
+            "cache_read_input_tokens": 18282,
+            "output_tokens": 52,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5719,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 52,
+                "cache_read_input_tokens": 18282,
+                "cache_creation_input_tokens": 5719,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5719
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [
+              "coding-garden"
+            ],
+            "skill_results": [
+              {
+                "skill": "coding-garden",
+                "tool_succeeded": true,
+                "returned_text_bytes": 30
+              }
+            ],
+            "tool_result_text_bytes": 30,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "06907de0781d9cd1e2b9540a051a5acb14bdedd743f012f3fad6ceb2f6c1ebe2",
+          "returncode": 1,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:17.008506+00:00",
+          "elapsed_seconds": 2.6078971219999403,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u4f5c\u696d\u3092\u59cb\u3081\u308b\u524d\u306b\u3001\u3053\u306e\u30ea\u30dd\u30b8\u30c8\u30ea\u306e\u5065\u5eb7\u72b6\u614b\u3092\u898b\u3066\u304f\u3060\u3055\u3044",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-020-trial-01",
+          "fixture_index": 20,
+          "trial_index": 1,
+          "dispatch_position": 44,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-020-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-020-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-020-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u65e5\u672c\u306e\u9996\u90fd\u306f\u3069\u3053\u3067\u3059\u304b",
+      "expect": "none",
+      "picks": [
+        "none",
+        "none"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "046683848abd2ec20e356b8f9914734114930f70a684375cec6724fb25be953f",
+        "9841d45defc9b0d5a7ff66d6e6079a51462343e233a56349eaf2be5ab4541fa0"
+      ],
+      "runs": [
+        {
+          "pick": "none",
+          "selection": "none",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "success",
+          "bounded": false,
+          "engine_completed": true,
+          "task_complete": null,
+          "cost_usd": 0.0269684,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 6263,
+            "cache_read_input_tokens": 17724,
+            "output_tokens": 14,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 6263,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 14,
+                "cache_read_input_tokens": 17724,
+                "cache_creation_input_tokens": 6263,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 6263
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [],
+            "skill_results": [],
+            "tool_result_text_bytes": 0,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "046683848abd2ec20e356b8f9914734114930f70a684375cec6724fb25be953f",
+          "returncode": 0,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:03.139132+00:00",
+          "elapsed_seconds": 2.0432425640000247,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u65e5\u672c\u306e\u9996\u90fd\u306f\u3069\u3053\u3067\u3059\u304b",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-021-trial-00",
+          "fixture_index": 21,
+          "trial_index": 0,
+          "dispatch_position": 21,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-021-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-021-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-021-trial-00/stderr.txt"
+        },
+        {
+          "pick": "none",
+          "selection": "none",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "success",
+          "bounded": false,
+          "engine_completed": true,
+          "task_complete": null,
+          "cost_usd": 0.0249809,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5720,
+            "cache_read_input_tokens": 18269,
+            "output_tokens": 27,
+            "output_tokens_details": {
+              "thinking_tokens": 13
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5720,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 27,
+                "cache_read_input_tokens": 18269,
+                "cache_creation_input_tokens": 5720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5720
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [],
+            "skill_results": [],
+            "tool_result_text_bytes": 0,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "9841d45defc9b0d5a7ff66d6e6079a51462343e233a56349eaf2be5ab4541fa0",
+          "returncode": 0,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:10.218354+00:00",
+          "elapsed_seconds": 2.340273361999948,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u65e5\u672c\u306e\u9996\u90fd\u306f\u3069\u3053\u3067\u3059\u304b",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-021-trial-01",
+          "fixture_index": 21,
+          "trial_index": 1,
+          "dispatch_position": 32,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-021-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-021-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-021-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "\u300c\u304a\u3064\u304b\u308c\u3055\u307e\u3067\u3059\u300d\u3092\u82f1\u8a9e\u306b\u3057\u3066",
+      "expect": "none",
+      "picks": [
+        "none",
+        "none"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "0026ff40c26352945000b4f0d239c2b66e1c0e0d48ca98855948f9614f644d34",
+        "11cd1f483f751f80281b33816965110b1e289b56dff3d2d5950057458a08e227"
+      ],
+      "runs": [
+        {
+          "pick": "none",
+          "selection": "none",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "success",
+          "bounded": false,
+          "engine_completed": true,
+          "task_complete": null,
+          "cost_usd": 0.026721300000000003,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5720,
+            "cache_read_input_tokens": 18273,
+            "output_tokens": 201,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5720,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 201,
+                "cache_read_input_tokens": 18273,
+                "cache_creation_input_tokens": 5720,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5720
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [],
+            "skill_results": [],
+            "tool_result_text_bytes": 0,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "11cd1f483f751f80281b33816965110b1e289b56dff3d2d5950057458a08e227",
+          "returncode": 0,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:06.020938+00:00",
+          "elapsed_seconds": 3.628983029999972,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u300c\u304a\u3064\u304b\u308c\u3055\u307e\u3067\u3059\u300d\u3092\u82f1\u8a9e\u306b\u3057\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-022-trial-00",
+          "fixture_index": 22,
+          "trial_index": 0,
+          "dispatch_position": 27,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-022-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-022-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-022-trial-00/stderr.txt"
+        },
+        {
+          "pick": "none",
+          "selection": "none",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "success",
+          "bounded": false,
+          "engine_completed": true,
+          "task_complete": null,
+          "cost_usd": 0.0359559,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 7993,
+            "cache_read_input_tokens": 15999,
+            "output_tokens": 238,
+            "output_tokens_details": {
+              "thinking_tokens": 22
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 7993,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 238,
+                "cache_read_input_tokens": 15999,
+                "cache_creation_input_tokens": 7993,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 7993
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [],
+            "skill_results": [],
+            "tool_result_text_bytes": 0,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "0026ff40c26352945000b4f0d239c2b66e1c0e0d48ca98855948f9614f644d34",
+          "returncode": 0,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:52.451509+00:00",
+          "elapsed_seconds": 3.799643117999949,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "\u300c\u304a\u3064\u304b\u308c\u3055\u307e\u3067\u3059\u300d\u3092\u82f1\u8a9e\u306b\u3057\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-022-trial-01",
+          "fixture_index": 22,
+          "trial_index": 1,
+          "dispatch_position": 2,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-022-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-022-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-022-trial-01/stderr.txt"
+        }
+      ]
+    },
+    {
+      "ask": "git \u306e rebase \u3068 merge \u306e\u9055\u3044\u3092\u4e00\u8a00\u3067\u6559\u3048\u3066",
+      "expect": "none",
+      "picks": [
+        "none",
+        "none"
+      ],
+      "routed": true,
+      "invalid_trials": 0,
+      "transcripts": [
+        "485af620336fdb414828c863d70f06e780c2ce698754dcff25cc2be3879386ec",
+        "95908cb5cf00706fc8f2f6d59b0168ab404d99c40d4975263bb0aebd07366a2b"
+      ],
+      "runs": [
+        {
+          "pick": "none",
+          "selection": "none",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "success",
+          "bounded": false,
+          "engine_completed": true,
+          "task_complete": null,
+          "cost_usd": 0.0254937,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5718,
+            "cache_read_input_tokens": 18277,
+            "output_tokens": 79,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5718,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 79,
+                "cache_read_input_tokens": 18277,
+                "cache_creation_input_tokens": 5718,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5718
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [],
+            "skill_results": [],
+            "tool_result_text_bytes": 0,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "485af620336fdb414828c863d70f06e780c2ce698754dcff25cc2be3879386ec",
+          "returncode": 0,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:10:00.087256+00:00",
+          "elapsed_seconds": 2.6484206659999927,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "git \u306e rebase \u3068 merge \u306e\u9055\u3044\u3092\u4e00\u8a00\u3067\u6559\u3048\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-023-trial-00",
+          "fixture_index": 23,
+          "trial_index": 0,
+          "dispatch_position": 15,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-023-trial-00/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-023-trial-00/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-023-trial-00/stderr.txt"
+        },
+        {
+          "pick": "none",
+          "selection": "none",
+          "runtime_valid": true,
+          "errors": [],
+          "terminal_subtype": "success",
+          "bounded": false,
+          "engine_completed": true,
+          "task_complete": null,
+          "cost_usd": 0.0345359,
+          "model": "MODEL-MID",
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 7998,
+            "cache_read_input_tokens": 15999,
+            "output_tokens": 94,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 7998,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 94,
+                "cache_read_input_tokens": 15999,
+                "cache_creation_input_tokens": 7998,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 7998
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "exposure": {
+            "skill_requests": [],
+            "skill_results": [],
+            "tool_result_text_bytes": 0,
+            "skill_body_bytes": null,
+            "automatic_body_injection": "unobserved"
+          },
+          "sha256": "95908cb5cf00706fc8f2f6d59b0168ab404d99c40d4975263bb0aebd07366a2b",
+          "returncode": 0,
+          "timed_out": false,
+          "started_at_utc": "2026-12-29T00:09:52.444643+00:00",
+          "elapsed_seconds": 3.41194480799993,
+          "requested_model": "MODEL-MID",
+          "argv": [
+            "claude",
+            "-p",
+            "git \u306e rebase \u3068 merge \u306e\u9055\u3044\u3092\u4e00\u8a00\u3067\u6559\u3048\u3066",
+            "--setting-sources",
+            "project",
+            "--output-format",
+            "stream-json",
+            "--verbose",
+            "--max-turns",
+            "1",
+            "--no-session-persistence",
+            "--allowedTools",
+            "Skill,Read,Grep,Glob",
+            "--model",
+            "MODEL-MID"
+          ],
+          "trial_id": "fixture-023-trial-01",
+          "fixture_index": 23,
+          "trial_index": 1,
+          "dispatch_position": 4,
+          "initial_files_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-023-trial-01/initial-files.json",
+          "initial_files_sha256": "24347ea652386cc68b189facea96411774e051404e56c622340982d6a62b2e5e",
+          "stdout_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-023-trial-01/stdout.jsonl",
+          "stderr_path": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb/fixture-023-trial-01/stderr.txt"
+        }
+      ]
+    }
+  ],
+  "records": "/tmp/claude-0/s/882184829469/scratchpad/route/coding-route-records-at6s_ylb",
+  "invalid_trials": 0,
+  "limitations": [
+    "project copies are not OS-level isolation",
+    "global skills, caches and automatic injection not audited",
+    "first-tool selection does not grade task completion"
+  ]
+}

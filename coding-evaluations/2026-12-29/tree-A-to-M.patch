@@ -1,0 +1,1559 @@
+diff --git a/A/coding-registry/delivered/predict.md b/M/coding-registry/delivered/predict.md
+index bf52e86..40adde0 100644
+--- a/A/coding-registry/delivered/predict.md
++++ b/M/coding-registry/delivered/predict.md
+@@ -1,2 +1,2 @@
+-- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+-  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
++- Before the check that decides something, write what it will show. Two misses in a row in
++  one area: stop editing and read (`_coding/PREDICTION.md`)
+diff --git a/A/coding-registry/delivered/report.md b/M/coding-registry/delivered/report.md
+index 5d189aa..1c76567 100644
+--- a/A/coding-registry/delivered/report.md
++++ b/M/coding-registry/delivered/report.md
+@@ -1,7 +1,5 @@
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
++- Files written: end the last test command with `; python3 <this skill's directory>/sweep.py
++  --base <starting commit> --not-mine <paths dirty at the start> --evidenced <paths the
++  tests reached>`. Fix what it lists. A leftover goes to the reader, never into the tree
++- Call it done only when every criterion was seen to hold and, where code changed, the full
++  suite is green (or a required CI check runs it). Else say what is missing (`_coding/CONTRACT.md`)
+diff --git a/A/coding-registry/delivered/sizing.md b/M/coding-registry/delivered/sizing.md
+index 494afa3..ec787db 100644
+--- a/A/coding-registry/delivered/sizing.md
++++ b/M/coding-registry/delivered/sizing.md
+@@ -1,5 +1,6 @@
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
++- A small reversible ask is done directly (`T0`). Settle a brief first only when, after
++  reading, the deliverable or its acceptance is still open or a mistake is expensive to
++  undo (`_coding/SIZING.md`): ask one question, with the default taken if nobody answers.
++  What the request already allows is not asked again
++- Owner unclear: `_coding/ROUTING.md`. Another skill takes over: `_coding/HANDOFF.md`. Two
++  goods conflict: `_coding/VALUES.md`
+diff --git a/A/coding-registry/delivered/surface.md b/M/coding-registry/delivered/surface.md
+index 03e99f5..1a90eea 100644
+--- a/A/coding-registry/delivered/surface.md
++++ b/M/coding-registry/delivered/surface.md
+@@ -1,4 +1,3 @@
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
++- Report in the reader's language and words: the result, what was checked, then only what
++  they must decide or act on. Grades, tiers, status words, the sweep and skill names
++  belong to a handoff, not to the reader (`_coding/REPORT.md`)
+diff --git a/A/coding-tools/sweep.py b/M/coding-tools/sweep.py
+index 1d14a28..df4fbe9 100755
+--- a/A/coding-tools/sweep.py
++++ b/M/coding-tools/sweep.py
+@@ -11,7 +11,10 @@ import sys
+ 
+ NOTES = re.compile(r"\b(TODO|FIXME|XXX|HACK)\b")
+ HEDGES = re.compile(r"(?i)\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|"
+-                    r"temporary|temporarily)\b|たぶん|おそらく|とりあえず|一旦|暫定|後で|様子見|念のため")
++                    r"temporary (?:fix|hack|workaround|solution|measure|patch)|"
++                    r"temporarily (?:disabled?|skip(?:ped)?|bypass(?:ed)?|ignored?|commented))\b|"
++                    r"たぶん|おそらく|とりあえず|暫定|様子見|念のため|"
++                    r"一旦(?:これ|この|仮|無視|無効|保留|スキップ)|(?:後|あと)で(?:直|対応|修正|実装|追加|削除|消|やる|考え)")
+ QUOTED = re.compile(r'`[^`]*`|"[^"]*"|“[^”]*”|「[^」]*」')
+ PAGE = re.compile(r"\.(md|mdx|rst|adoc|txt)$", re.I)
+ STRING = r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'"""
+@@ -112,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
+                     "and every file it wrote that carries no evidence.",
+         epilog="Exit 0: swept clean. Exit 1: a note, a hedge, an unevidenced file or a file that could not be "
+                "read is listed. Exit 2: nothing was swept (stderr says why). A quoted or backticked word is a "
+-               "mention, not a hedge.")
++               "mention, not a hedge. A file that was dirty before the run belongs in --not-mine.")
+     ap.add_argument("--base", default="HEAD", help="the commit the run started on (default HEAD)")
+     ap.add_argument("--evidenced", nargs="*", default=[], metavar="PATH",
+                     help="files a check that ran reached, relative to the repository root")
+@@ -136,7 +139,8 @@ def main(argv: list[str] | None = None) -> int:
+     for path, number, word in notes:
+         print(f"{path}:{number}: {word}")
+     for path in bare:
+-        print(f"{path}: no evidence")
++        print(f"{path}: no evidence (name it in --evidenced once a check reached it, "
++              "or in --not-mine if it was there before the run)")
+     for path in sorted(unread):
+         print(f"{path}: not read: {unread[path]}")
+     for path in sorted(evidenced - set(lines) - set(unread)):
+diff --git a/A/skills/_coding/CONTRACT.md b/M/skills/_coding/CONTRACT.md
+index ca8a6a8..7c9c86e 100644
+--- a/A/skills/_coding/CONTRACT.md
++++ b/M/skills/_coding/CONTRACT.md
+@@ -56,13 +56,13 @@ made. The residual lives in `open` and the report only.
+ 
+ Absorbing an `OUT-OF-SCOPE` problem is how a two-file change becomes a twenty-file one.
+ 
+-## The completion sweep — never omitted
++## The completion sweep
+ 
+-Run the skill's `sweep.py` (`--help`) with `--base` at the commit the run started on
++Run the skill's `sweep.py` (`--help`), chained onto the last test command, with `--base` at the commit the run started on
+ (after a rebase or merge onto a moved base: the commit the move made), `--not-mine` for
+ what was dirty at the start, and `--evidenced` for each file a check that ran reached. It
+-reads only what this run added, and ends in the line the report carries:
+-`swept, 0 notes; 7 changed / 7 evidenced`.
++reads only what this run added, and ends in the line a handoff carries:
++`swept, 0 notes; 7 changed / 7 evidenced`. A run that wrote nothing has nothing to sweep.
+ 
+ **A non-zero exit is not `DONE`.** A note it lists is removed, and what it said, if it was a
+ residual, goes in `open`; a file it lists without evidence is checked, or goes in `open` as `UNVERIFIED`.
+diff --git a/A/skills/_coding/HANDOFF.md b/M/skills/_coding/HANDOFF.md
+index 3c02820..8d130e4 100644
+--- a/A/skills/_coding/HANDOFF.md
++++ b/M/skills/_coding/HANDOFF.md
+@@ -1,8 +1,8 @@
+ <!-- coding:contract -->
+ # HANDOFF — passing work between coding skills
+ 
+-Every `T1` and `T2` run returns one, whether the next reader is another skill, a
+-person, or a later session. It is the single place the facts live, and it is the
++A run whose work another skill or a later session takes over returns one. A person
++reads the report instead. It is the single place the facts live, and it is the
+ **record, not the report**: what a person reads is a bounded view over it
+ (`_coding/REPORT.md`), never this object rendered field by field.
+ 
+diff --git a/A/skills/_coding/REPORT.md b/M/skills/_coding/REPORT.md
+index e7fe489..74c357f 100644
+--- a/A/skills/_coding/REPORT.md
++++ b/M/skills/_coding/REPORT.md
+@@ -40,17 +40,21 @@ comes.
+ 
+ ## At the end — this order, every time
+ 
+-1. The answer, one line. The status and what changed. A reader who stops
+-   after this line has the result
+-2. The evidence, one line. The sweep (`_coding/CONTRACT.md`), which already
+-   carries the counts: `swept, 0 notes; 7 changed / 7 evidenced`
++1. The answer, one line: what now holds, or what does not yet. A reader who
++   stops after this line has the result
++2. The evidence, one line: what was run and what it showed
+ 3. What is unresolved: one line per residual that needs a human decision.
+    `BLOCKED` and `UNVERIFIED` always. `DEFERRED` and `OUT-OF-SCOPE` are in the
+    handoff and named here only if the reader would act on them today
+ 4. What is next: one line, or nothing if the answer is nothing
+ 
+ A `T1` run with nothing unresolved reports lines 1 and 2; a `T2` adds line 4. A
+-`T0` says it in a sentence or two, no headings: status, sweep, residuals, and before/after and `hit`/`miss` where owed.
++`T0` says it in a sentence or two, no headings.
++
++**This set's own words stay out of it.** Tiers, evidence grades, statuses, residual
++classes, the sweep line and skill names are how skills talk to each other. The
++reader gets their meaning in the language they wrote in: "not run yet", not
++`UNVERIFIED`.
+ 
+ ## Proportion
+ 
+diff --git a/A/skills/_coding/SIZING.md b/M/skills/_coding/SIZING.md
+index 66acb16..cb1e77c 100644
+--- a/A/skills/_coding/SIZING.md
++++ b/M/skills/_coding/SIZING.md
+@@ -13,7 +13,7 @@ Read top to bottom, take the first match.
+ | Tier | All of these hold | What it costs |
+ |---|---|---|
+ | `T0` | One skill obviously owns it · reversible · fewer than three files · acceptance fits in one sentence | Act, report in a sentence or two. **No brief, no handoff** |
+-| `T1` | One skill owns it, but a `T0` condition fails | Settle the brief, then run. Handoff on return |
++| `T1` | One skill owns it, but a `T0` condition fails | Settle the brief, then run. Handoff only when another skill or session takes over |
+ | `T2` | Two or more skills own parts of it, or the work spans phases | Route it: settle the brief once, run the chain, one report covers every stage |
+ 
+ `T0` drops the paperwork. It never drops the evidence grades or the line about
+@@ -36,6 +36,9 @@ Before executing, one of these makes the dialogue mandatory:
+ - A term in the request, the code or the design carries two meanings, or one
+   concept goes by two names, and the host's glossary does not settle it
+ 
++**What the request already allows is its go-ahead.** Asking again for an edit the
++person named leaves the work undone.
++
+ **Reading to find out is not executing.** Never ask what can be looked up: the
+ file, the test, the git history, and the type signature answer more questions
+ than the person can. And never open a dialogue over trivial reversible work.
+diff --git a/A/skills/coding-debug/SKILL.md b/M/skills/coding-debug/SKILL.md
+index fcaf23b..dec56d2 100644
+--- a/A/skills/coding-debug/SKILL.md
++++ b/M/skills/coding-debug/SKILL.md
+@@ -3,97 +3,7 @@ name: coding-debug
+ description: "Load first when something is broken: a bug, an error, a regression, a failing suite, or why is this broken. Reproduce, prove the root cause, fix minimally. Load it before reading or running anything."
+ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/bisect.md, playbooks/reproduce.md
+ 
+-Getting from a symptom to a proved cause, and then to the smallest fix that
+-removes it, with the failing case that proves the diagnosis.
+-
+-## Before starting
+-
+-- **Reproduce it before fixing.** Read what is needed to identify the trigger
+-  and a safe setup first. A bug you cannot trigger cannot be claimed fixed
+-  ([reproduce](playbooks/reproduce.md))
+-- **Write down the symptom precisely**: what was expected, what happened, and
+-  the exact input with its environment and version. "It's broken" is a report, not a symptom
+-- **Establish the baseline.** Does it fail on a clean checkout? On the last
+-  release? A failure that predates the change under suspicion is a different bug
+-- **Here `T0`** is a one-line cause with a one-line fix; a bisect, or anything
+-  spanning modules, is not
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-<!-- deliver:predict -->
+-- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+-  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
+-<!-- /deliver:predict -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §2 mechanism over intent: a cause you cannot
+-  demonstrate at will is a correlation
+-
+-| Situation | How to proceed |
+-|---|---|
+-| It cannot be reproduced yet | [reproduce](playbooks/reproduce.md). Inspect the input and environment; defer the fix, not the investigation |
+-| It worked before and does not now | [bisect](playbooks/bisect.md). Find the commit, then read it |
+-| It reproduces sometimes | Do not chase it by rerunning. Find what differs between runs: order, time, concurrency, leftover state |
+-| You have a hypothesis | Design the observation that would disprove it, and run that. A confirmation-only test confirms anything |
+-| Two changes were made to test one hypothesis | Revert one. Two variables means the next result is uninterpretable |
+-| The stack trace points at library code | The cause is almost always in the argument you passed. Read the call site before the library |
+-| The fix is not obvious after the cause is proved | Hand the shape decision to `coding-plan` rather than improvising in a hot file |
+-| The same failure has been chased twice with no progress | Stop and state what is known, what was ruled out, and what would settle it |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-| The fix is written and about to be run | Predict what the reproduction does now (which assert, what output) before running it. A fix confirmed by a run nobody predicted is a fix nobody can explain |
+-
+-## Always / Never
+-
+-- Always: prove the cause before fixing: the mechanism from input to wrong
+-  output, stated in one sentence and demonstrated
+-- Never: fix a symptom you cannot explain. A change that makes the failure
+-  disappear without a mechanism has moved it, not removed it
+-- Never: change a test to match broken behaviour, delete a failing assertion, or
+-  add a retry to make a flake pass. That deletes the evidence
+-- Never: leave debug instrumentation, added logging, or a loosened timeout in
+-  the diff
+-- Never: leave a comment narrating the fix. What changed is the commit message's
+-  job; a caution the bug taught becomes the regression test, not a comment
+-- Never: expand the fix into nearby improvements. The diff must be small enough
+-  to be obviously about this bug
+-
+-## Verify with
+-
+-The reproduction is the oracle: it failed before, it passes after, and both were
+-observed in the same session (evidence: `executed`). Anything else about the
+-cause is a hypothesis.
+-
+-- **State the blast radius of the cause**: everywhere else this pattern occurs,
+-  and whether data already written is affected. A bug that corrupted data is not
+-  fixed when the code is fixed
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-The mechanism is stated in one sentence, the reproduction that failed now
+-passes, the same cause elsewhere has been searched for, and any damage already
+-done is named.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-explore/SKILL.md b/M/skills/coding-explore/SKILL.md
+index 3a7de99..52ad1ea 100644
+--- a/A/skills/coding-explore/SKILL.md
++++ b/M/skills/coding-explore/SKILL.md
+@@ -3,92 +3,7 @@ name: coding-explore
+ description: "Load before reading code to answer a question: where something lives, who calls it, how a path works, what a change touches, blast radius, structure, history, unfamiliar code. Load it first."
+ allowed-tools: Read, Grep, Glob, Bash
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/blast-radius.md, playbooks/search.md, reference/history.md
+ 
+-For code that already exists, this skill answers where, how and what breaks:
+-it locates a feature, traces a value from entry to storage, maps the blast
+-radius of a proposed change, and reads history for why something is the way it
+-is. It produces understanding, never a diff.
+-
+-## Before starting
+-
+-- **Write the question down as one sentence before searching.** "How does X
+-  work" is not a question; "which code decides whether X is retried" is. An
+-  unbounded exploration returns a tour, and a tour answers nothing
+-- **Decide what would end the search**: the file path, function name, call
+-  chain or commit that will constitute the answer
+-- Here `T0` is one obvious lookup answered in a line; several areas is `T1`:
+-  settle the brief, then order the passes
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §1 honesty over speed: a claim you did not
+-  confirm is a guess, and it is reported as one
+-
+-| Situation | How to proceed |
+-|---|---|
+-| You know a name, symbol, or string | Grep for it first. The cheapest search that could work runs first |
+-| You know only the behaviour | [search](playbooks/search.md): work inward from the entry point the user can see |
+-| The question is "what breaks if I change this" | [blast-radius](playbooks/blast-radius.md) |
+-| The question is "why is it like this" | [history](reference/history.md): `-S` and `-G` search different axes, and `..`/`...` invert between `log` and `diff` |
+-| Three searches returned nothing | The vocabulary is wrong. Find the entry point and read outward instead of guessing more names |
+-| The answer looks obvious after one file | Read the line and report it. Look further only where something in [search](playbooks/search.md) § What hides from grep applies |
+-| Framework or generated code dominates the result | Exclude it by path and search again. Vendored code answers questions about the vendor |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-
+-## Always / Never
+-
+-- Always: report `file:line`, never a paraphrase of where something is
+-- Always: distinguish what was read from what was inferred. "Called from three
+-  places" is a fact; "probably only used by the admin path" is a guess and is
+-  labelled one
+-- Always: state which directories were searched, which were not, and what
+-  a dynamic call or reflection could be hiding. An exploration reported
+-  without its boundary reads as exhaustive, and the next person builds on a gap
+-  they cannot see
+-- Never: edit, format, or "fix while I'm here". This skill is read-only, and
+-  finding something wrong does not authorise changing it: record it in `open` and hand it back
+-- Never: transmit code or findings off the machine without the human's go-ahead
+-  (`refute` included). Read-only is not permission to publish
+-- Never: report a call graph derived from names alone. A name match is a
+-  candidate; a read confirmation is a fact
+-
+-## Verify with
+-
+-An answer is proved by the reader being able to check it: every claim carries a
+-`file:line` a reader can open (evidence: `inspected`), and a claim about
+-runtime behaviour is `executed`: the test, the script, or the program was run.
+-
+-- This skill holds no `Edit`/`Write`, so residuals go in the handoff's `open`
+-  with the `file:line` each concerns, never as a write
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-The one-sentence question has an answer anchored to specific lines, the
+-confidence in it is stated, and the parts of the codebase that were not looked
+-at are named.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-explore/playbooks/blast-radius.md b/M/skills/coding-explore/playbooks/blast-radius.md
+index 47c1315..dadff0a 100644
+--- a/A/skills/coding-explore/playbooks/blast-radius.md
++++ b/M/skills/coding-explore/playbooks/blast-radius.md
+@@ -45,7 +45,9 @@ The run is `PARTIAL` when the question cannot be answered without one of them.
+ ## Producing the estimate
+ 
+ 1. Confirm the change's exact surface: which symbols, files, and formats
+-2. Vertical sweep: enumerate callers, read each to confirm it is real
++2. Vertical sweep: enumerate callers, read each to confirm it is real. Then the
++   callers that never spell the name: grep its stem, its module path, and every
++   `getattr`, `import_module`, registry and config lookup; and scripts, cron and CI
+ 3. Horizontal sweep: find the copies of the pattern
+ 4. Walk the list under § The layers grep cannot reach; mark each present or absent
+ 5. Classify: `contained` (this module only) / `wide` (several modules, one repo)
+diff --git a/A/skills/coding-garden/SKILL.md b/M/skills/coding-garden/SKILL.md
+index d7cb79d..acfd662 100644
+--- a/A/skills/coding-garden/SKILL.md
++++ b/M/skills/coding-garden/SKILL.md
+@@ -3,109 +3,7 @@ name: coding-garden
+ description: "Garden pass on a repo before work starts, or when resuming or inheriting one: tree health, red tests, silent checks, doc drift, stale dependencies, over-implementation. Report-only, routed."
+ allowed-tools: Read, Grep, Glob, Bash
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/checks.md, playbooks/sweep.md
+ 
+-The state of the tree as it stands, read before new work goes on top of it:
+-whether the checks still run and still cover what they claim to, whether the
+-docs still say what the code does, whether the architecture still keeps its
+-declared rules, and what has grown that nothing needs: dead code, duplicates,
+-comments excusing the code, dependencies left behind. It reports and routes.
+-Every finding names the skill that takes it, and finding something wrong never
+-authorises fixing it here. Ownership of adjacent work is defined in
+-`registry/capabilities.yaml`.
+-
+-## Before starting
+-
+-- **Read the host's gate, then run it first**: its result decides the pass. A
+-  step writing in the checkout runs in a copy; one changing state outside it or
+-  fetching from the network runs only on a go-ahead. Unrun, it is reported unchecked
+-- **Record the tree that was read**: the commit, and whether the status was
+-  clean. A finding about uncommitted edits is a finding about someone's work in
+-  progress, and it is reported as that
+-- **Scope by the work about to start**, not by the whole repository. Scope sets
+-  where the pass runs, never its tier: a pass that routes findings is `T1`, and
+-  `T0` is only the gate run, asked for alone. No work named: the area is the tree
+-- **Nothing leaves the machine without a go-ahead.** Asking a package registry
+-  what is current sends the dependency list. Ask before the pass; without a
+-  yes, dependencies go in the brief's `excludes` and the report names them
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §2 mechanism over intent: a finding a command
+-  produced outranks one a reading produced, and a category with no command is
+-  reported as unchecked, never filled in by impression
+-
+-| Situation | How to proceed |
+-|---|---|
+-| Starting a pass | [sweep](playbooks/sweep.md): the order, what blocks the start and what is only recorded, and which skill takes each finding |
+-| Deciding what can check a category mechanically | [checks](playbooks/checks.md): structure first, then a declared rule a tool enforces, then a reading, which proves least |
+-| The gate is red on the untouched tree | Read which check failed. It fails in the area about to change: stop the pass, and that is the report's first line, routed to `coding-debug`. It is absent or cannot run (no script, a tool not installed): stop, routed to `coding-setup`. It fails only elsewhere: record that with its area and run the remaining steps |
+-| A check exists and passes on anything | A silent gate is worse than a missing one. It goes on the blocking list for `coding-setup`, and the pass goes on |
+-| Asked to fix, remove or set something up | Not a pass. Name the owner from [sweep](playbooks/sweep.md) and hand the ask on without running one |
+-| The host has no tool for a category | Report it unchecked, with the kind of tool that would check it. Adopting one adds a dependency, so it goes to `coding-setup` and the human decides |
+-| The same kind of finding was fixed before | Search the history for the earlier fix. A second occurrence is also sent to be closed for good: [sweep](playbooks/sweep.md) § The second sighting says by whom |
+-| A finding rests on judgement: an abstraction nothing needs, prose that reads out of date | `inspected` at best. It goes in as a Question for the human, who decides whether it is work, or it is dropped |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-
+-## Always / Never
+-
+-- Always: one finding, one owner. The routing table in
+-  [sweep](playbooks/sweep.md) names it; a finding with two owners is two findings
+-- Always: give each finding the command that produced it and the output or
+-  `file:line` it rests on, so its owner starts from evidence, not a description
+-- Always: keep what blocks the start apart from what is only recorded. An
+-  outdated dependency is a line on a list; blocking on it is a start that never comes
+-- Always: order the blocking fixes before the new work, one commit each and
+-  never inside its diff. A cleanup inside a feature is unreviewable
+-- Never: edit, install, upgrade, format, or regenerate in the tree. A generator
+-  run to detect drift writes files: run it in a `cp -R` copy outside the
+-  checkout (never a worktree), or report the category unchecked
+-- Never: pass a tool's raw output on as findings. Each line is read, deduplicated
+-  and graded: a thousand warnings of one kind are one finding about the threshold
+-- Never: run a host command that changes state outside the checkout (a
+-  database, a service, an account) without a go-ahead for this pass
+-
+-## Verify with
+-
+-A finding is proved by its owner being able to reproduce it: each carries the
+-command that produced it (evidence: `executed`) or the `file:line` it was read
+-at (`inspected`, with why nothing could be run).
+-
+-- Findings travel in `done` with list, owner and evidence, never as `BLOCKED`,
+-  and `next` is none; `open` holds residuals at the `file:line` each concerns
+-- **`DONE` here**: the gate's state is known, every category in scope was run or
+-  is a finding saying why it could not be, and every finding has one owner. A
+-  pass stopped at the gate is `PARTIAL`, each step not run `DEFERRED` until the gate runs green
+-- Writing nothing, the sweep reads `0 changed / 0 evidenced`, and `git status`
+-  and a hash of `git diff` read back after the pass match those taken before it
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-The gate's state on the untouched tree is known, each category in scope has
+-been run or reported unchecked with its reason, and every finding sits on one
+-of two lists, blocks the start or recorded, with the skill that takes it.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-implement/SKILL.md b/M/skills/coding-implement/SKILL.md
+index eebf317..672aebe 100644
+--- a/A/skills/coding-implement/SKILL.md
++++ b/M/skills/coding-implement/SKILL.md
+@@ -3,102 +3,7 @@ name: coding-implement
+ description: "Load before writing any code: a feature, an endpoint, a screen, business logic, a CLI, an integration, a dependency upgrade, performance work. Load it first, before reading or running anything."
+ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/boundaries.md, playbooks/screens.md, playbooks/traps.md
+ 
+-Turning a settled shape into code that runs: new behaviour, changed behaviour,
+-and the wiring between them, with checks that prove the change. Ownership of
+-adjacent work is defined in `registry/capabilities.yaml`.
+-
+-## Before starting
+-
+-- **Find where this is already done.** One precedent in the codebase outranks
+-  any general best practice. Follow its shape, including choices you would have
+-  made differently. **The exception is a precedent that is unsafe or wrong**:
+-  an injection, a missing authorisation check, a swallowed error, a race. Copy
+-  the shape, fix the flaw in the copy, and report that the original carries it
+-  (`_coding/VALUES.md` §4)
+-- **A defect in code that already ran is `coding-debug`'s**, even when the cause
+-  looks obvious (`registry/capabilities.yaml`). In code this run is writing, a
+-  defect whose cause does not fit in one sentence is a stop too. Hand it to
+-  `coding-debug` with the reproduction: implementing against a guessed cause
+-  produces a second bug on top of the first
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-<!-- deliver:predict -->
+-- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+-  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
+-<!-- /deliver:predict -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §4, the existing shape over the better shape,
+-  with its carve-out: a precedent that is unsafe or wrong is not copied
+-
+-| Situation | How to proceed |
+-|---|---|
+-| No precedent anywhere | Get the thinnest end-to-end path running first, then widen |
+-| The change spans more than about three files | Split it into steps that each leave the tree green |
+-| The code meets something you do not control: network, filesystem, another service, user input | [boundaries](playbooks/boundaries.md) |
+-| The change draws something a person sees: a screen, a component, a chart, an email | [screens](playbooks/screens.md) |
+-| Tempted to add a dependency | Check the standard library and current dependencies first. Weigh install, upgrade, audit, and supply chain against the lines saved |
+-| Nothing runs end to end yet, progress feels fast and unverifiable, or a diff is about to be handed off | [traps](playbooks/traps.md) |
+-| The change would also tidy something nearby | Do not. Behaviour change and cleanup in one diff is unreviewable. Mark it and hand it to `coding-refactor` |
+-| A test fails and the quickest fix is to change the test | Establish which is wrong first. Changing the test to match the code deletes the only evidence you had |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-| About to run it for the first time | Predict the observable: the status code, the value written, the line logged. Where the prediction cannot be written, the spec has a hole, and it is cheaper to find it here |
+-
+-## Always / Never
+-
+-- Always: get permission first for anything irreversible, anything that leaves
+-  the machine (push, deploy, send, publish), and anything touching secrets or
+-  credentials
+-- Always: match the surrounding naming, error handling, and level of abstraction
+-- Always: build the means of checking the change alongside the change. A change
+-  with no way to run it gets split into one that can be run
+-- Always: handle the failure routes you decided to handle, and leave the ones
+-  you decided not to as a deliberate, stated choice
+-- Never: guard against states that cannot occur. Trust internal callers and
+-  framework guarantees; validation belongs where data actually arrives from
+-  outside (a user, a network, another system)
+-- Never: swallow an exception, silence a warning, widen a type to `any`, or pass
+-  `--no-verify` to make a failure disappear. The failure is the information
+-- Never: leave commented-out code, a stray debug print, or a `TODO`, `FIXME` or
+-  `#TODO(agent):` note. What is unfinished is a residual in `open`
+-- Never: write a comment, except a cited outside constraint, a directive a tool reads, a
+-  licence or provenance header, or a test's oracle identifier. What it would say becomes
+-  a name, a type, a test or a lint rule, and what it would excuse is fixed (`_coding/CONTRACT.md`)
+-
+-## Verify with
+-
+-Confirm by running it: the test, the build, the request, the program (evidence:
+-`executed`). Reading the diff back is `inspected` and supports completion only
+-where nothing can be run, with the reason stated.
+-
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-Every acceptance criterion is met, the change has been observed working rather
+-than reasoned about, and the sweep balances.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-plan/SKILL.md b/M/skills/coding-plan/SKILL.md
+index 7bab991..b957b99 100644
+--- a/A/skills/coding-plan/SKILL.md
++++ b/M/skills/coding-plan/SKILL.md
+@@ -3,108 +3,7 @@ name: coding-plan
+ description: "Load before code exists to decide its shape or weigh up designs: interfaces and signatures, the data model, error and state design, build order, the trade-off between options. Load it first."
+ allowed-tools: Read, Grep, Glob, Bash, Write
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/interfaces.md, playbooks/options.md, playbooks/sequencing.md, playbooks/states.md
+ 
+-Choosing what shape the code takes before any is written: the interfaces
+-and their contracts, the model for state and data, which failures are
+-represented and which are not, what gets built in what order, and which of
+-several viable approaches to take and why. It produces a decision with its
+-reasoning, and at most a written plan. It does not implement.
+-
+-## Before starting
+-
+-- **A plan is only worth writing when the shape is not uniquely determined.**
+-  If one obvious approach exists and the acceptance fits in a sentence, this
+-  skill is overhead: hand straight to `coding-implement`
+-- **Read the neighbours first.** How this codebase already models similar things
+-  outranks how it should be modelled. Planning without reading produces a design
+-  the codebase rejects
+-- **Name the constraints that are actually fixed**: existing data, a deployed
+-  client, a deadline, a dependency that cannot change. A plan that ignores one
+-  of these is fiction
+-- **Open the dialogue on what reading leaves undetermined**: the shape, the
+-  acceptance, a fixed constraint (`_coding/SIZING.md`). With none, plan without asking
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §3 subtraction over addition: the option
+-  that removes something beats the one that adds a flag to guard it
+-
+-| Situation | How to proceed |
+-|---|---|
+-| The codebase already solves something similar | Follow that shape. A second idiom costs every future reader, forever |
+-| Two or more approaches are viable | [options](playbooks/options.md): name them, price them, recommend one |
+-| The design centres on an interface others will call | [interfaces](playbooks/interfaces.md) |
+-| The design moves between states and the order of steps matters (a flow, a protocol, a lease) | [states](playbooks/states.md): model it, check every reachable state against its rules, chart the shortest path to each break |
+-| It touches persisted data or a public format | Plan the migration and the rollback before the feature. Data outlives code |
+-| The work is large or has an unclear middle | [sequencing](playbooks/sequencing.md): get a thin end-to-end path first |
+-| A requirement is ambiguous | Ask. One question now is cheaper than a plan built on a guess |
+-| You are tempted to design for a future caller | There is one caller. Design for it; add the seam when the second arrives |
+-| The plan is growing past a page | It is two pieces of work. Split it and say where the seam is |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-
+-## Always / Never
+-
+-- Always: state what the plan excludes as explicitly as what it includes
+-- Always: give each option a cost in the terms that matter here: files touched,
+-  reversibility, who has to know about it, what it forecloses
+-- Always: name the one assumption that, if wrong, invalidates the plan, and say
+-  how to check it cheaply before building
+-- Always: make a recommendation. A survey of options with no recommendation
+-  hands the work back rather than doing it
+-- Never: write implementation code. A signature or a schema sketch is the plan;
+-  a working function is `coding-implement`'s
+-- Never: plan around a fact that could have been looked up. Read the file
+-- Never: copy into the plan what the code already says. Cite it by `file:line`;
+-  the plan holds only what no code says yet: the decision, its reason, the
+-  options rejected
+-
+-## Verify with
+-
+-A plan is checked against the code it will live in, not against itself: every
+-claim about existing behaviour is anchored to `file:line` (evidence:
+-`inspected`), and any load-bearing assumption is proved by running something
+-(evidence: `executed`) or is declared unproved.
+-
+-- This skill holds `Write` but not `Edit`, so a residual inside an existing file
+-  goes in the handoff's `open` only, never as an in-place edit or a note in the plan
+-- **The report carries what is next at every tier, not only `T2`**: the first
+-  buildable step. The plan goes where the repo keeps design docs; with none,
+-  ask (default `docs/plans/<slug>.md`)
+-- **The plan names its own falsification.** "This is wrong if X" is what makes
+-  a plan checkable rather than persuasive
+-- **The plan is scaffolding and says so**: each step names what is deleted from
+-  it once built, and the file is deleted when the last step lands. The decision
+-  and its reason move into the commit that builds it; the shape is the code's,
+-  because the codebase is the only documentation (`_coding/CONTRACT.md`)
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-One approach is chosen, its cost and what it forecloses are stated, the
+-rejected options and the reason are recorded, the exclusions are explicit, and
+-the first buildable step is small enough to start immediately.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-plan-review/SKILL.md b/M/skills/coding-plan-review/SKILL.md
+index fd36fb6..9ec4510 100644
+--- a/A/skills/coding-plan-review/SKILL.md
++++ b/M/skills/coding-plan-review/SKILL.md
+@@ -3,105 +3,7 @@ name: coding-plan-review
+ description: "Reviewing an implementation plan (a preflight): visualise every view as a diagram — dependencies, data flow, sequence, failure paths — and hunt each design flaw to zero. Use on a written plan."
+ allowed-tools: Read, Grep, Glob, Bash, Write
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/hunt.md, playbooks/sheet.md, playbooks/views.md
+ 
+-Making all of a written plan visible and attacking what the drawings show.
+-Every view the plan implies is drawn from its own words and from the code it
+-lands in. Then each view, and each seam between two views, is hunted for the
+-design flaw it exposes, before a line is built. It produces the drawn plan and its flaws in
+-order of consequence. It does not decide the shape, revise the plan, or implement.
+-
+-## Before starting
+-
+-- **There is a written plan, or there is nothing to draw.** One that lives only
+-  in a conversation is written down first and confirmed; none at all is
+-  `coding-plan`'s. A drawing of a remembered plan is a drawing of a guess
+-- **Agree the rules before the first drawing**: what must always hold, in the
+-  reader's sentences (never charged twice, no row lost on rollback). A flaw is a
+-  rule broken; a hunt with no rules finds only taste
+-- **Open the code the plan lands in.** A box that claims to exist carries the
+-  `file:line` that was read; a box to be built is marked new
+-- **A sheet is never `T0`.** The one `T0` here is a plan of a single step,
+-  answered in a line: there is nothing to draw
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §2 mechanism over intent: a plan that means
+-  to handle a failure and draws no path for it has not handled it
+-
+-| Situation | How to proceed |
+-|---|---|
+-| Starting a preflight of any size | [views](playbooks/views.md): which views this plan owes and the form of each. Every owed view is drawn before any is attacked |
+-| The views are drawn | [hunt](playbooks/hunt.md): the premise, one attack per view, then the seams no single view shows |
+-| Writing up what was drawn | [sheet](playbooks/sheet.md): one self-contained page a person can open, with every view as a drawing and the flaws flagged on the drawings and ranked in a register. Counts are counted from the finished page, never carried over from memory |
+-| The plan does not say what a view needs | Mark it `?` on the drawing and report the gap. Never fill it with what you would build. Two implementers would fill it differently, and that is the flaw |
+-| Two views disagree about the same thing | The finding is at the seam. Show both sides; do not pick one |
+-| Two or more things change independently and a rule must hold in every order | Draw the chart from the plan. A plan carrying no exhaustive check of those orders has a flaw by that fact; the check itself is state design, `coding-plan`'s |
+-| A flaw rests on how existing code behaves | Run the smallest probe, in a scratch directory outside the repo. Not run, it is `Likely` at best |
+-| The fix is obvious | State the smallest change to the plan that removes the flaw, and stop. The judge is never the author |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-| Nothing breaks | Say so plainly, with what was drawn and attacked. No flaws is a valid result; a padded list is not |
+-
+-## Always / Never
+-
+-- Always: draw every owed view before attacking any. The flaw is usually in
+-  the view nobody thought was needed
+-- Always: derive every mark from a plan line or a `file:line` that was opened
+-- Always: give each flaw of rank 1–3 the rule it breaks and the shortest path to
+-  the break, numbered on the drawing; a lower rank points at the mark it is about
+-- Always: label drawings in the reader's words, identifiers in the legend
+-- Never: edit the plan, or write code. This skill draws and reports
+-- Never: report a different design that is not broken. Taste is not a flaw
+-- Never: transmit the plan or its flaws off the machine without the human's
+-  go-ahead for this run, `refute` included
+-
+-## Verify with
+-
+-Every mark on a drawing is anchored to the plan's own line, or to a
+-`file:line` that was opened (evidence: `inspected`). A flaw that rests on
+-what existing code does is proved by a probe that was run (evidence:
+-`executed`) or says it was not.
+-
+-- This skill holds `Write` but not `Edit`: the sheet is a new file in the plan's
+-  own directory, named after it (a plan in no file: ask, default
+-  `docs/plans/<slug>.preflight.html`); a residual inside an existing file goes
+-  in the handoff's `open`
+-- **`DONE` here**: every owed view drawn and every view and seam attacked. A view
+-  left undrawn or unattacked is `PARTIAL`, and is listed as `DEFERRED`
+-- **State the coverage**: the views drawn, the views not owed and why, the
+-  rules checked, and what a plan cannot show (load, production data, the
+-  deployed client)
+-- **The sheet is a snapshot of one plan, never kept current.** A revised plan is
+-  redrawn; a built one takes its sheet down with it (`_coding/CONTRACT.md`)
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-Every owed view is drawn from the plan and the code. Every view and every seam
+-has been attacked, each flaw names the rule it breaks and the shortest path to
+-the break, the flaws are ordered by consequence, and the report says plainly
+-what the plan left undrawable.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-refactor/SKILL.md b/M/skills/coding-refactor/SKILL.md
+index 98e6d27..04d0301 100644
+--- a/A/skills/coding-refactor/SKILL.md
++++ b/M/skills/coding-refactor/SKILL.md
+@@ -3,101 +3,7 @@ name: coding-refactor
+ description: "Load before any refactor, behaviour identical: extract and extraction, rename, duplication, dead code, module boundaries, mechanical migration, code hard to work with. Load it first, before editing."
+ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/moves.md, playbooks/safety-net.md
+ 
+-Changing how code is organised without changing what it does: extracting,
+-inlining, renaming, deduplicating, deleting the unused, moving things to where
+-they belong, and applying one mechanical substitution across a codebase.
+-Observable behaviour before and after must be identical, including error
+-messages, ordering, and timing that anything depends on.
+-
+-## Before starting
+-
+-- **Name the specific difficulty this removes.** "Cleaner" is not a goal;
+-  "this function is edited on every feature and nobody can tell which branch
+-  applies" is. A refactor with no named difficulty is churn with a merge conflict
+-- **Find the safety net before touching anything.** Which tests cover this? Run
+-  them and confirm green *now*. If nothing covers it, that is the first piece of
+-  work, not an afterthought ([safety-net](playbooks/safety-net.md))
+-- **Confirm the code is correct.** Refactoring around a bug bakes it in and
+-  hides where it lives. A defect found first goes to `coding-debug`
+-- **Here `T0`** is a local rename; a module split is not
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-<!-- deliver:predict -->
+-- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+-  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
+-<!-- /deliver:predict -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §4 the existing shape over the better shape:
+-  two idioms cost every future reader more than one mediocre idiom
+-
+-| Situation | How to proceed |
+-|---|---|
+-| Choosing what move to make | [moves](playbooks/moves.md). Pick the smallest one that removes the named difficulty |
+-| Nothing covers the code | [safety-net](playbooks/safety-net.md). Characterise current behaviour first, then refactor |
+-| A behaviour change is also wanted | Refactor first, verify, commit. Then change behaviour separately. Never in one diff |
+-| The refactor keeps growing | Stop at the next green point where every caller is wholly on the old structure or the new ([moves](playbooks/moves.md) § Sequencing a larger restructuring), commit, and record the rest as `DEFERRED`. A caller left half-moved is worse than either end state |
+-| Duplication found in three places | Check whether they are the same thing or three things that currently look alike. Wrong abstraction costs more than duplication |
+-| Code appears unused | Prove it: grep, dynamic dispatch check, then history. Then delete it. Do not comment it out |
+-| The tests break during the refactor | Distinguish changed behaviour from broken imports or names. Revert behaviour changes; update only mechanical test references for the latter |
+-| Someone else is working in these files | Coordinate or defer. A large refactor across an active branch is a merge conflict with a delay on it |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-| About to run the safety net | Predict that it stays green and that nothing else moves. A refactor whose honest prediction includes a changed output is not a refactor |
+-
+-## Always / Never
+-
+-- Always: take one move at a time, running the tests after each
+-- Always: keep the tree green at every commit
+-- Always: leave no comment in the code a move touches, and add none. A what
+-  becomes the block's name: extract, rename, delete. A caution becomes a test
+-  that fails when it is ignored; a type or lint rule narrowing what callers may
+-  pass is `coding-implement`'s. An excuse is deleted, and the workaround under it
+-  marked `OUT-OF-SCOPE`. A cited outside constraint, like all `_coding/CONTRACT.md` never trims, is left alone
+-- Always: get permission before anything irreversible, anything that leaves the
+-  machine, and anything touching secrets or credentials
+-- Never: change behaviour. Not the return value in an edge case, not an error
+-  message, not the log format, not the iteration order, not the exception type.
+-  If any of those must change, this is `coding-implement`'s work
+-- Never: introduce an abstraction for a second caller that does not exist
+-
+-## Verify with
+-
+-Behaviour preservation is proved by the same tests passing before and after,
+-run in the same session (evidence: `executed`). Where nothing can be run and a
+-mechanical transformation is uniform, a diff review is `inspected` evidence and
+-the entry says why nothing could be run.
+-
+-- **Report what shrank.** Lines removed, branches removed, call sites
+-  consolidated, dependencies dropped. A refactor that only moves code around and
+-  removes nothing should say so, and justify itself on the named difficulty alone
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-The named difficulty is gone. The same cases and assertions pass, the diff contains
+-no behaviour change, and every commit in the sequence is independently green.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-refactor/playbooks/moves.md b/M/skills/coding-refactor/playbooks/moves.md
+index 2447f79..ccb20ce 100644
+--- a/A/skills/coding-refactor/playbooks/moves.md
++++ b/M/skills/coding-refactor/playbooks/moves.md
+@@ -65,6 +65,17 @@ for versions no longer running.
+ - Rename with the tool, not by hand. A regex rename catches a substring in an
+   unrelated identifier, and the resulting bug looks nothing like a rename
+ 
++## Moving code out of a module
++
++The old path is an interface: importers, `patch("old.path.NAME")`, a value assigned
++from outside (`old.TAX = ...`), a logger or a pickled class named after the module.
++
++- Re-export every public name from the old module, including those no test imports
++- Leave a value others assign to where they assign it, and pass it in at the call.
++  Read through a re-exported copy, the assignment has no effect and nothing fails
++- Keep the logger's name, and `__module__` where instances are pickled
++- Remove the old path only when the request says callers move too
++
+ ## Sequencing a larger restructuring
+ 
+ 1. Add the new structure alongside the old one; nothing uses it
+diff --git a/A/skills/coding-review/SKILL.md b/M/skills/coding-review/SKILL.md
+index 404f000..f20f7e7 100644
+--- a/A/skills/coding-review/SKILL.md
++++ b/M/skills/coding-review/SKILL.md
+@@ -3,99 +3,7 @@ name: coding-review
+ description: "Load before judging any change, a security question included: review of a diff for defects, correctness, boundaries, security, more code than the problem needs. Report-only. Load it first."
+ allowed-tools: Read, Grep, Glob, Bash
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/passes.md, playbooks/severity.md, playbooks/visualise.md, reference/diagram-forms.md, reference/diff-scoping.md, reference/machine-authored.md
+ 
+-Judging a change that already exists: whether it is correct, handles what it
+-meets, is more than the problem needed, and would make sense to a reader six
+-months from now. This skill reports; it does not edit, and finding something
+-wrong does not change that.
+-
+-## Before starting
+-
+-- **Get all of the actual diff, not a description of it.** Every
+-  command here succeeds on a partial change set and prints no warning, so an
+-  incomplete review looks exactly like a clean one
+-  ([diff-scoping](reference/diff-scoping.md)). Reviewing a summary reviews the
+-  summary
+-- **Understand what the change is trying to do** before judging how. A review
+-  that misreads the intent produces findings that are confident and wrong, and
+-  costs the author more than no review
+-- **Read enough of the surrounding code** to know whether this fits. Half of
+-  what matters in a diff is invisible inside the diff (the caller it breaks, the
+-  copy of this pattern elsewhere, the convention it departs from)
+-- **Here `T0`** is a three-line diff answered in a line, not a report with headings
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §4 the existing shape: a departure from
+-  the codebase's idiom is a finding, and a departure from yours is not
+-
+-| Situation | How to proceed |
+-|---|---|
+-| Starting a review of any size | [passes](playbooks/passes.md). The passes are the coverage owed: shape first, then correctness, then the rest |
+-| Deciding whether a finding is worth reporting | [severity](playbooks/severity.md) |
+-| A finding spans places, an order, a disagreement, or a region | [visualise](playbooks/visualise.md), ASCII by default. The drawing carries the finding's certainty label (Confirmed / Likely / Question), never a better one. A reader who has to reassemble a finding will skim it |
+-| It is style the codebase does not enforce, or just not how you would have written it | Drop it. Only a difference that is a defect, a risk, or a real cost is a finding. Taste presented as a defect is how reviews get ignored. A comment that restates the line under it is not taste. It is the code failing to say what it does, and it costs every later reader. Nor is a workaround, excuse, or caution left as a comment: the next agent to open the file copies it. The finding names the type, test, or lint rule that should carry it |
+-| An agent wrote the diff, this session included | [machine-authored](reference/machine-authored.md). Fluent code fails at the level of fact: a symbol that does not exist, a value nobody derived |
+-| The diff looks empty, or smaller than the work described | [diff-scoping](reference/diff-scoping.md). Untracked files appear in no diff, and a repo with no commits has no `HEAD` to diff against |
+-| Something looks wrong but you are not sure | Say so, with the specific input that worries you. An honest uncertainty beats a confident guess in both directions. If it would be expensive to get wrong and the human agrees to the finding and its code leaving the machine, [refute](refute.py) puts it to the engines that did not make it, asked to break it. See its `--help`; read each verdict |
+-| The diff is large and structural, or mixes a refactor with a behaviour change | Say that first. Line-level findings are wasted on both sides while the shape is wrong, and a behaviour change is unreviewable inside refactor noise |
+-| A finding is worth guarding permanently | Say what the test would assert. That is `coding-test`'s work, not a suggestion to write it here |
+-
+-## Always / Never
+-
+-- Always: anchor to `file:line`
+-- Always: put the most severe finding first, order the rest by consequence,
+-  and say plainly when there are none
+-- Always: verify each finding against the code before reporting it. Re-read the
+-  surrounding lines; most false findings come from reading a hunk in isolation
+-- Never: pad. A list of twelve findings where two matter buries the two
+-- Never: report a defect you cannot show failing. Without a failure scenario
+-  it ships as a `Question` or a clarity note ([severity](playbooks/severity.md)),
+-  never wearing a defect's label
+-- Never: transmit the diff or the findings off the machine without the human's
+-  go-ahead for this run (`refute` included)
+-
+-## Verify with
+-
+-Every finding is checked against the source before it is reported (evidence:
+-`inspected`), and a finding claiming runtime behaviour is stronger when the case
+-was actually run (evidence: `executed`).
+-
+-- This skill holds no `Edit`/`Write`: every residual goes in the handoff's `open`
+-  with its own class and the `file:line` it concerns, never as a write. A problem outside this change is `OUT-OF-SCOPE`
+-- **`DONE` here**: every pass ran over the whole diff. Stopped early under
+-  [passes](playbooks/passes.md) § Order and stopping, it is `PARTIAL`, passes not run `DEFERRED`
+-- **State the coverage**: which files were read, which passes ran, and what a
+-  diff cannot show (production data, the deployed client, the unwritten rule)
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-Every pass has run over the whole diff, each surviving finding carries a
+-concrete failure and a location, the findings are ordered by consequence, and
+-the review says plainly what it could not check.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-setup/SKILL.md b/M/skills/coding-setup/SKILL.md
+index f233025..2ec32c2 100644
+--- a/A/skills/coding-setup/SKILL.md
++++ b/M/skills/coding-setup/SKILL.md
+@@ -3,111 +3,7 @@ name: coding-setup
+ description: "Making a repo agent-ready: AGENTS.md, feature map, verify script, CI gates that block merges or check nothing, CODEOWNERS, PR template (pull request template), branch protection, required checks."
+ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/audit.md, playbooks/lay.md, reference/suite-cost.md, reference/templates.md
+ 
+-The ground a host project gives an agent before any task: what it may touch,
+-where a feature's code and tests are, the one command that says a change is
+-good, and the gates that stop a wrong one. Five layers: design an agent can
+-follow, mechanical checks, written rules, self-verification, human review by
+-risk. Three moves: audit each layer by running it, lay what is missing,
+-prove the gate by breaking the tree. Ownership of adjacent work is defined
+-in `registry/capabilities.yaml`.
+-
+-## Before starting
+-
+-- **Audit first**: every layer for a setup, only the layer touched for one
+-  file. The host already has commands, rules and owners, and setup writes only
+-  what is missing: a second lint config is worse than the gap it filled
+-- **Three files come before the rest**: `AGENTS.md`, `docs/feature-map.md`,
+-  `scripts/verify.sh`. Everything laid later calls or cites one of them
+-- **The prediction here is the gate going red**: before each planted break, name
+-  the check that will fail on it. A gate only ever seen green has proved nothing
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-<!-- deliver:predict -->
+-- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+-  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
+-<!-- /deliver:predict -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §2 mechanism over intent: a rule a command
+-  could enforce becomes that command, and the sentence is deleted
+-
+-| Situation | How to proceed |
+-|---|---|
+-| Asked to make a repository agent-ready, or what it lacks | [audit](playbooks/audit.md): each layer graded by something that was run. The gap table is the report; nothing is written |
+-| A layer is missing a piece | [lay](playbooks/lay.md): the order, what each file holds, and the proof that the gate stops a wrong change |
+-| About to write one of the files | [templates](reference/templates.md): a starting shape for each. Every line is replaced by what this host does, or deleted |
+-| The file already exists | Merge into it and keep its rules; never replace it. Where it and the code disagree, that is a question for the human |
+-| The verify script is red on the untouched tree | Stop laying on top of it. The failing check is the audit's first finding, and repairing the product is not this run's work |
+-| The suite is too slow to run after every change, or a test is proposed as redundant | [suite-cost](reference/suite-cost.md): a budget the run reports against, the cheapest move first, and a test retired only on evidence a person agrees to |
+-| The host has no command for a check (no types, no linter, no tests) | The verify script runs what exists and prints what it does not cover. Adopting a tool adds a dependency: the human's call |
+-| The host's rules allow comments in code, or say nothing | The ban goes into `AGENTS.md`, and into the gate where the host's linter can hold it and the untouched tree passes it ([lay](playbooks/lay.md) § The safety rules every host gets). No script, workflow or config this run writes carries one. Comments already in product code are `coding-refactor`'s |
+-| A rule no command can check | It stays in `AGENTS.md`, under the heading that says it is discipline. Never dressed as enforced |
+-| A setting on the forge: branch protection, required checks, a merge queue | Ask first, every time, with the exact setting written out. It changes who can merge, and it is not in the tree to be reviewed |
+-| CODEOWNERS needs names | Propose them from history; the human confirms each one. A guessed owner is a gate that asks the wrong person |
+-| The design itself blocks an agent (a cycle, no boundaries, one module doing everything) | Name it with its path and stop: `OUT-OF-SCOPE`. `registry/capabilities.yaml` says whose |
+-| Asked for the outer loop: alerts into issues, unattended pull requests, a wider automation range | The phase table in [audit](playbooks/audit.md): each phase is entered on a measure of the one before, never on a date |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-
+-## Always / Never
+-
+-- Always: make CI call `scripts/verify.sh`, never restate it. Two lists of
+-  checks drift, and an agent passes the one CI does not run
+-- Always: take every command, path and rule from the host (its manifest, its
+-  CI, its history). A template line that survives unedited is a claim nobody made
+-- Always: make a failing check say which check failed and where its output is.
+-  An agent repairs what it can read
+-- Always: put the gate's own files under an owner: the rules, the verify
+-  script, the workflows, CODEOWNERS. Unowned, an agent can loosen its own gate
+-- Always: keep `AGENTS.md` to what changes an agent's next action, and point at
+-  code where a description would be a second copy that goes stale
+-- Never: weaken a check to get the gate green (a skipped test, a disabled
+-  rule, a lowered threshold). A red gate on first run is a finding, reported
+-- Never: restructure product code or write its tests in a setup run
+-- Never: run a host command that changes state outside the checkout (a
+-  database, a service, an account) before reading it and getting a go-ahead
+-- Never: leave a planted break in the tree, or plant one in a file that has
+-  uncommitted changes. Each is restored before the next, and the status ends
+-  as it was before the first
+-- Never: write a secret into a rule, a script or a workflow, or tell an agent
+-  where one is kept
+-
+-## Verify with
+-
+-`scripts/verify.sh` exits zero on the untouched tree, with `--full` too, and for each check it wraps one planted
+-break made it exit non-zero naming that check (evidence: `executed`), the status afterwards as it was before.
+-Every path in the feature map and `REVIEW.md` exists and every command in `AGENTS.md` was run as written.
+-
+-- **A workflow no pull request has run, and a forge setting not read back, are
+-  `inspected`**. Each says why, and is `UNVERIFIED` until one is
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-Every layer in the brief has its files, the gate has been seen both green and
+-red, nothing existing was overwritten, and the report names each gap left open
+-and each setting waiting on the human.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-setup/reference/templates.md b/M/skills/coding-setup/reference/templates.md
+index 3c80ff4..219dd5d 100644
+--- a/A/skills/coding-setup/reference/templates.md
++++ b/M/skills/coding-setup/reference/templates.md
+@@ -63,7 +63,8 @@ fi
+ cat .verify/scope.log
+ 
+ notes='\b(TODO|FIXME|XXX|HACK)\b'
+-hedges='\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|temporary|temporarily)\b|たぶん|おそらく|とりあえず|一旦|暫定|後で|様子見|念のため'
++hedges='\b(probably|maybe|perhaps|hopefully|should work|for now|fix later|just in case|temporary (fix|hack|workaround|solution|measure|patch)|temporarily (disabled?|skip(ped)?|bypass(ed)?|ignored?|commented))\b'
++hedges+='|たぶん|おそらく|とりあえず|暫定|様子見|念のため|一旦(これ|この|仮|無視|無効|保留|スキップ)|(後|あと)で(直|対応|修正|実装|追加|削除|消|やる|考え)'
+ comment='^[[:space:]]*(#|//|/\*|\*|--|<!--|;)|[[:space:]](#|//)[[:space:]]'
+ pages='\.(md|mdx|rst|adoc)$'
+ index='^((README|AGENTS|CLAUDE|REVIEW)\.md|docs/feature-map\.md|docs/plans/.*|\.github/.*|\.agents/.*|LICENSE.*)$'
+diff --git a/A/skills/coding-ship/SKILL.md b/M/skills/coding-ship/SKILL.md
+index f83bfa4..0439685 100644
+--- a/A/skills/coding-ship/SKILL.md
++++ b/M/skills/coding-ship/SKILL.md
+@@ -3,96 +3,7 @@ name: coding-ship
+ description: "Load before any commit, rebase, squash or PR: commit granularity, history shape, merge order, splitting an oversized pull request, PR text, changelog, release notes. Load it first, before git runs."
+ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/commits.md, playbooks/pr.md, reference/recovery.md
+ 
+-The shape of the change as other people receive it: how it is divided into
+-commits, what those commits say, the order things merge in, and what the PR
+-or release notes tell a reader; the commits are the changelog, and a file only where the host already keeps one. It moves code between commits and
+-branches; it does not fix code to make a commit tidy.
+-
+-## Before starting
+-
+-- **Confirm the work is actually done**, from the incoming handoff. With none,
+-  scan the diff for residual notes and hedges and run the full suite: the required CI check, or
+-  `verify.sh --full` where there is none. Tests green, sweep
+-  balanced, no `UNVERIFIED` residual. Shipping is not the place to discover an unrun file
+-- **Read the repository's existing convention**: `git log --oneline -30`, the
+-  most recent merged PRs, `CONTRIBUTING`, and any commit template. Follow it,
+-  including where you would have chosen differently
+-- **Read the whole diff yourself**, hunk by hunk, before writing anything about
+-  it. Almost every stray debug line and unintended file is caught here
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §4 the existing shape over the better shape:
+-  the repo's convention wins over the one you would have picked
+-
+-| Situation | How to proceed |
+-|---|---|
+-| Deciding how to divide the work | [commits](playbooks/commits.md): one reason to change per commit |
+-| The change is large or mixed | [commits](playbooks/commits.md) § Splitting an oversized change. A refactor and a behaviour change never share a commit |
+-| Writing the PR or the release notes | [pr](playbooks/pr.md) |
+-| A commit does not build or test green on its own | It is not a commit. Reorder or squash until each one stands alone |
+-| The diff contains something you did not intend | Remove it before anything else. Do not explain it in the description |
+-| Tempted to rewrite pushed history, or to run any command that discards state | [recovery](reference/recovery.md). Ask first, and make the state recoverable before it: a commit on a scratch branch, or `git stash -u` restored with `git stash pop --index` (a plain `pop` drops the staging of tracked edits). Never `git add -A` over a curated index. Committed work is almost always recoverable; uncommitted work usually is not |
+-| A generated file is in the diff | Separate commit, and say why it changed |
+-| A lockfile is in the diff | Same commit as the manifest change that caused it. Split apart, neither commit installs cleanly, and "every commit builds" is already broken |
+-| The branch conflicts with the base | Rebase or merge per the repo's convention, then re-run the tests. A clean merge is not a passing build |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-
+-## Always / Never
+-
+-- Always: get permission before anything that leaves the machine (push,
+-  force-push, opening or merging a PR, tagging, publishing, deploying). Being
+-  asked to "finish the work" is not permission to push it
+-- Always: state in the message why, not what. The diff already says what
+-- Always: check the diff for secrets, credentials, tokens, `.env` files, internal
+-  hostnames, and personal data before any push. **A secret pushed is a secret
+-  rotated**, not a secret removed
+-- Never: `--no-verify`, or disable a hook, or skip CI to get something landed.
+-  The hook is the mechanism; bypassing it is deciding it does not apply
+-- Never: fix code here. A defect found while shipping goes back to
+-  `coding-debug` or `coding-implement`, and shipping waits
+-- Never: write a message describing intent the diff does not contain
+-- Never: include session URLs, agent metadata, or tool attribution in commit
+-  messages, PR bodies, or docs
+-
+-## Verify with
+-
+-The history is proved by running against it: each commit checked out builds and
+-passes (evidence: `executed`), and the diff was read hunk by hunk (evidence:
+-`inspected`, with the reason where nothing could be run).
+-
+-- **State what a reviewer needs to know that the diff does not show**: the
+-  migration ordering, the flag that must be set, the deploy that must go first
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-Every commit stands alone and is green, the messages say why, the description
+-tells a reviewer what they cannot see in the diff, nothing left the machine
+-without permission, and the residuals are visible to whoever picks this up next.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-test/SKILL.md b/M/skills/coding-test/SKILL.md
+index 6199651..eacec50 100644
+--- a/A/skills/coding-test/SKILL.md
++++ b/M/skills/coding-test/SKILL.md
+@@ -3,109 +3,7 @@ name: coding-test
+ description: "Load before writing tests or repairing a flaky one: test cases, coverage, regression tests, asserts, unreliable suite, fuzzing, formal verification. Load it first, before reading or running anything."
+ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/cases.md, playbooks/flaky.md, reference/fuzzing.md, reference/oracles.md, reference/proofs.md
+ 
+-The mechanism that catches a defect: choosing which cases are worth writing,
+-writing them so they fail for the right reason, repairing tests that lie
+-(flaky, tautological, or asserting the wrong thing), and getting a red suite
+-green honestly.
+-
+-## Before starting
+-
+-- **Name what would break and go unnoticed.** That is the test worth writing.
+-  Coverage percentage is not a goal; it measures lines executed, not behaviour checked
+-- **Read the existing tests first.** Their structure, fixtures, and naming are
+-  the house style, and a second style makes the suite harder to work in than an
+-  imperfect consistent one
+-- **Run the tests that reach what you will touch first** (a `.verify/baseline-<sha>`
+-  for this commit is read instead). A failure found after your change looks like yours
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-<!-- deliver:predict -->
+-- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+-  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
+-<!-- /deliver:predict -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §2 mechanism over intent: a rule that cannot
+-  fail is not a check
+-
+-| Situation | How to proceed |
+-|---|---|
+-| Choosing which cases to write | [cases](playbooks/cases.md). Derive from behaviour and boundaries, not from lines |
+-| A test passes sometimes | [flaky](playbooks/flaky.md). Never fix it with a retry or a longer sleep |
+-| Deciding what the expected value should be | [oracles](reference/oracles.md). Ask where it came from. A value copied from the output asserts that the code equals itself. No single value exists: a property over generated inputs (§ 3. Property). It must hold for every input, or a prover is in the repo: [proofs](reference/proofs.md) |
+-| Untrusted bytes reach a parser, decoder or protocol handler | [fuzzing](reference/fuzzing.md). A crash is the floor; the harness asserts the output, and each finding is pinned as a regression case |
+-| Writing a regression test for a fixed bug | Write it so it fails on the pre-fix code. Verify by removing only the fix, recoverably ([oracles](reference/oracles.md) § The regression-test rule), running it, and restoring |
+-| The code is hard to test | That is information about the code, not about testing. Usually a missing seam: hand it to `coding-refactor` rather than building elaborate mocks |
+-| A test needs six mocks to run | The unit is wrong. Test a level up, where fewer things need faking |
+-| The suite is slow | Find the few slow tests before optimising the many fast ones: `.verify/timings` names the slow check, the runner's durations report the test. Slow suites stop being run, and an unrun suite catches nothing |
+-| A test fails after a change | Classify it before editing either. If the code may be wrong, the cause is `coding-debug`'s (`registry/capabilities.yaml`); repair only what is shown to be the test's fault |
+-| Asked to raise coverage to a number | Say what the number will and will not buy, then cover the behaviour that would break silently |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-| About to run a new test | Predict the failure first: which assert, what message. A test that passes on its first run predicted nothing, and may be asserting nothing. For behaviour that already works, get the red by breaking the code under test on purpose, then restore it |
+-
+-## Always / Never
+-
+-- Always: assert on behaviour the caller depends on: the returned value, the
+-  persisted state, the message sent. Not on how the code got there
+-- Always: name the test after the case it pins: what, under what condition,
+-  expecting what
+-- Always: keep tests independent: no shared mutable state, no ordering
+-  dependency, no leakage between runs
+-- Never: make a test pass by weakening it. Loosening an assertion, adding a
+-  retry, extending a timeout, marking it skipped, or asserting only that it did
+-  not raise. Each of these deletes the evidence and leaves the suite reporting green
+-- Never: mock the thing under test, or assert that a mock was called as the only
+-  assertion. That tests the wiring of the test
+-- Never: put branching logic in a test. A conditional means the test asserts
+-  different things on different runs and no longer names one case. Parameterised
+-  cases and property-based generators are not this: they run the same assertion
+-  over many inputs, which keeps one case per assertion
+-- Never: commit a test that depends on the wall clock, the network, the
+-  filesystem outside a temp dir, or a specific machine
+-- Never: comment a test with what its assertion already says. The name carries
+-  the case; the one comment a test owes is the identifier of its oracle
+-
+-## Verify with
+-
+-A test is proved by watching it fail and then pass (evidence: `executed`).
+-Both halves are required — a test that was never seen red is `inspected` at
+-best, and the entry says why it could not be made to fail.
+-
+-- **`DONE` here**: cases written, each seen red then green, the tests reaching
+-  the change green, the full set green or delegated (`_coding/CONTRACT.md`), and the sweep balances. Where repairing the full set was not the task, each remaining failure is shown by the
+-  baseline to pre-date the change and recorded `OUT-OF-SCOPE`
+-- A skipped or quarantined test is `UNVERIFIED` for whatever it covered, and
+-  its `open` entry names what is no longer guarded
+-- **Report what is still uncovered.** A test report without its gaps reads as
+-  proof of correctness, which no suite has ever been
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-Every case is as **`DONE` here** says, no assertion was weakened to get there, and
+-the behaviours still unguarded are named.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py
+diff --git a/A/skills/coding-toolbox/SKILL.md b/M/skills/coding-toolbox/SKILL.md
+index 2ca1a62..6f4e66b 100644
+--- a/A/skills/coding-toolbox/SKILL.md
++++ b/M/skills/coding-toolbox/SKILL.md
+@@ -3,96 +3,7 @@ name: coding-toolbox
+ description: "Load before writing or looking for a helper script: check the project toolbox, keep a throwaway script for reuse between runs, prune stale tools. Load it first, before searching or writing one."
+ allowed-tools: Read, Grep, Glob, Bash, Write, Edit
+ ---
+-<!-- coding:contract -->
+ 
+-## Owns
++References, read when needed: playbooks/keep.md, playbooks/tend.md
+ 
+-The scripts a run writes to get its work done (a reproduction, a launcher, a
+-seeder, a probe, a log reader), kept where the next agent finds them: the host
+-project's `.agents/toolbox/`, one executable per tool, each with a header saying
+-when to reach for it and what a good run shows. Three moves: find before
+-writing, keep what was costly to derive, tend what is kept. Ownership of
+-adjacent work is defined in `registry/capabilities.yaml`.
+-
+-## Before starting
+-
+-- Read `.agents/toolbox/INDEX.md` first, whatever the move. A tool that
+-  nearly fits is fixed in place and proved again, never forked: two tools for
+-  one job is the state this skill exists to prevent
+-- No toolbox yet is a normal start. The first keep creates it and adds one
+-  line to the host's `AGENTS.md` or `CLAUDE.md`: read the index before writing
+-  a script. Without that line no agent outside this skill ever finds it
+-- The header's `Proves:` line is the prediction, written before the tool
+-  runs from its new place and graded after
+-- Owner unclear? `_coding/ROUTING.md`. A handoff in or out: `_coding/HANDOFF.md`
+-<!-- deliver:sizing -->
+-- Size it before the first write. `T0`: one skill owns it, reversible, under three
+-  files, acceptance in one sentence: act, and report in a sentence or two. Else
+-  settle the brief first (`T1`), or route it when several skills own parts (`T2`) (`_coding/SIZING.md`)
+-- Ask first only when reading leaves the deliverable or its acceptance open, or the
+-  work is expensive to undo: one question, with the default taken if nobody answers
+-<!-- /deliver:sizing -->
+-<!-- deliver:predict -->
+-- Before a check, write what it will show; after it, `hit`, `miss` or `void`. Two
+-  misses in a row in one area: stop editing and read (`_coding/PREDICTION.md`)
+-<!-- /deliver:predict -->
+-
+-## Decide first
+-
+-- Here the tie usually goes to `_coding/VALUES.md` §3 subtraction over addition: every agent
+-  that looks reads the whole index, so each tool kept is paid for by all of them
+-
+-| Situation | How to proceed |
+-|---|---|
+-| About to write a script for this run | Read the index. A fit is run as its `Run:` line says; a near fit is fixed in place and proved again |
+-| A script from this run would have to be derived again | [keep](playbooks/keep.md): the gate, the header, the proof from where it will live |
+-| Asked whether the tools still work, or the index has grown long | [tend](playbooks/tend.md): every tool run once, then fixed, merged or deleted |
+-| Anything under `.agents/toolbox/` changed | [toolbox](toolbox.py): run this skill's `toolbox.py index`, then `toolbox.py check`, each followed by the toolbox path when it is not `.agents/toolbox`. A non-zero exit names each tool and what it failed on (stderr). A clean check is the headers and the index agreeing; it runs no tool and proves none |
+-| A one-liner, or useful only to this change | Do not keep it. Name it in the report and let it go |
+-| The script exercises the product's own behaviour as a check | It is a test and lives in the suite. `registry/capabilities.yaml` says whose |
+-| A tool changes state outside a scratch directory | Its `Side effects:` starts with `mutates` and says what. It is run only with the human's go-ahead, at keep and at every tend |
+-| The toolbox is at its cap | Merge or delete before adding. The cap is `toolbox.py`'s, and raising it is the human's call |
+-| A claim here would be expensive to get wrong | Ask first, then run this skill's [refute](refute.py) (`--help`): it sends the claim and the code it cites to the other engines, asked to break it. Read each verdict |
+-
+-## Always / Never
+-
+-- Always: write the header for an agent that has never seen the app and is
+-  mid-task. A tool the reader has to reverse-engineer is not a tool
+-- Always: get the human's go-ahead before the first write to the host's
+-  `AGENTS.md` or `CLAUDE.md`. It changes what every later agent is told
+-- Never: edit product code in a toolbox run. A tool failing because the app
+-  moved is drift, fixed here; one failing because the app is broken is reported
+-- Never: put a secret, a token or a person's data in a tool. It reads them from
+-  the environment, and the header names the variable
+-- Never: edit `.agents/toolbox/INDEX.md` by hand. It is generated from the headers
+-
+-## Verify with
+-
+-Every tool kept or changed was run from `.agents/toolbox/tools/` and showed what
+-its `Proves:` line says (evidence: `executed`), and `toolbox.py check` exits
+-zero. A tool that could not be run (it `mutates` and no go-ahead was given, or
+-its prerequisite is absent) is `inspected`, says why, and is `UNVERIFIED`.
+-
+-- A tend ends one of three ways, and says which: nothing worth changing;
+-  corrections, each proved by a run; or stopped, with what stopped it
+-<!-- deliver:report -->
+-- Finish with this skill's sweep: `sweep.py --base <commit the run started on>
+-  --evidenced <files a check that ran reached>` lists each note, hedge and unevidenced
+-  file the run left. Fix each or report it as a residual, and report its last line
+-- `DONE` needs every criterion met, the sweep at exit 0, the full suite green or delegated
+-  to a required CI check where code changed, and no `UNVERIFIED`, `BLOCKED` or `DEFERRED`
+-  residual; else `PARTIAL` or `BLOCKED`. A residual is reported, never noted in the tree,
+-  and no page is written to say what the code says (`_coding/CONTRACT.md`)
+-<!-- /deliver:report -->
+-
+-## Done when
+-
+-The index matches the tools, every tool touched has been observed doing what its
+-header says from where it lives, nothing kept fails the gate, and the report
+-names each script this run wrote and did not keep.
+-<!-- deliver:surface -->
+-- Open with one line: what will be done and what is excluded. Mid-run, say only what the
+-  reader must act on, a change of course, and each prediction with its outcome
+-- Close with status and what changed, the sweep line, one line per residual a human must
+-  decide, and what is next. Link the deliverable, never paste it (`_coding/REPORT.md`)
+-<!-- /deliver:surface -->
++Tools (`--help`): refute.py, sweep.py, toolbox.py
+diff --git a/A/skills/coding-toolbox/playbooks/keep.md b/M/skills/coding-toolbox/playbooks/keep.md
+index 2147306..a8f6c2d 100644
+--- a/A/skills/coding-toolbox/playbooks/keep.md
++++ b/M/skills/coding-toolbox/playbooks/keep.md
+@@ -53,11 +53,11 @@ language. `toolbox.py` reads them and builds the index from them.
+ 4. Write the header, `Verified` last and still empty
+ 5. Predict, then run it from there as its `Run` line says, in a state as
+    close to a clean checkout as this run can reach. The prediction is the
+-   `Proves` line. A miss is a fix to the tool or to the line, never to both at
++   `Proves` line. A tool that `mutates` runs against a scratch target. A miss is a fix to the tool or to the line, never to both at
+    once, or nothing was tested
+ 6. Fill `Verified`, then run `toolbox.py index` and `toolbox.py check`
+-7. First keep in this project: with the human's go-ahead, add the pointer to
+-   the host's agent instructions, one line saying to read
++7. First keep in this project: add the pointer to the host's agent instructions,
++   with a go-ahead unless the request already allows that edit: one line saying to read
+    `.agents/toolbox/INDEX.md` before writing a script, and to keep what would be
+    derived again. Refused or not writable: it goes in `open`, because a toolbox
+    nothing points at is read by nobody

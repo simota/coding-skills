@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/882184829469/scratchpad; cd /home/user/coding-skills; mkdir -p $S/trees/$1; git ls-files -z | tar c --null -T - | tar x -C $S/trees/$1; rm -rf $S/trees/$1/.github $S/trees/$1/coding-registry/fixtures.yaml $S/trees/$1/coding-tools/test_*

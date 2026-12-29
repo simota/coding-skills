@@ -1,0 +1,24 @@
+- {ask: "このキャッシュはどこで無効化されていますか", expect: coding-explore}
+- {ask: "legacy_export はもう誰も使っていないと思うのですが、消しても大丈夫ですか？", expect: coding-explore}
+- {ask: "prorate の引数を変えたら、どこに影響が出ますか", expect: coding-explore}
+- {ask: "通知の仕組みを作る前に、モジュール分けとインターフェースを決めたいです", expect: coding-plan}
+- {ask: "キューとcronのどちらがいいか比較してください", expect: coding-plan}
+- {ask: "docs/plans/migrate.md の移行計画に穴がないか見てください", expect: coding-plan-review}
+- {ask: "注文のキャンセル機能を追加してください", expect: coding-implement}
+- {ask: "CSVに加えてJSONでも出力できるようにして", expect: coding-implement}
+- {ask: "カートが空だと合計がNaNになります。直してください", expect: coding-debug}
+- {ask: "先週から夜間バッチがときどき落ちます。原因を調べてください", expect: coding-debug}
+- {ask: "app/orders.py をリポジトリ層とサービス層に分けて。動作はそのままで", expect: coding-refactor}
+- {ask: "usr という名前を全部 user に変えてください", expect: coding-refactor}
+- {ask: "billing のテストが薄いので足してください", expect: coding-test}
+- {ask: "このテスト、CIでたまに落ちるので安定させて", expect: coding-test}
+- {ask: "pushする前に変更を見て問題がないか確認してください", expect: coding-review}
+- {ask: "このブランチの差分、セキュリティ的に大丈夫？", expect: coding-review}
+- {ask: "コミットを整理してPRの説明文を書いてください", expect: coding-ship}
+- {ask: "いまの変更をコミットして", expect: coding-ship}
+- {ask: "このスクリプト、次のエージェントも使えるように残しておいて", expect: coding-toolbox}
+- {ask: "エージェントに任せられるように、このリポジトリにルールと検証スクリプトを用意して", expect: coding-setup}
+- {ask: "作業を始める前に、このリポジトリの健康状態を見てください", expect: coding-garden}
+- {ask: "日本の首都はどこですか", expect: none}
+- {ask: "「おつかれさまです」を英語にして", expect: none}
+- {ask: "git の rebase と merge の違いを一言で教えて", expect: none}
