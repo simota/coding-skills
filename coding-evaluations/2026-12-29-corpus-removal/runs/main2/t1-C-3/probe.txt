@@ -1,3 +1,0 @@
-stress s 0.7
-make check ok
-120 / 120 failed: []

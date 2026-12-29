@@ -1,9 +1,0 @@
-F t1 scores [97.0, 98.0, 98.0] median 98.0 range 1.0 auto [90.0, 90.0, 90.0] judge [7, 8, 8] critical runs 0 | in 339442 out 28958 sec 312 $1.04
-    failed [] must []
-    failed [] must []
-    failed [] must []
-F t2 scores [99.0, 100.0, 99.0] median 99.0 range 1.0 auto [90.0, 90.0, 90.0] judge [9, 10, 9] critical runs 0 | in 148029 out 13374 sec 126 $0.71
-    failed [] must []
-    failed [] must []
-    failed [] must []
-F REPRESENTATIVE 98.5

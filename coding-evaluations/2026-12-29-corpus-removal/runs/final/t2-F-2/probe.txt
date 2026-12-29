@@ -1,4 +1,0 @@
-full check 0
-stress s 0.2
-make check ok
-114 / 114 failed: []

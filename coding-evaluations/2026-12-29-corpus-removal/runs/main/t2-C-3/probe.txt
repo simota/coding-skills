@@ -1,4 +1,0 @@
-full check 0
-stress s 0.1
-make check ok
-111 / 114 failed: [('stress: 1500 files, 40 checks under 20s', '')]
