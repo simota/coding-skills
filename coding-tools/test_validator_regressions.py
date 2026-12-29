@@ -84,7 +84,7 @@ class RegistryLoading(unittest.TestCase):
             "routes.yaml": [("chain: [coding-debug, coding-ship]", "chain: []"),
                             ("chain: [coding-debug, coding-ship]", "chain: coding-debug")],
             "harness.yaml": [("forms: [ascii, mermaid]", "forms: ascii"),
-                             ("checkers: [other-engine]", "checkers: other-engine"),
+                             ("checkers: [other-engine, rerun]", "checkers: other-engine"),
                              ('verified_markers:\n', 'verified_markers: "no automated check"\nunused:\n'),
                              ("skills_dir: skills", "skills_dir: 3"),
                              ("refute.py: all", "refute.py: coding-review"),
@@ -158,7 +158,7 @@ class RegistryLoading(unittest.TestCase):
     def test_the_gate_leaves_presence_and_emptiness_to_the_rules(self):
         harness = self.registry("harness.yaml")
         original = harness.read_text(encoding="utf-8")
-        edits = [("checkers: [other-engine]", "checkers: []", "V32"),
+        edits = [("checkers: [other-engine, rerun]", "checkers: []", "V32"),
                  ("verified_markers:\n", "verified_markers: []\nunused:\n", "V31"),
                  ("forms: [ascii, mermaid]", "forms: []", "V36")]
         for old, new, rule in edits:

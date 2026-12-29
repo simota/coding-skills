@@ -46,10 +46,12 @@ checks are not extra stages. Stop when that scope is evidenced. Shipping is
 included only when requested, with its permission boundary unchanged.
 
 A chain of names expresses linear work only. Where a stage repeats until a
-condition holds (`review-to-zero` and `plan-to-zero` do), the entry must carry
+condition holds (the `-to-zero` routes do), the entry must carry
 the stopping condition, the judge, and a hard cycle limit. **The judge is never
 the skill that made the change.** Without those three, "until it is good" has no
-stopping rule and the loop ends when someone gets tired.
+stopping rule and the loop ends when someone gets tired. The judge is
+`other-engine` where the finding is a reading, or `rerun` where commands produced
+it: the route's first skill, which never writes, runs them again.
 
 ## Rules for running a chain
 

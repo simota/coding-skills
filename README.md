@@ -15,7 +15,7 @@
 | [`coding-ship`](skills/coding-ship/SKILL.md) | Commits, history shape, PR, release notes | History and release notes only |
 | [`coding-toolbox`](skills/coding-toolbox/SKILL.md) | The scripts a run wrote, kept in the host project where the next agent finds them | Helper scripts only |
 | [`coding-setup`](skills/coding-setup/SKILL.md) | The ground a host gives an agent: rules, feature map, verify script and gates, audited, laid and proved | Rules, scripts and CI only |
-| [`coding-garden`](skills/coding-garden/SKILL.md) | The tree's state before work starts: gate, checks, tests, docs, architecture, dead weight, dependencies, each finding routed | No |
+| [`coding-garden`](skills/coding-garden/SKILL.md) | The tree's state before work starts: gate, checks, tests, docs, architecture, dead weight, dependencies, each finding routed; on request, each fixed by its owner and the tree read again | No |
 
 ## Shared pages
 

@@ -858,6 +858,11 @@ def v32_checker_engine():
                         f"is {c!r} that is the maker marking its own work")
         elif c not in allowed:
             fail("V32", f"loop route {name} checks with {c!r}, not in {allowed}")
+        elif c == "rerun":
+            first = (r.get("chain") or [None])[0]
+            if CAP.get(first, {}).get("class") != "read-only":
+                fail("V32", f"loop route {name} is judged by running {first} again, "
+                            "which can write; the judge is never the skill that made the change")
 
 
 def v33_refutation_lens():

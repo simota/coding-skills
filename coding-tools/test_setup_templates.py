@@ -77,6 +77,16 @@ class ReviewRules(unittest.TestCase):
         self.assertIn("`REVIEW.md` absent", section(sweep, "Who takes each finding"))
         self.assertRegex(" ".join(step(sweep, "The order", 4).split()), r"[Nn]o `REVIEW\.md`")
 
+    def test_the_fix_route_reaches_every_owner_garden_sends_a_finding_to(self) -> None:
+        garden = ROOT / "skills" / "coding-garden" / "playbooks"
+        sweep = (garden / "sweep.md").read_text(encoding="utf-8")
+        owners = {name for row in section(sweep, "Who takes each finding").splitlines() if row.startswith("|")
+                  for name in re.findall(r"`(coding-[a-z-]+)`", row.split("|")[2])}
+        route = yaml.safe_load((ROOT / "coding-registry" / "routes.yaml").read_text(encoding="utf-8"))["garden-to-zero"]
+        self.assertEqual(owners - {"coding-plan"}, set(route["chain"]) - {"coding-garden"})
+        self.assertIn("a boundary in question", section((garden / "fix.md").read_text(encoding="utf-8"),
+                                                        "Before the first fix"))
+
 
 class Proof(unittest.TestCase):
 
