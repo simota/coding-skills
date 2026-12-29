@@ -31,6 +31,11 @@ what the host already has. Nothing here installs, edits or regenerates.
    `REVIEW.md` is held against the tree ([checks](checks.md)): each line it
    needs changed is one finding for `coding-setup`, which rewrites it. No
    `REVIEW.md` is itself one finding for `coding-setup`
+   Then each rule in the agent rules, one claim at a time: one the code
+   contradicts is drift, and the next agent follows it into a defect; one a
+   check already enforces, or the code already shows, is a second copy; one a
+   command could enforce has no gate yet. What the code cannot show (a business
+   rule, an operational or security limit) stays, whatever its length
 5. **The architecture.** The host's declared boundary rules run, and cycles are
    counted. No declared rules is a finding for `coding-setup`, which declares the
    ones the code keeps, never a licence to infer them and judge against the guess
@@ -47,7 +52,7 @@ what the host already has. Nothing here installs, edits or regenerates.
 |---|---|
 | The gate absent, or red in the area about to change; a check silent | Dead code, duplication, complexity, comments; suppressions grown, a threshold raised; a default run over its budget, a test that buys nothing alone |
 | A test red in the area about to change | A test red elsewhere, with its area; a test skipped |
-| A command or path in the agent rules that fails: the next agent follows it | Drift in docs written for people; `REVIEW.md` out of step with the tree |
+| A command or path in the agent rules that fails, or a rule there the code contradicts: the next agent follows it | Drift in docs written for people; `REVIEW.md` out of step with the tree |
 | A boundary violation in the area about to change | Violations elsewhere, and cycles |
 | An advisory the human says blocks | Outdated dependencies; edits not yet committed |
 
@@ -58,7 +63,7 @@ Anything on neither list is recorded. The human may move a row; the pass may not
 | Finding | Goes to |
 |---|---|
 | The gate or a test is red | `coding-debug`; `coding-test` once the cause is the test itself |
-| The gate absent; a check silent, broken or missing; a threshold raised; a category with no tool; a command or path in the agent rules or the feature map that fails; `REVIEW.md` absent or out of step with the tree | `coding-setup` |
+| The gate absent; a check silent, broken or missing; a threshold raised; a category with no tool; a command or path in the agent rules or the feature map that fails; an agent rule the code contradicts (which of the two is wrong is the human's Question), a check already enforces, or a command could; `REVIEW.md` absent or out of step with the tree | `coding-setup` |
 | A test skipped, disabled, or asserting nothing | `coding-test` |
 | A default run over its budget, a slow test, a test that buys nothing alone | `coding-test`: made cheaper first, retired only on mutation evidence, each one agreed by the human. No budget, no per-test times, or no slow tier to move it to: `coding-setup` |
 | A boundary violation, a cycle, dead code, duplication, complexity over threshold; suppressions grown, each cleared by fixing the code under it | `coding-refactor` if behaviour is unchanged, else `coding-implement` |
@@ -74,7 +79,8 @@ Anything on neither list is recorded. The human may move a row; the pass may not
 
 Before a finding is filed, search the history for the same kind already fixed:
 `git log -S` or `-G` on its pattern, `git log --grep` on revert and fix
-messages. A hit is a second sighting, and fixing it again clears only this
+messages. A review comment or a person's correction naming the same mistake counts too.
+A hit is a second sighting, and fixing it again clears only this
 copy. A second finding closes it on the highest rung the host allows: a
 structure that cannot express it (`coding-refactor` if behaviour is unchanged,
 else `coding-implement`; `coding-plan` while the boundary is undecided), else a
