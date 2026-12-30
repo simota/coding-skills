@@ -1,0 +1,42 @@
+bug-fix:
+  pattern: linear
+  when: "fix a bug and prepare commits or a PR"
+  chain: [coding-debug, coding-ship]
+  gate: "the cause fits in one sentence before the fix is edited"
+
+feature:
+  pattern: linear
+  when: "new behaviour with design, independent test work, review, and shipping requested"
+  chain: [coding-explore, coding-plan, coding-implement, coding-test, coding-review, coding-ship]
+  gate: "the brief's open_questions is empty before coding-explore starts"
+
+small-feature:
+  pattern: linear
+  when: "new behaviour with a settled shape, and commits or a PR requested"
+  chain: [coding-implement, coding-ship]
+
+coverage-gap:
+  pattern: linear
+  when: "behaviour is unguarded"
+  chain: [coding-explore, coding-test]
+
+locate:
+  pattern: report-only
+  when: "where does X happen"
+  chain: [coding-explore]
+  stops_at: "the answer and the paths it rests on. Nothing is edited"
+
+pre-merge:
+  pattern: report-only
+  when: "is this safe to land"
+  chain: [coding-review]
+  stops_at: "classified findings. Nothing is edited"
+
+review-to-zero:
+  pattern: loop
+  when: "land it with no outstanding findings"
+  chain: [coding-review, coding-implement]
+  oracle: "no unresolved finding of rank 1-4, and one full pass adds none"
+  checker: other-engine
+  max_cycles: 4
+

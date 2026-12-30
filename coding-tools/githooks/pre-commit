@@ -2,14 +2,14 @@
 set -e
 GIT_NO_REPLACE_OBJECTS=1
 export GIT_NO_REPLACE_OBJECTS
-if ! git cat-file -e :coding-tools/pins.py 2>/dev/null &&
-		! git cat-file -e HEAD:coding-tools/pins.py 2>/dev/null; then
+if ! git cat-file -e :coding-tools/validate.py 2>/dev/null &&
+		! git cat-file -e HEAD:coding-tools/validate.py 2>/dev/null; then
 	exit 0
 fi
 tree=$(git write-tree)
-if ! git cat-file -e "$tree:coding-tools/pins.py" 2>/dev/null; then
-	if git cat-file -e HEAD:coding-tools/pins.py 2>/dev/null; then
-		echo "this commit removes coding-tools/pins.py; commit that with --no-verify, deliberately" >&2
+if ! git cat-file -e "$tree:coding-tools/validate.py" 2>/dev/null; then
+	if git cat-file -e HEAD:coding-tools/validate.py 2>/dev/null; then
+		echo "this commit removes coding-tools/validate.py; commit that with --no-verify, deliberately" >&2
 		exit 1
 	fi
 	exit 0
@@ -64,10 +64,8 @@ esac
 GIT_CEILING_DIRECTORIES="$tmp"
 export GIT_CEILING_DIRECTORIES
 cd "$tmp/tree"
-python3 coding-tools/pins.py
-if [ -f coding-tools/ruff.toml ]; then
-	python3 -m ruff check --no-cache --quiet coding-tools
-fi
+python3 coding-tools/validate.py
+python3 coding-tools/figures_check.py
 if [ -n "$base" ] && [ -f coding-tools/sweep.py ]; then
 	GIT_DIR="$git_dir" GIT_WORK_TREE="$tmp/tree" GIT_INDEX_FILE="$tmp/index" \
 		python3 coding-tools/sweep.py --notes-only --no-comments --base "$base"

@@ -1,0 +1,83 @@
+coding-explore:
+  class: read-only
+  does: [where-is, how-it-works, blast-radius, structure, history, dependencies]
+  not:
+    - what: "something that is broken"
+      go: coding-debug
+    - what: "deciding a design once the code is understood"
+      go: coding-plan
+  signals: [where, how a path works, who calls, blast radius, structure, history, unfamiliar]
+
+coding-plan:
+  class: doc-write
+  does: [interfaces, data-model, error-design, state-design, build-order, options]
+  not:
+    - what: "locating code that already exists"
+      go: coding-explore
+    - what: "writing the code once the shape is settled"
+      go: coding-implement
+  signals: [interfaces, signatures, data model, error and state design, state design, build order, between options, trade-off, weigh]
+
+coding-implement:
+  class: full
+  does: [feature, endpoint, screen, business-logic, cli, integration, upgrade, performance]
+  not:
+    - what: "cleanup that preserves behaviour"
+      go: "outside this set: a separate change, with behaviour held by tests"
+    - what: "a defect in code that already ran"
+      go: coding-debug
+    - what: "a slowdown in code that used to be fast"
+      go: coding-debug
+  signals: [feature, endpoint, screen, business logic, CLI, integration, dependency upgrade, performance]
+
+coding-debug:
+  class: full
+  does: [reproduce, isolate, root-cause, minimal-fix, regression-diagnosis]
+  not:
+    - what: "reading code that works"
+      go: coding-explore
+    - what: "standalone regression-test work beyond the current fix"
+      go: coding-test
+  signals: [broken, bug, reproduce, root cause, failing, why is this broken, regression, error]
+
+coding-test:
+  class: full
+  does: [test-cases, coverage, regression-test, flaky-repair, suite-repair, test-design]
+  not:
+    - what: "diagnosing why the code is wrong"
+      go: coding-debug
+    - what: "checks of the current implementation, diagnosis, or refactor, including retained guards"
+      go: "the skill making that run"
+  signals: [test cases, coverage, regression test, regression tests, assert, flaky, unreliable suite, fuzzing, formal verification]
+
+coding-review:
+  class: read-only
+  does: [defect-finding, correctness, boundaries, security, over-engineering]
+  not:
+    - what: "writing the check that catches the finding"
+      go: coding-test
+    - what: "a defect observed at runtime"
+      go: coding-debug
+    - what: "a plan with no code yet"
+      go: coding-plan
+  signals: [review, defects, diff, correctness, boundaries, security, more code than]
+
+coding-ship:
+  class: full
+  does: [commit-granularity, commit-message, history, branch, merge-order, split, changelog, release]
+  not:
+    - what: "fixing code so a commit looks tidy"
+      go: coding-implement
+    - what: "judging whether the change is correct"
+      go: coding-review
+  signals: [commit, history shape, merge order, splitting, oversized pull request, pr, changelog, release notes, squash, rebase]
+
+coding-setup:
+  class: full
+  does: [readiness-audit, agent-rules, feature-map, verify-script, ci-gate, review-gate, gate-proof]
+  not:
+    - what: "the product's own tests, written so the gate has something to run"
+      go: coding-test
+    - what: "restructuring product code so it fits the rules written about it"
+      go: "outside this set: a separate change, with behaviour held by tests"
+  signals: [agent-ready, AGENTS.md, feature map, verify script, CI gates, CODEOWNERS, pull request template, PR template, branch protection, required checks]

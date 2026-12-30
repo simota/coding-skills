@@ -17,8 +17,8 @@ TOOLS = ROOT / "coding-tools"
 RECORD = ROOT / ".verify"
 TAIL = 40
 JOBS = max(2, min(6, (os.cpu_count() or 2) // 2))
-SLOWEST_FIRST = ("test_sweep", "test_install")
-MOSTLY_WAITING = ("test_tools",)
+SLOWEST_FIRST = ("rules", "test_validator_regressions", "test_sweep", "test_verify_scope", "test_install")
+MOSTLY_WAITING = ("test_tools", "test_route")
 PY = [sys.executable, "-B"]
 SKIPPED = re.compile(r"^OK \(skipped=(\d+)\)|^FAILED \(.*skipped=(\d+)", re.M)
 
@@ -36,10 +36,15 @@ def checks() -> dict[str, list[str]]:
     tools = str(TOOLS)
     found = {
         "lint": [*PY, "-m", "ruff", "check", "--no-cache", "--quiet", tools],
+        "validate": [*PY, f"{tools}/validate.py"],
+        "drift": [*PY, f"{tools}/render.py", "--check"],
+        "figures": [*PY, f"{tools}/figures_check.py"],
         "change": [*PY, f"{tools}/sweep.py", "--notes-only", "--no-comments", "--base", changed_since()],
+        "rules": [*PY, f"{tools}/test_validate.py"],
     }
     for path in sorted(TOOLS.glob("test_*.py")):
-        found[path.stem] = [*PY, "-m", "unittest", "-q", path.stem]
+        if path.stem != "test_validate":
+            found[path.stem] = [*PY, "-m", "unittest", "-q", path.stem]
     return {name: found[name] for name in (*(n for n in SLOWEST_FIRST if n in found),
                                           *(n for n in found if n not in SLOWEST_FIRST))}
 
